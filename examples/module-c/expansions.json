@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "run_id": "module-c-offline",
+  "items": [
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.32",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "2025.acl-long.32",
+          "kind": "published",
+          "url": "https://aclanthology.org/2025.acl-long.32.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "S3-6.1",
+          "version_id": "2025.acl-long.32",
+          "quote": "FASTopic’s topics",
+          "citation_marker": "FASTopic",
+          "matched_reference": "Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: A fast, adaptive, stable, and transferable topic modeling paradigm.",
+          "locator": {
+            "page": 7,
+            "section": "6.1 Model Comparison",
+            "paragraph": null
+          },
+          "context": "We inspect topics qualitatively to identify whether patterns observed in quantitative metrics reflect intuitive characteristics of model output. For feasibility, we will focus on the models (among those evaluated above) which extract 20 topics from the 20 Newsgroups dataset. To see all topic descriptions, consult Appendix I. In line with previous analyses, LDA, NMF and BERTopic resulted in the least interpretable topics. Topic descriptions often consisted of function words and acronyms. Even topics which contained information-bearing words were in most cases hard to interpret: • that, to, you, of, from, the, and, in, was, on (LDA) • the, of, to, in, space, it, edu, is, that, and (BERTopic/e5-large-v2) CTMs and ECRTM performed notably better, with a lot of topics being readily interpretable. Yet, many of the topics in these models were still hard to interpret: • 145, ax, 0d, _o, a86, mk, m3, mp, 0g, mm (CombinedTM/all-MiniLM-L6-v2) • verbeek, billington, cassels, c5ff, nyr, det, bos, guerin, nieuwendyk, ashton (ECRTM) • get, good, my, car, doctor, diet, patients, ve, too, like (ZeroShotTM/e5-large-v2) FASTopic’s topics were even more informative, and contained less noise, but occasionally conflated two conceptually distinct topics into one. • miles, dealer, auto, engine, ford, oil, cars, honda, toyota, mustang (FASTopic/all-mpnet-base-v2) • moon, launch, henry, bike, medical, car, dod, orbit, shuttle, mission (FASTopic/all-mpnet-base-v2) The most specific, most informative and cleanest topics were produced by Top2Vec and S3, with most topics being informative and intuitively understandable, as showcased by these examples:"
+        }
+      ],
+      "detail": "人工按正式 PDF 物理页核对，拼接排版断行。"
+    }
+  ]
+}
