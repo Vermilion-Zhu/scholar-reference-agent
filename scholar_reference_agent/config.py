@@ -1,8 +1,34 @@
 """Read and validate a survey configuration before starting a run."""
 
 import json
+import os
 from datetime import date
 from pathlib import Path
+
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+OPENAI_SETTINGS = ("OPENAI_BASE_URL", "OPENAI_API_KEY", "OPENAI_MODEL")
+
+
+def load_openai_settings() -> dict[str, str]:
+    """Read simple KEY=VALUE entries for unset model settings from the root .env."""
+    settings = {name: os.environ[name] for name in OPENAI_SETTINGS if name in os.environ}
+    if len(settings) == len(OPENAI_SETTINGS):
+        return settings
+    try:
+        lines = (REPO_ROOT / ".env").read_text(encoding="utf-8-sig").splitlines()
+    except FileNotFoundError:
+        return settings
+    for line in lines:
+        name, equals, value = line.partition("=")
+        name = name.strip()
+        if not equals or name not in OPENAI_SETTINGS or name in settings:
+            continue
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        settings[name] = value
+    return settings
 
 
 def require_object(value: object, field: str) -> dict:

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "module-c-offline",
+  "items": [
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.32",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "2025.acl-long.32",
+          "kind": "published",
+          "url": "https://aclanthology.org/2025.acl-long.32.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "S3-B",
+          "version_id": "2025.acl-long.32",
+          "quote": "CombinedTM, FASTopic, and ECRTM",
+          "citation_marker": "FASTopic",
+          "matched_reference": "Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: A fast, adaptive, stable, and transferable topic modeling paradigm.",
+          "locator": {
+            "page": 5,
+            "section": "4.3 Baseline Models",
+            "paragraph": null
+          },
+          "context": "Topic models included in the experiment were BERTopic, Top2Vec, ZeroShotTM, CombinedTM, FASTopic, and ECRTM along with two classical baselines: NMF and LDA."
+        }
+      ],
+      "detail": "人工按正式 PDF 物理页核对，拼接排版断行。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-emnlp.167",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "2025.findings-emnlp.167",
+          "kind": "published",
+          "url": "https://aclanthology.org/2025.findings-emnlp.167.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "MRAG-F",
+          "version_id": "2025.findings-emnlp.167",
+          "quote": "We could extend our dataset",
+          "citation_marker": "AntiLeak-Bench (Wu et al., 2024b)",
+          "matched_reference": "Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2024b. Antileak-bench: Preventing data contamination by automatically constructing benchmarks with updated real-world knowledge. arXiv preprint arXiv:2412.13670.",
+          "locator": {
+            "page": 9,
+            "section": "Limitations",
+            "paragraph": null
+          },
+          "context": "We could extend our dataset with questions from RealTime QA (Kasai et al., 2024) and AntiLeak-Bench (Wu et al., 2024b)."
+        }
+      ],
+      "detail": "人工按正式 PDF 物理页核对，拼接排版断行。"
+    }
+  ]
+}
