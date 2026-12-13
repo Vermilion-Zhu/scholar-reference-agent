@@ -207,6 +207,7 @@ def _normalized(text: str) -> tuple[str, list[int]]:
 SECTION_RE = re.compile(
     r"^((?:\d{1,2}(?:\.\d+)*)|(?:[A-Z](?:\.\d+)*))\s+([A-Z][A-Za-z0-9 ,:\-]{2,60})$", re.M
 )
+INSIDE_WORD_RE = re.compile(r"(?<=\w)(?=\w)")
 
 
 def _is_heading(title: str) -> bool:
@@ -227,7 +228,7 @@ def _is_sentence_stop(text: str, position: int) -> bool:
 
 
 def _sentence_span(text: str, start: int, end: int, radius: int) -> tuple[int, int]:
-    """以提及为中心扩到句子边界，最多 radius 个字符。"""
+    """以提及为中心截取句子，半径切入词内时向外补全该词。"""
     left = 0
     cursor = start
     while True:
@@ -247,14 +248,18 @@ def _sentence_span(text: str, start: int, end: int, radius: int) -> tuple[int, i
             right = position + 1
             break
 
-    left = max(left, start - radius)
-    heading_end = None
+    # 先排除标题，避免标题跨过短引半径时只有 context 识别到它。
     for match in SECTION_RE.finditer(text, left, start):
         if _is_heading(match.group(2)):
-            heading_end = match.end()
-    if heading_end is not None:
-        left = heading_end
-    return left, min(right, end + radius)
+            left = match.end()
+
+    left = max(left, start - radius)
+    right = min(right, end + radius)
+    while INSIDE_WORD_RE.match(text, left):
+        left -= 1
+    while INSIDE_WORD_RE.match(text, right):
+        right += 1
+    return left, right
 
 
 def _render_span(text: str, left: int, right: int) -> str:
@@ -627,6 +632,12 @@ def check_pair(target_paper: dict, candidate: dict, max_fragments: int = 8) -> d
     if not mentions:
         item["detail"] = f"正文可读（{len(pages)} 页），但未检索到目标论文名称或可核对的作者-年份引用标记。"
         return item
+    if reference is None or not reference.text:
+        item["detail"] = (
+            f"正文可读（{len(pages)} 页），找到 {len(mentions)} 处候选引用位置，"
+            "但未能在参考文献中核对到对应条目。"
+        )
+        return item
 
     page_text = {page.page: page.text for page in pages}
     targets = _target_author_years(target_paper)
@@ -634,7 +645,7 @@ def check_pair(target_paper: dict, candidate: dict, max_fragments: int = 8) -> d
     def matched_marker(mention: Mention, markers: list[str]) -> str | None:
         if mention.marker:
             return mention.marker
-        if targets and reference is not None:
+        if targets:
             for marker in markers:
                 if _marker_matches_target(marker, targets, reference):
                     return marker
@@ -655,7 +666,7 @@ def check_pair(target_paper: dict, candidate: dict, max_fragments: int = 8) -> d
             "version_id": used.version_id,
             "quote": mention.quote,
             "citation_marker": matched_marker(mention, markers) or mention.alias,
-            "matched_reference": reference.text if reference else None,
+            "matched_reference": reference.text,
             "locator": {
                 "page": mention.page,
                 "section": _section_for(page_text, mention.page, mention.start),
@@ -679,15 +690,6 @@ def check_pair(target_paper: dict, candidate: dict, max_fragments: int = 8) -> d
     if not fragments:
         # 表格或列表里的提及都被过滤时，保留最长的一条原文，避免 located 却没有证据
         fragments.append(build_fragment(max(mentions, key=lambda m: len(m.quote))))
-
-    if reference is None:
-        item["status"] = "citation_not_located"
-        item["detail"] = (
-            f"正文可读（{len(pages)} 页），找到 {len(mentions)} 处候选引用位置，"
-            "但未能在参考文献中核对到对应条目。"
-        )
-        item["fragments"] = fragments
-        return item
 
     item["status"] = "located"
     marker_note = (
