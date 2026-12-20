@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "note": "人工复核修正附录模板。原始系统输出文件保持不修改，所有人工订正仅记录在此文件并通过 --amendments 附在报告附录。",
+  "items": [
+    {
+      "evidence_id": "E001",
+      "original_decision": "filtered",
+      "original_summary": "示例：系统仅识别为基线对比",
+      "revised_decision": "included",
+      "revised_summary": "示例：经人工复核 §6.1 原文，该论文同时给出了明确的正面定性评价",
+      "reason": "补充对应 PDF 页码与章节说明"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "run_id": "e2e-live-v2",
+  "items": [
+    {
+      "paper": {
+        "work_id": "doi:10.52202/079017-2683",
+        "title": "FASTopic: Pretrained Transformer is a Fast, Adaptive, Stable, and Transferable Topic Model",
+        "ids": {
+          "doi": "10.52202/079017-2683",
+          "arxiv": "2405.17978",
+          "openalex": "W4415796369"
+        },
+        "authors": [
+          {
+            "name": "Xiaobao Wu",
+            "affiliations": [],
+            "ids": {}
+          },
+          {
+            "name": "Thong Nguyen",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5107873301"
+            }
+          },
+          {
+            "name": "Delvin Zhang",
+            "affiliations": [],
+            "ids": {}
+          },
+          {
+            "name": "William Wang",
+            "affiliations": [],
+            "ids": {}
+          },
+          {
+            "name": "Anh Luu",
+            "affiliations": [],
+            "ids": {}
+          }
+        ],
+        "publication_year": 2024,
+        "first_public_date": "2024-05-28",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://papers.neurips.cc/paper_files/paper/2024/file/998f8d8ff2697da2eae5f87143668754-Paper-Conference.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2405.17978",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V03",
+            "kind": "published",
+            "url": "https://doi.org/10.52202/079017-2683",
+            "format": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4415796369",
+            "retrieved_at": "2026-12-10T10:46:29Z"
+          },
+          {
+            "provider": "neurips",
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/998f8d8ff2697da2eae5f87143668754-Abstract-Conference.html",
+            "retrieved_at": "2026-12-10T10:11:52Z"
+          },
+          {
+            "provider": "arxiv",
+            "url": "https://arxiv.org/abs/2405.17978",
+            "retrieved_at": "2026-12-10T10:11:52Z"
+          }
+        ]
+      },
+      "contributions": [
+        "通过双重语义关系重构，从预训练文档表示、主题向量和词向量学习主题。",
+        "使用嵌入传输计划约束文档、主题和词之间的语义关系。"
+      ],
+      "selection_reason": "吴小宝老师一作的神经主题建模方法论文，有正式全文和公开实验施引样本，作为首篇联调对象。",
+      "identity_sources": [
+        {
+          "provider": "sjtu",
+          "url": "https://www.cs.sjtu.edu.cn/jiaoshiml/wuxiaobao.html",
+          "retrieved_at": "2026-12-10T10:11:51Z"
+        },
+        {
+          "provider": "personal_homepage",
+          "url": "https://bobxwu.github.io/",
+          "retrieved_at": "2026-12-10T10:11:52Z"
+        }
+      ],
+      "identity_reason": "已核对教师主页及官方名录所列代表作，再用正式 DOI 与图谱首位作者交叉确认。"
+    },
+    {
+      "paper": {
+        "work_id": "doi:10.18653/v1/2025.acl-long.901",
+        "title": "AntiLeakBench: Preventing Data Contamination by Automatically Constructing Benchmarks with Updated Real-World Knowledge",
+        "ids": {
+          "doi": "10.18653/v1/2025.acl-long.901",
+          "arxiv": "2412.13670",
+          "openalex": "W4412944919"
+        },
+        "authors": [
+          {
+            "name": "Xiaobao Wu",
+            "affiliations": [
+              "Nanyang Technological University",
+              "University of California , Santa Barbara"
+            ],
+            "ids": {
+              "openalex": "A5011376608",
+              "orcid": "0000-0003-0076-3924"
+            }
+          },
+          {
+            "name": "Liangming Pan",
+            "affiliations": [
+              "University of Arizona"
+            ],
+            "ids": {
+              "openalex": "A5011007223",
+              "orcid": "0000-0002-4636-397X"
+            }
+          },
+          {
+            "name": "Yuxi Xie",
+            "affiliations": [
+              "National University of Singapore",
+              "University of California , Santa Barbara"
+            ],
+            "ids": {}
+          },
+          {
+            "name": "Ruiwen Zhou",
+            "affiliations": [
+              "Shanghai Jiao Tong University",
+              "University of California , Santa Barbara"
+            ],
+            "ids": {
+              "openalex": "A5081112713",
+              "orcid": "0000-0002-7299-9509"
+            }
+          },
+          {
+            "name": "Shuai Zhao",
+            "affiliations": [
+              "Nanyang Technological University"
+            ],
+            "ids": {
+              "openalex": "A5101324885"
+            }
+          },
+          {
+            "name": "Yubo Ma",
+            "affiliations": [
+              "Nanyang Technological University"
+            ],
+            "ids": {
+              "openalex": "A5102508583",
+              "orcid": "0009-0002-3290-6811"
+            }
+          },
+          {
+            "name": "Mingzhe Du",
+            "affiliations": [
+              "Nanyang Technological University",
+              "National University of Singapore"
+            ],
+            "ids": {
+              "openalex": "A5076954893",
+              "orcid": "0009-0005-7969-0714"
+            }
+          },
+          {
+            "name": "Rui Mao",
+            "affiliations": [
+              "Nanyang Technological University"
+            ],
+            "ids": {}
+          },
+          {
+            "name": "Anh Tuan Luu",
+            "affiliations": [
+              "Nanyang Technological University"
+            ],
+            "ids": {
+              "openalex": "A5050386762",
+              "orcid": "0000-0001-6062-207X"
+            }
+          },
+          {
+            "name": "William Yang Wang",
+            "affiliations": [
+              "University of California , Santa Barbara"
+            ],
+            "ids": {
+              "openalex": "A5100702488",
+              "orcid": "0000-0002-0878-1257"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": "2024-12-18",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.acl-long.901.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2412.13670",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4412944919",
+            "retrieved_at": "2026-12-10T10:46:34Z"
+          },
+          {
+            "provider": "acl_anthology",
+            "url": "https://aclanthology.org/2025.acl-long.901/",
+            "retrieved_at": "2026-12-10T10:11:52Z"
+          },
+          {
+            "provider": "arxiv",
+            "url": "https://arxiv.org/abs/2412.13670",
+            "retrieved_at": "2026-12-10T10:11:52Z"
+          }
+        ]
+      },
+      "contributions": [
+        "利用时间截断后出现的新知识构造大模型评测问题和支持文档。",
+        "自动化构建与更新评测集，以缓解评测数据污染。"
+      ],
+      "selection_reason": "吴小宝老师一作的大模型评测论文，具有正式全文和公开施引记录，可检验引用预印本时的版本归并。",
+      "identity_sources": [
+        {
+          "provider": "sjtu",
+          "url": "https://www.cs.sjtu.edu.cn/jiaoshiml/wuxiaobao.html",
+          "retrieved_at": "2026-12-10T10:11:51Z"
+        },
+        {
+          "provider": "personal_homepage",
+          "url": "https://bobxwu.github.io/",
+          "retrieved_at": "2026-12-10T10:11:52Z"
+        }
+      ],
+      "identity_reason": "已核对教师主页及官方名录所列代表作，再用正式 DOI 与图谱首位作者交叉确认。"
+    }
+  ]
+}

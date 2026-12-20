@@ -1,0 +1,31 @@
+{
+  "scholar": {
+    "name": "Xiaobao Wu",
+    "affiliation": "上海交通大学计算机学院",
+    "homepage": "https://bobxwu.github.io/",
+    "profile_url": "https://www.cs.sjtu.edu.cn/jiaoshiml/wuxiaobao.html"
+  },
+  "scope": {
+    "start_date": "2024-01-01",
+    "end_date": "2026-12-05",
+    "sources": [
+      "openalex",
+      "semantic_scholar",
+      "arxiv"
+    ],
+    "work_selection": "从吴小宝老师已核对的一作论文中，优先选取主题建模与大模型评测各一篇，要求贡献明确且已有公开后续引用线索",
+    "citation_selection": "按 DOI、arXiv ID 与题名作者归并。筛选在目标论文最早公开后发表的施引论文，优先有公开全文和实质影响线索的候选",
+    "max_representative_works": 2,
+    "max_candidates_per_work": 20,
+    "max_full_text_checks_per_work": 8,
+    "max_requests": 100,
+    "max_model_calls": 30
+  },
+  "focus": "主题建模方法的评价与采用，以及大模型数据污染评测框架的复用与扩展",
+  "seed_works": [
+    "doi:10.52202/079017-2683",
+    "doi:10.18653/v1/2025.acl-long.901"
+  ],
+  "schema_version": "1.0",
+  "run_id": "e2e-live-v2"
+}

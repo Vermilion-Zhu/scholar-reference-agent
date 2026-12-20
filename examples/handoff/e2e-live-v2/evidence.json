@@ -1,0 +1,506 @@
+{
+  "schema_version": "1.0",
+  "run_id": "e2e-live-v2",
+  "items": [
+    {
+      "evidence_id": "E001",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2609.09575",
+      "context_status": "located",
+      "fragment_ids": [
+        "F001-001",
+        "F001-002",
+        "F001-003",
+        "F001-003~1"
+      ],
+      "decision": "filtered",
+      "labels": [
+        "background_mention",
+        "baseline_comparison"
+      ],
+      "assessment": "施引论文作者团队：背景提及（[F001-001] FASTopic further leverages pretrained transformers while modeling document–topic and topic–word relations in a uni-fied framework designed to be fast, stable, and transferable (Wu et al., 2024b).），实验基线比较（[F001-002] We compare against (i) classical BoW-LDA (Blei et al., 2003) and (ii) other state-of-the-art neural topic models that output document–topic mixtures: CombinedTM (Bianchi et al., 2021a), ZeroShotTM (Bianchi et al., 2021b), ECRTM (Wu et al., 2023), FASTopic (Wu et al., 2024b), and S3 (Kardos et al., 2025).）。在以下实验条件下（To ensure a fair comparison, all baselines that use document embeddings—CombinedTM, Ze-roShotTM, FASTopic, and S3—are run with the same llama-embed-nemotron-8b document em-beddings used by MonoTM. [F001-003]），实验基线比较（[F001-003~1] all baselines that use document embeddings—CombinedTM, Ze-roShotTM, FASTopic, and S3—are run with the same llama-embed-nemotron-8b document em-beddings used by MonoTM）。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E002",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.902",
+      "context_status": "located",
+      "fragment_ids": [
+        "F002-002~1"
+      ],
+      "decision": "included",
+      "labels": [
+        "explicit_praise"
+      ],
+      "assessment": "施引论文作者团队：明确正面评价（[F002-002~1] We see that our LiSA surpasses all traditional topic models, as well as reaches compet-itive performance against strong neural topic mod-els (FASTopic).）。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E003",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.naacl-long.51",
+      "context_status": "located",
+      "fragment_ids": [
+        "F003-001~1"
+      ],
+      "decision": "included",
+      "labels": [
+        "explicit_praise"
+      ],
+      "assessment": "施引论文作者团队：明确正面评价（[F003-001~1] FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying topics via word, topic, and document embeddings.）。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E004",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-acl.398",
+      "context_status": "located",
+      "fragment_ids": [
+        "F004-001~1",
+        "F004-002"
+      ],
+      "decision": "included",
+      "labels": [
+        "explicit_praise",
+        "baseline_comparison"
+      ],
+      "assessment": "施引论文作者团队：明确正面评价（[F004-001~1] FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying top-ics via word, topic, and document embeddings.），实验基线比较（[F004-002] It significantly outperforms neural topic models (ProdLDA, ETM, ECRTM, FASTopic), short-text specific models (NQTM, TSCTM, KNNTM) and also its base model GloCOM, establishing state-of-the-art results by a large margin.）。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E005",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.naacl-long.231",
+      "context_status": "located",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "模型调用或证据校验失败（ValueError）：Model request failed: <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E006",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.670",
+      "context_status": "located",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E007",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1038/s41598-026-36339-y",
+      "context_status": "located",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "模型调用或证据校验失败（ValueError）：未提取到可溯源正文证据：Quoted predicate cannot be uniquely attributed to the target",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E008",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1109/bigdata66926.2025.11401030",
+      "context_status": "located",
+      "fragment_ids": [
+        "F008-004",
+        "F008-006",
+        "F008-007"
+      ],
+      "decision": "included",
+      "labels": [
+        "background_mention",
+        "baseline_comparison",
+        "explicit_praise",
+        "criticism"
+      ],
+      "assessment": "施引论文作者团队：背景提及（[F008-004] (x) FASTopic [19] introduces dual semantic-relation reconstruction for adaptive, stable, and transferable topic discovery.），实验基线比较（[F008-006] We qualitatively compared LDA, BERTopic, Fastopic, and SciTopic across topic clarity, distinc-tiveness, and keyword diversity.），明确正面评价（[F008-007] Fastopic covers diverse concepts but includes low-relevance terms that dilute focus, while LDA suffers from generic, overlapping terms with low specificity.），指出局限（[F008-007] Fastopic covers diverse concepts but includes low-relevance terms that dilute focus, while LDA suffers from generic, overlapping terms with low specificity.）。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E009",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.21105/joss.08183",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E010",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1145/3701716.3717501",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E011",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2511.16309",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E012",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2506.07747",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E013",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1007/978-3-032-06109-6_17",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E014",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1080/01621459.2026.2712002",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E015",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.1802",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E016",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2510.18908",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E017",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2505.13034",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E018",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2502.11345",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E019",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.298",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E020",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-emnlp.1107",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E021",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2605.03762",
+      "context_status": "located",
+      "fragment_ids": [
+        "F021-001~1"
+      ],
+      "decision": "filtered",
+      "labels": [
+        "background_mention"
+      ],
+      "assessment": "施引论文作者团队：背景提及（[F021-001~1] Meanwhile, building and updating bench-marks requires effort in design, screening, and review (Zhu et al., 2024; Wu et al., 2025).）。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E022",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.511",
+      "context_status": "located",
+      "fragment_ids": [
+        "F022-003"
+      ],
+      "decision": "filtered",
+      "labels": [
+        "background_mention"
+      ],
+      "assessment": "施引论文作者团队：背景提及（[F022-003] AntiLeak-Bench (Wu et al., 2025) gener-ates queries about newly emerged knowledge that was unknown before the model’s knowledge cut-off date to eliminate potential data contamination.）。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E023",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2503.16402",
+      "context_status": "located",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E024",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2026.acl-long.1693",
+      "context_status": "located",
+      "fragment_ids": [
+        "F024-001"
+      ],
+      "decision": "filtered",
+      "labels": [
+        "baseline_comparison"
+      ],
+      "assessment": "施引论文作者团队：将目标工作用于对比（[F024-001] Compared to previous work that explicitly adds new knowledge after knowl-edge cutoff (Wu et al., 2025), we further demon-strated that even for the same underlying material, transformation alone could already effectively im-pact the temporal pattern of model performance without incorporating any new additional informa-tion.）。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E025",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2608.02985",
+      "context_status": "located",
+      "fragment_ids": [
+        "F025-001~1"
+      ],
+      "decision": "filtered",
+      "labels": [
+        "background_mention"
+      ],
+      "assessment": "施引论文作者团队：背景提及（[F025-001~1] Live and date-stamped benchmarks avoid contamination by construction (White et al., 2025; Jain et al., 2025; Wu et al., 2025).）。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E026",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.1007/978-3-031-97144-0_14",
+      "context_status": "located",
+      "fragment_ids": [
+        "F026-001"
+      ],
+      "decision": "filtered",
+      "labels": [
+        "background_mention"
+      ],
+      "assessment": "施引论文作者团队：背景提及（[F026-001] Systems like AntiLeak-Bench[59] use au-tomated frameworks to create contamination-free benchmarks.）。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E027",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2508.02045",
+      "context_status": "located",
+      "fragment_ids": [
+        "F027-002~1"
+      ],
+      "decision": "filtered",
+      "labels": [
+        "background_mention"
+      ],
+      "assessment": "施引论文作者团队：背景提及（[F027-002~1] The correctness of the generated QA pairs in TDBench can be affected by the underlying data quality, which is an inherent aspect of data-centric benchmarking approaches (Jia et al., 2018; Jang et al., 2022; Gupta et al., 2023; Kim et al., 2024; Wu et al., 2024).）。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E028",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.1085",
+      "context_status": "located",
+      "fragment_ids": [
+        "F028-001~1",
+        "F028-002~1"
+      ],
+      "decision": "filtered",
+      "labels": [
+        "background_mention"
+      ],
+      "assessment": "施引论文作者团队：背景提及（[F028-001~1] data generation, which leverages newly collected data to create task-specific datasets (Li et al., 2024b; Wu et al., 2024)），背景提及（[F028-002~1] However, due to the time-consuming and labor-intensive nature of this process, automatic update methods have emerged (Wu et al., 2024).）。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E029",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.776",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E030",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2605.19999",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E031",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2603.02212",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E032",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2606.23313",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E033",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/2026.finnlp-1.29",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E034",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.27",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E035",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2504.18838",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E036",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-acl.1249",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E037",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.1109/taffc.2025.3631581",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E038",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2608.05179",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E039",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2505.02686",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    },
+    {
+      "evidence_id": "E040",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-acl.1003",
+      "context_status": "not_checked_budget",
+      "fragment_ids": [],
+      "decision": "unknown",
+      "labels": [],
+      "assessment": "已达到每篇代表作 8 次全文核查预算。",
+      "author_checks": []
+    }
+  ]
+}

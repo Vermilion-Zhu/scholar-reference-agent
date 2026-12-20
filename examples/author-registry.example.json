@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "note": "本地官方来源作者身份核验名录模板。填写前请人工核对每位学者的公开官方页面，并保留可回查的 URL 与抓取时间。未命中的作者默认跳过。",
+  "records": [
+    {
+      "name": "Example Scholar",
+      "ids": {
+        "orcid": "0000-0000-0000-0000",
+        "openalex": "A0000000000"
+      },
+      "distinction": "ACL Fellow（示例，请替换为真实已核验条目）",
+      "sources": [
+        {
+          "provider": "acl",
+          "url": "https://www.aclweb.org/portal/content/acl-fellows",
+          "retrieved_at": "2026-12-10T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "note": "人工复核修正附录（对应真实在线端到端归档 run_id=e2e-live-v2，模型 deepseek-chat）。原始 runs/e2e-live-v2/ 输出文件保持只读不修改，所有人工订正与补充说明仅记录于此文件，可通过 report --amendments 附在报告附录。",
+  "items": [
+    {
+      "evidence_id": "E005",
+      "original_decision": "unknown",
+      "original_summary": "模型调用阶段因瞬时网络超时（WinError 10060）触发 stop 事件（C006），系统保守保留 unknown。",
+      "revised_decision": "included",
+      "revised_summary": "经人工核对原文片段（F005-003、F005-008），该论文（NAACL 2025, doi:10.18653/v1/2025.naacl-long.231）在正文明确称 FASTopic 为前沿模型（'cutting-edge models such as Neuro-Max and FASTopic'），并在实验中组合构建 FASTopic + DREAM（主题多样性 0.923），属于 explicit_praise 与 extension。",
+      "reason": "瞬时网络超时导致系统漏纳高价值正向扩展证据；人工复核原始 PDF 片段后补充修正，同时保留系统故障隔离与保守降级的原始日志。"
+    },
+    {
+      "evidence_id": "E004",
+      "original_decision": "included",
+      "original_summary": "系统同时标注 explicit_praise（F004-001~1）与 baseline_comparison（F004-002）。",
+      "revised_decision": "included",
+      "revised_summary": "保留纳入，但在正文汇报中明确限定语境：'a state-of-the-art model' 属于引言/基线选型定性定位，而在短文本实验设置下施引方法显著优于 FASTopic（F004-002），不作泛化吹捧。",
+      "reason": "补充两处片段之间的语义张力与实验适用范围，严格满足克制表述要求。"
+    },
+    {
+      "evidence_id": "E007",
+      "original_decision": "unknown",
+      "original_summary": "DeepSeek 返回的引用谓词未通过确定性归属校验（Quoted predicate cannot be uniquely attributed to the target），系统触发 stop（C010）保留 unknown。",
+      "revised_decision": "filtered",
+      "revised_summary": "经人工核对期刊正文（Nature Scientific Reports, doi:10.1038/s41598-026-36339-y），该文仅在 Related Work 介绍 FASTopic 使用最优传输计划，实验并未采用 FASTopic，应归为 background_mention 过滤。",
+      "reason": "验证模块 C 的归属校验器成功拦截了歧义提案，人工复核后进一步确认为纯背景提及而非正向采用。"
+    }
+  ]
+}

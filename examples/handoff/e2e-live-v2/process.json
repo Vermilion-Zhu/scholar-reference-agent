@@ -1,0 +1,1193 @@
+{
+  "schema_version": "1.0",
+  "run_id": "e2e-live-v2",
+  "items": [
+    {
+      "event_id": "A001",
+      "timestamp": "2026-12-10T10:46:39Z",
+      "stage": "search",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": null,
+      "action": "semantic_scholar_supplement",
+      "trigger": "OpenAlex 主检索已完成",
+      "outcome": "ok",
+      "detail": "响应 30 条，可识别 30 条。下页 offset 为 30，本轮仅取首批。 查询 https://api.semanticscholar.org/graph/v1/paper/ARXIV:2405.17978/citations?offset=0&limit=30&fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl",
+      "artifact_refs": [
+        "works.json#doi:10.52202/079017-2683",
+        "candidates.json#doi:10.52202/079017-2683"
+      ],
+      "metrics": {
+        "fetched_count": 30
+      },
+      "budget_remaining": {
+        "requests": 91,
+        "model_calls": 30
+      }
+    },
+    {
+      "event_id": "A002",
+      "timestamp": "2026-12-10T10:46:40Z",
+      "stage": "search",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": null,
+      "action": "retrieval_finished",
+      "trigger": "已核验代表作输入",
+      "outcome": "ok",
+      "detail": "取得 OpenAlex 记录 113 条、Semantic Scholar 记录 30 条，合并与筛选后输出 20 篇候选。",
+      "artifact_refs": [
+        "works.json#doi:10.52202/079017-2683",
+        "candidates.json#doi:10.52202/079017-2683"
+      ],
+      "metrics": {
+        "retrieved_count": 143,
+        "unique_count": 112,
+        "excluded_count": 2,
+        "semantic_scholar_only_unique_count": 1,
+        "semantic_scholar_only_selected_count": 1,
+        "openalex_retrieved_count": 113,
+        "semantic_scholar_retrieved_count": 30
+      },
+      "budget_remaining": {
+        "requests": 91,
+        "model_calls": 30
+      }
+    },
+    {
+      "event_id": "A003",
+      "timestamp": "2026-12-10T10:46:42Z",
+      "stage": "search",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": null,
+      "action": "semantic_scholar_supplement",
+      "trigger": "OpenAlex 主检索已完成",
+      "outcome": "ok",
+      "detail": "响应 30 条，可识别 30 条。下页 offset 为 30，本轮仅取首批。 查询 https://api.semanticscholar.org/graph/v1/paper/ARXIV:2412.13670/citations?offset=0&limit=30&fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl",
+      "artifact_refs": [
+        "works.json#doi:10.18653/v1/2025.acl-long.901",
+        "candidates.json#doi:10.18653/v1/2025.acl-long.901"
+      ],
+      "metrics": {
+        "fetched_count": 30
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 30
+      }
+    },
+    {
+      "event_id": "A004",
+      "timestamp": "2026-12-10T10:46:42Z",
+      "stage": "search",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": null,
+      "action": "retrieval_finished",
+      "trigger": "已核验代表作输入",
+      "outcome": "ok",
+      "detail": "取得 OpenAlex 记录 71 条、Semantic Scholar 记录 30 条，合并与筛选后输出 20 篇候选。",
+      "artifact_refs": [
+        "works.json#doi:10.18653/v1/2025.acl-long.901",
+        "candidates.json#doi:10.18653/v1/2025.acl-long.901"
+      ],
+      "metrics": {
+        "retrieved_count": 101,
+        "unique_count": 73,
+        "excluded_count": 1,
+        "semantic_scholar_only_unique_count": 3,
+        "semantic_scholar_only_selected_count": 1,
+        "openalex_retrieved_count": 71,
+        "semantic_scholar_retrieved_count": 30
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 30
+      }
+    },
+    {
+      "event_id": "B001",
+      "timestamp": "2026-12-20T07:17:10Z",
+      "stage": "full_text",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": null,
+      "action": "full_text_locate",
+      "trigger": "读取代表作与候选施引队列",
+      "outcome": "ok",
+      "detail": "全文定位完成：候选 20 对，尝试 8 对，取得正文 8 对，定位引用 8 对（共 35 段原文片段），未取得全文 0 对，解析失败 0 对，正文未定位 0 对，预算外未查 12 对。",
+      "artifact_refs": [
+        "works.json#doi:10.52202/079017-2683",
+        "contexts.json#doi:10.52202/079017-2683"
+      ],
+      "metrics": {
+        "candidate_count": 20,
+        "full_text_attempted_count": 8,
+        "full_text_obtained_count": 8,
+        "citation_located_count": 8,
+        "fragment_count": 35,
+        "status_counts": {
+          "located": 8,
+          "not_checked_budget": 12
+        }
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 30
+      }
+    },
+    {
+      "event_id": "B002",
+      "timestamp": "2026-12-20T07:17:10Z",
+      "stage": "full_text",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": null,
+      "action": "full_text_locate",
+      "trigger": "读取代表作与候选施引队列",
+      "outcome": "ok",
+      "detail": "全文定位完成：候选 20 对，尝试 8 对，取得正文 8 对，定位引用 8 对（共 13 段原文片段），未取得全文 0 对，解析失败 0 对，正文未定位 0 对，预算外未查 12 对。",
+      "artifact_refs": [
+        "works.json#doi:10.18653/v1/2025.acl-long.901",
+        "contexts.json#doi:10.18653/v1/2025.acl-long.901"
+      ],
+      "metrics": {
+        "candidate_count": 20,
+        "full_text_attempted_count": 8,
+        "full_text_obtained_count": 8,
+        "citation_located_count": 8,
+        "fragment_count": 13,
+        "status_counts": {
+          "located": 8,
+          "not_checked_budget": 12
+        }
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 30
+      }
+    },
+    {
+      "event_id": "C001",
+      "timestamp": "2026-12-20T07:17:13.271+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2609.09575",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "ok",
+      "detail": "完成初判。模型预算 30 → 29。",
+      "artifact_refs": [
+        "contexts.json#F001-001",
+        "contexts.json#F001-002",
+        "contexts.json#F001-003"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 29
+      }
+    },
+    {
+      "event_id": "C002",
+      "timestamp": "2026-12-20T07:17:14.439+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.902",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "ok",
+      "detail": "完成初判。模型预算 29 → 28。",
+      "artifact_refs": [
+        "contexts.json#F002-001",
+        "contexts.json#F002-002"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 28
+      }
+    },
+    {
+      "event_id": "C003",
+      "timestamp": "2026-12-20T07:17:15.446+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.naacl-long.51",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "ok",
+      "detail": "完成初判。模型预算 28 → 27。",
+      "artifact_refs": [
+        "contexts.json#F003-001",
+        "contexts.json#F003-002"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 27
+      }
+    },
+    {
+      "event_id": "C004",
+      "timestamp": "2026-12-20T07:17:16.983+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-acl.398",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "ok",
+      "detail": "完成初判。模型预算 27 → 26。",
+      "artifact_refs": [
+        "contexts.json#F004-001",
+        "contexts.json#F004-002"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 26
+      }
+    },
+    {
+      "event_id": "C005",
+      "timestamp": "2026-12-20T07:17:38.014+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.naacl-long.231",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "failed",
+      "detail": "模型调用或证据校验失败（ValueError）：Model request failed: <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>",
+      "artifact_refs": [
+        "contexts.json#F005-001",
+        "contexts.json#F005-002",
+        "contexts.json#F005-003",
+        "contexts.json#F005-004",
+        "contexts.json#F005-005",
+        "contexts.json#F005-006",
+        "contexts.json#F005-007",
+        "contexts.json#F005-008"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 25
+      }
+    },
+    {
+      "event_id": "C006",
+      "timestamp": "2026-12-20T07:17:38.014+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.naacl-long.231",
+      "action": "stop",
+      "trigger": "模型调用或证据校验失败（ValueError）：Model request failed: <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E005"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 25
+      }
+    },
+    {
+      "event_id": "C007",
+      "timestamp": "2026-12-20T07:17:39.951+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.670",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "failed",
+      "detail": "模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields",
+      "artifact_refs": [
+        "contexts.json#F006-001",
+        "contexts.json#F006-002",
+        "contexts.json#F006-003",
+        "contexts.json#F006-004",
+        "contexts.json#F006-005",
+        "contexts.json#F006-006",
+        "contexts.json#F006-007",
+        "contexts.json#F006-008"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 24
+      }
+    },
+    {
+      "event_id": "C008",
+      "timestamp": "2026-12-20T07:17:39.951+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.670",
+      "action": "stop",
+      "trigger": "模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E006"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 24
+      }
+    },
+    {
+      "event_id": "C009",
+      "timestamp": "2026-12-20T07:17:41.012+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1038/s41598-026-36339-y",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "failed",
+      "detail": "模型调用或证据校验失败（ValueError）：未提取到可溯源正文证据：Quoted predicate cannot be uniquely attributed to the target",
+      "artifact_refs": [
+        "contexts.json#F007-001",
+        "contexts.json#F007-002"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 23
+      }
+    },
+    {
+      "event_id": "C010",
+      "timestamp": "2026-12-20T07:17:41.012+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1038/s41598-026-36339-y",
+      "action": "stop",
+      "trigger": "模型调用或证据校验失败（ValueError）：未提取到可溯源正文证据：Quoted predicate cannot be uniquely attributed to the target",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E007"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 23
+      }
+    },
+    {
+      "event_id": "C011",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1109/bigdata66926.2025.11401030",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "ok",
+      "detail": "完成初判。模型预算 23 → 22。",
+      "artifact_refs": [
+        "contexts.json#F008-001",
+        "contexts.json#F008-002",
+        "contexts.json#F008-003",
+        "contexts.json#F008-004",
+        "contexts.json#F008-005",
+        "contexts.json#F008-006",
+        "contexts.json#F008-007",
+        "contexts.json#F008-008"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C012",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.21105/joss.08183",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E009"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C013",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1145/3701716.3717501",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E010"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C014",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2511.16309",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E011"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C015",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2506.07747",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E012"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C016",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1007/978-3-032-06109-6_17",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E013"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C017",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1080/01621459.2026.2712002",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E014"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C018",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.1802",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E015"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C019",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2510.18908",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E016"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C020",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2505.13034",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E017"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C021",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2502.11345",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E018"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C022",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.298",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E019"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C023",
+      "timestamp": "2026-12-20T07:17:45.229+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-emnlp.1107",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E020"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 22
+      }
+    },
+    {
+      "event_id": "C024",
+      "timestamp": "2026-12-20T07:17:45.796+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2605.03762",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "ok",
+      "detail": "完成初判。模型预算 22 → 21。",
+      "artifact_refs": [
+        "contexts.json#F021-001"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 21
+      }
+    },
+    {
+      "event_id": "C025",
+      "timestamp": "2026-12-20T07:17:47.334+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.511",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "ok",
+      "detail": "完成初判。模型预算 21 → 20。",
+      "artifact_refs": [
+        "contexts.json#F022-001",
+        "contexts.json#F022-002",
+        "contexts.json#F022-003",
+        "contexts.json#F022-004"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 20
+      }
+    },
+    {
+      "event_id": "C026",
+      "timestamp": "2026-12-20T07:17:48.093+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2503.16402",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "failed",
+      "detail": "模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields",
+      "artifact_refs": [
+        "contexts.json#F023-001"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 19
+      }
+    },
+    {
+      "event_id": "C027",
+      "timestamp": "2026-12-20T07:17:48.094+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2503.16402",
+      "action": "stop",
+      "trigger": "模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E023"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 19
+      }
+    },
+    {
+      "event_id": "C028",
+      "timestamp": "2026-12-20T07:17:48.749+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2026.acl-long.1693",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "ok",
+      "detail": "完成初判。模型预算 19 → 18。",
+      "artifact_refs": [
+        "contexts.json#F024-001"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 18
+      }
+    },
+    {
+      "event_id": "C029",
+      "timestamp": "2026-12-20T07:17:49.273+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2608.02985",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "ok",
+      "detail": "完成初判。模型预算 18 → 17。",
+      "artifact_refs": [
+        "contexts.json#F025-001"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 17
+      }
+    },
+    {
+      "event_id": "C030",
+      "timestamp": "2026-12-20T07:17:49.737+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.1007/978-3-031-97144-0_14",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "ok",
+      "detail": "完成初判。模型预算 17 → 16。",
+      "artifact_refs": [
+        "contexts.json#F026-001"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 16
+      }
+    },
+    {
+      "event_id": "C031",
+      "timestamp": "2026-12-20T07:17:50.992+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2508.02045",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "ok",
+      "detail": "完成初判。模型预算 16 → 15。",
+      "artifact_refs": [
+        "contexts.json#F027-001",
+        "contexts.json#F027-002"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 15
+      }
+    },
+    {
+      "event_id": "C032",
+      "timestamp": "2026-12-20T07:17:51.876+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.1085",
+      "action": "assess",
+      "trigger": "读取初始定位片段。",
+      "outcome": "ok",
+      "detail": "完成初判。模型预算 15 → 14。",
+      "artifact_refs": [
+        "contexts.json#F028-001",
+        "contexts.json#F028-002"
+      ],
+      "metrics": {
+        "model_calls_used": 1,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "C033",
+      "timestamp": "2026-12-20T07:17:51.876+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.776",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E029"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "C034",
+      "timestamp": "2026-12-20T07:17:51.876+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2605.19999",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E030"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "C035",
+      "timestamp": "2026-12-20T07:17:51.876+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2603.02212",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E031"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "C036",
+      "timestamp": "2026-12-20T07:17:51.876+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2606.23313",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E032"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "C037",
+      "timestamp": "2026-12-20T07:17:51.876+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/2026.finnlp-1.29",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E033"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "C038",
+      "timestamp": "2026-12-20T07:17:51.876+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.27",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E034"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "C039",
+      "timestamp": "2026-12-20T07:17:51.876+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2504.18838",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E035"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "C040",
+      "timestamp": "2026-12-20T07:17:51.876+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-acl.1249",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E036"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "C041",
+      "timestamp": "2026-12-20T07:17:51.876+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.1109/taffc.2025.3631581",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E037"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "C042",
+      "timestamp": "2026-12-20T07:17:51.877+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2608.05179",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E038"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "C043",
+      "timestamp": "2026-12-20T07:17:51.877+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2505.02686",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E039"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "C044",
+      "timestamp": "2026-12-20T07:17:51.877+00:00",
+      "stage": "assessment",
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-acl.1003",
+      "action": "stop",
+      "trigger": "已达到每篇代表作 8 次全文核查预算。",
+      "outcome": "stopped",
+      "detail": "保留未确认状态。",
+      "artifact_refs": [
+        "evidence.json#E040"
+      ],
+      "metrics": {
+        "model_calls_used": 0,
+        "requests_used": 0
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    },
+    {
+      "event_id": "D001",
+      "timestamp": "2026-12-20T07:17:51Z",
+      "stage": "report",
+      "target_work_id": null,
+      "citing_work_id": null,
+      "action": "generate_report",
+      "trigger": "A/B/C 产物齐备，执行集成校验与中文报告生成",
+      "outcome": "ok",
+      "detail": "汇总 2 篇代表作、40 条候选论文对、40 条证据记录，产出 process.json、coverage.json 与 report.html。",
+      "artifact_refs": [
+        "process.json",
+        "coverage.json",
+        "report.html"
+      ],
+      "metrics": {
+        "works": 2,
+        "candidates": 40,
+        "included": 4,
+        "filtered": 8,
+        "unknown": 28
+      },
+      "budget_remaining": {
+        "requests": 89,
+        "model_calls": 14
+      }
+    }
+  ]
+}

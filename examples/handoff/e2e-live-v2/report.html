@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>学者引用影响力调研报告 · Xiaobao Wu (e2e-live-v2)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --border: #dfe5ee;
+      --text: #1c2536;
+      --muted: #5a677d;
+      --primary: #144d73;
+      --primary-soft: #eaf3fa;
+      --ok: #137333;
+      --ok-bg: #e6f4ea;
+      --filter: #5f6368;
+      --filter-bg: #f1f3f4;
+      --warn: #b06000;
+      --warn-bg: #fef7e0;
+      --err: #b3261e;
+      --err-bg: #fce8e6;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, .mono { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: 0.9em; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #103b58 0%, #1d5d86 100%);
+      color: #fff;
+      padding: 28px 32px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(16, 59, 88, 0.14);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.75rem; line-height: 1.3; }
+    .hero a { color: #c7e6ff; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 0.92rem; opacity: 0.95; margin-top: 10px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .kpi .kpi-label { font-size: 0.82rem; color: var(--muted); }
+    .kpi .kpi-val { font-size: 1.55rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .kpi.kpi-ok .kpi-val { color: var(--ok); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 6px;
+    }
+    h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    h4 { margin: 0 0 8px; font-size: 0.98rem; color: var(--primary); }
+    .small { font-size: 0.87rem; }
+    .muted { color: var(--muted); }
+    .strong { font-weight: 600; }
+    .strong-ok { color: var(--ok); font-weight: 700; }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px 18px;
+      font-size: 0.92rem;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+    th { background: #f2f6fa; color: #24344d; font-weight: 600; white-space: nowrap; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.total-row td { background: #f8fafd; border-top: 2px solid var(--border); }
+    .work-header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .work-index {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .meta-line { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px 18px; margin: 10px 0; font-size: 0.92rem; }
+    .tags-row, .labels-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .tag {
+      background: #f0f4f8;
+      border: 1px solid #d9e2ec;
+      color: #334e68;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-family: ui-monospace, monospace;
+    }
+    .contrib-box { background: #fafbfd; border-left: 3px solid var(--primary); padding: 10px 14px; margin: 10px 0; font-size: 0.92rem; }
+    .contrib-box ul { margin: 6px 0 0 18px; padding: 0; }
+    .summary-box { background: #f4f9fd; border: 1px solid #cfe3f2; border-radius: 8px; padding: 14px 16px; margin-top: 12px; }
+    .summary-box p { margin: 6px 0; }
+    .ev-ref {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 0 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, monospace;
+      font-weight: 600;
+      font-size: 0.88em;
+    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .group-heading { margin: 18px 0 10px; color: #24344d; font-size: 1.04rem; }
+    .evidence-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid #9aa5b1;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .evidence-item.decision-included { border-left-color: var(--ok); }
+    .evidence-item.decision-filtered { border-left-color: #80868b; }
+    .evidence-item.decision-unknown { border-left-color: var(--warn); }
+    .evidence-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .evidence-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .ev-id-pill { font-family: ui-monospace, monospace; font-weight: 700; color: var(--primary); }
+    .citing-title { font-size: 0.98rem; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-included { background: var(--ok-bg); color: var(--ok); }
+    .badge-filtered { background: var(--filter-bg); color: var(--filter); }
+    .badge-unknown { background: var(--warn-bg); color: var(--warn); }
+    .badge-status { background: #eef2f6; color: #3e4c59; }
+    .label-support { background: #e6f4ea; color: #137333; }
+    .label-filter { background: #f1f3f4; color: #4a5568; }
+    .label-neutral { background: #f8f9fa; color: #6c757d; }
+    .badge-stage { background: #e8f0fe; color: #1967d2; }
+    .badge-outcome-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-outcome-failed { background: var(--err-bg); color: var(--err); }
+    .badge-outcome-skipped { background: var(--filter-bg); color: var(--filter); }
+    .badge-outcome-stopped { background: var(--warn-bg); color: var(--warn); }
+    .ac-verified { background: var(--ok-bg); color: var(--ok); }
+    .ac-unverified { background: var(--filter-bg); color: var(--filter); }
+    .ac-ambiguous { background: var(--warn-bg); color: var(--warn); }
+    .assessment-box { margin: 8px 0; font-size: 0.92rem; }
+    .fragment-box {
+      background: #fafcff;
+      border: 1px solid #e1ebf4;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+    .fragment-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.83rem; color: var(--muted); }
+    .fragment-box blockquote {
+      margin: 6px 0;
+      padding: 6px 12px;
+      border-left: 3px solid #6b9ac4;
+      background: #fff;
+      font-size: 0.9rem;
+      color: #1f2933;
+    }
+    .context-details { margin-top: 6px; font-size: 0.84rem; }
+    .context-details summary { cursor: pointer; color: var(--primary); }
+    .context-text { background: #f7f9fb; padding: 8px 10px; border-radius: 4px; white-space: pre-wrap; margin: 6px 0 0; }
+    .author-check-box { background: #f7fbf8; border: 1px solid #d4ead9; border-radius: 6px; padding: 8px 12px; margin: 8px 0; font-size: 0.88rem; }
+    .author-check-box ul { margin: 4px 0 0 18px; padding: 0; }
+    .note-muted { background: #f8f9fa; border: 1px dashed var(--border); padding: 10px 12px; border-radius: 6px; color: var(--muted); }
+    .event-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      background: #fcfdff;
+    }
+    .event-card.outcome-failed { border-left-color: var(--err); }
+    .event-card.outcome-stopped { border-left-color: var(--warn); }
+    .event-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 4px; }
+    .action-chip, .ref-chip { background: #edf2f7; padding: 1px 6px; border-radius: 4px; }
+    .hidden { display: none !important; }
+    .toc { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 0.9rem; margin-bottom: 16px; }
+    @media print {
+      body { background: #fff; }
+      .filter-bar, .toc { display: none; }
+      .card, .evidence-item { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>学者引用影响力调研报告：Xiaobao Wu</h1>
+      <div>上海交通大学计算机学院  · <a href='https://bobxwu.github.io/' target='_blank' rel='noopener'>个人主页</a> · <a href='https://www.cs.sjtu.edu.cn/jiaoshiml/wuxiaobao.html' target='_blank' rel='noopener'>官方教师名录</a></div>
+      <div class="hero-meta">
+        <span>运行编号：<code>e2e-live-v2</code></span>
+        <span>调查区间：2024-01-01 至 2026-12-05</span>
+        <span>数据源：openalex、semantic_scholar、arxiv</span>
+        <span>外部请求消耗：11 / 100</span>
+        <span>模型调用消耗：16 / 30</span>
+      </div>
+    </header>
+
+    <nav class="toc">
+      <a href="#sec-scope">一、调研范围与规则</a>
+      <a href="#sec-coverage">二、覆盖统计</a>
+      <a href="#sec-works">三、代表作影响力综述</a>
+      <a href="#sec-authors">四、高影响力引用者核验</a>
+      <a href="#sec-evidence">五、完整可回查证据表</a>
+      <a href="#sec-process">六、智能体决策轨迹</a>
+      <a href="#sec-limits">七、局限与边界说明</a>
+    </nav>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">入选代表作</div><div class="kpi-val">2</div></div>
+      <div class="kpi"><div class="kpi-label">入队候选论文对</div><div class="kpi-val">40</div></div>
+      <div class="kpi"><div class="kpi-label">完成正文定位</div><div class="kpi-val">16</div></div>
+      <div class="kpi kpi-ok"><div class="kpi-label">纳入正向影响力</div><div class="kpi-val">4</div></div>
+      <div class="kpi"><div class="kpi-label">按规则过滤</div><div class="kpi-val">8</div></div>
+      <div class="kpi"><div class="kpi-label">用途未知 / 未查</div><div class="kpi-val">28</div></div>
+    </section>
+
+    <section class="card" id="sec-scope">
+      <h2>一、调研范围、筛选规则与预算说明</h2>
+      <div class="scope-grid">
+        <div><strong>代表作筛选规则：</strong>从吴小宝老师已核对的一作论文中，优先选取主题建模与大模型评测各一篇，要求贡献明确且已有公开后续引用线索</div>
+        <div><strong>候选施引筛选规则：</strong>按 DOI、arXiv ID 与题名作者归并。筛选在目标论文最早公开后发表的施引论文，优先有公开全文和实质影响线索的候选</div>
+        <div><strong>重点关注方向：</strong>主题建模方法的评价与采用，以及大模型数据污染评测框架的复用与扩展</div>
+        <div>
+          <strong>预算与截断设置：</strong>
+          最多 2 篇代表作；
+          每篇至多 20 篇候选；
+          每篇至多尝试 8 篇全文；
+          总请求上限 100，总模型调用上限 30。
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="sec-coverage">
+      <h2>二、覆盖统计（单位：论文对）</h2>
+      <p class="small muted">同一篇施引论文的多处引用或不同版本（如预印本与正式版）已归并为一个论文对，仅计一次独立支持；<code>已纳入 + 已过滤 + 未知 = 入队候选数</code>。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>代表作</th>
+              <th class="num">原始检索</th>
+              <th class="num">去重唯一</th>
+              <th class="num">规则排除</th>
+              <th class="num">入队候选</th>
+              <th class="num">尝试全文</th>
+              <th class="num">取得正文</th>
+              <th class="num">定位引用</th>
+              <th class="num">已纳入</th>
+              <th class="num">已过滤</th>
+              <th class="num">未知</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href='#work-doi:10.52202/079017-2683'><strong>FASTopic</strong></a><div class='muted small'>doi:10.52202/079017-2683</div></td><td class='num'>143</td><td class='num'>112</td><td class='num'>2</td><td class='num'>20</td><td class='num'>8</td><td class='num'>8</td><td class='num'>8</td><td class='num strong-ok'>4</td><td class='num'>1</td><td class='num'>15</td></tr><tr><td><a href='#work-doi:10.18653/v1/2025.acl-long.901'><strong>AntiLeakBench</strong></a><div class='muted small'>doi:10.18653/v1/2025.acl-long.901</div></td><td class='num'>101</td><td class='num'>73</td><td class='num'>1</td><td class='num'>20</td><td class='num'>8</td><td class='num'>8</td><td class='num'>8</td><td class='num strong-ok'>0</td><td class='num'>7</td><td class='num'>13</td></tr><tr class='total-row'><td><strong>合计（单位：论文对）</strong></td><td class='num'>244</td><td class='num'>185</td><td class='num'>3</td><td class='num'>40</td><td class='num'>16</td><td class='num'>16</td><td class='num'>16</td><td class='num strong-ok'>4</td><td class='num'>8</td><td class='num'>28</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-works">
+      <div class="card">
+        <h2>三、代表作筛选依据与逐篇影响力综述</h2>
+        <p class="small muted">点击任意证据编号（如 <code>[E001]</code>）即可跳转至下方对应原文短引、页码/章节位置与来源链接。</p>
+      </div>
+      
+        <article class="card work-card" id="work-doi:10.52202/079017-2683">
+          <div class="work-header">
+            <span class="work-index">代表作 1</span>
+            <h3>FASTopic: Pretrained Transformer is a Fast, Adaptive, Stable, and Transferable Topic Model</h3>
+          </div>
+          <div class="meta-line">
+            <span>发表年份：2024</span>
+            <span>最早公开日期：2024-05-28</span>
+            <span>作者：Xiaobao Wu、Thong Nguyen、Delvin Zhang、William Wang、Anh Luu</span>
+          </div>
+          <div class="tags-row"><span class='tag'>doi: 10.52202/079017-2683</span> <span class='tag'>arxiv: 2405.17978</span> <span class='tag'>openalex: W4415796369</span></div>
+          <div class="meta-grid">
+            <div>
+              <strong>入选依据：</strong>吴小宝老师一作的神经主题建模方法论文，有正式全文和公开实验施引样本，作为首篇联调对象。
+            </div>
+            <div>
+              <strong>身份消歧依据：</strong>已核对教师主页及官方名录所列代表作，再用正式 DOI 与图谱首位作者交叉确认。
+              <div class="small muted">核验来源：<a href='https://www.cs.sjtu.edu.cn/jiaoshiml/wuxiaobao.html' target='_blank' rel='noopener'>sjtu</a> · <a href='https://bobxwu.github.io/' target='_blank' rel='noopener'>personal_homepage</a></div>
+            </div>
+          </div>
+          <div class="small muted">公开版本入口：<a href='https://papers.neurips.cc/paper_files/paper/2024/file/998f8d8ff2697da2eae5f87143668754-Paper-Conference.pdf' target='_blank' rel='noopener'>published (pdf)</a> · <a href='https://arxiv.org/pdf/2405.17978' target='_blank' rel='noopener'>preprint (pdf)</a> · <a href='https://doi.org/10.52202/079017-2683' target='_blank' rel='noopener'>published (unknown)</a></div>
+          <div class="contrib-box"><strong>核心贡献要点：</strong><ul><li>通过双重语义关系重构，从预训练文档表示、主题向量和词向量学习主题。</li><li>使用嵌入传输计划约束文档、主题和词之间的语义关系。</li></ul></div>
+          <div class="summary-box">
+            <h4>单篇引用影响力摘要</h4>
+            <p>在本次已核查的 20 篇候选施引论文中（完成正文定位 8 篇），共确认 <strong>4 篇</strong>论文对提供了正向实质影响力证据：4 篇在正文中给出明确正面评价（<a class="ev-ref" href="#evidence-E002" data-evidence-id="E002">[E002]</a> <a class="ev-ref" href="#evidence-E003" data-evidence-id="E003">[E003]</a> <a class="ev-ref" href="#evidence-E004" data-evidence-id="E004">[E004]</a> <a class="ev-ref" href="#evidence-E008" data-evidence-id="E008">[E008]</a>）。</p>
+<p>其余已定位正文的文献中，<strong>1 篇</strong>属于基线对比、泛泛背景提及或局限性讨论，已按规则过滤未计入正向影响力证据（涉及标签：泛泛背景提及 1 次、基线对比 1 次）（<a class="ev-ref" href="#evidence-E001" data-evidence-id="E001">[E001]</a>）；另有 <strong>15 篇</strong>引用用途未确认，未纳入正向统计（3 篇已定位正文但因证据不足、模型限制或预算上限暂保留未知；12 篇超出单篇全文核查预算尚未检查）。<strong>本次结论严格限定于本次实际核查材料。</strong></p>
+          </div>
+        </article>
+        
+        <article class="card work-card" id="work-doi:10.18653/v1/2025.acl-long.901">
+          <div class="work-header">
+            <span class="work-index">代表作 2</span>
+            <h3>AntiLeakBench: Preventing Data Contamination by Automatically Constructing Benchmarks with Updated Real-World Knowledge</h3>
+          </div>
+          <div class="meta-line">
+            <span>发表年份：2025</span>
+            <span>最早公开日期：2024-12-18</span>
+            <span>作者：Xiaobao Wu、Liangming Pan、Yuxi Xie、Ruiwen Zhou、Shuai Zhao、Yubo Ma 等 10 位作者</span>
+          </div>
+          <div class="tags-row"><span class='tag'>doi: 10.18653/v1/2025.acl-long.901</span> <span class='tag'>arxiv: 2412.13670</span> <span class='tag'>openalex: W4412944919</span></div>
+          <div class="meta-grid">
+            <div>
+              <strong>入选依据：</strong>吴小宝老师一作的大模型评测论文，具有正式全文和公开施引记录，可检验引用预印本时的版本归并。
+            </div>
+            <div>
+              <strong>身份消歧依据：</strong>已核对教师主页及官方名录所列代表作，再用正式 DOI 与图谱首位作者交叉确认。
+              <div class="small muted">核验来源：<a href='https://www.cs.sjtu.edu.cn/jiaoshiml/wuxiaobao.html' target='_blank' rel='noopener'>sjtu</a> · <a href='https://bobxwu.github.io/' target='_blank' rel='noopener'>personal_homepage</a></div>
+            </div>
+          </div>
+          <div class="small muted">公开版本入口：<a href='https://aclanthology.org/2025.acl-long.901.pdf' target='_blank' rel='noopener'>published (pdf)</a> · <a href='https://arxiv.org/pdf/2412.13670' target='_blank' rel='noopener'>preprint (pdf)</a></div>
+          <div class="contrib-box"><strong>核心贡献要点：</strong><ul><li>利用时间截断后出现的新知识构造大模型评测问题和支持文档。</li><li>自动化构建与更新评测集，以缓解评测数据污染。</li></ul></div>
+          <div class="summary-box">
+            <h4>单篇引用影响力摘要</h4>
+            <p>在本次已核查的 20 篇候选施引论文中（完成正文定位 8 篇），暂未在已读正文中确认符合纳入标准的高价值正向实质影响力证据（《AntiLeakBench: Preventing Data Contamination by Automatically Constructing Benchmarks with Updated Real-World Knowledge》）。未发现不代表在未核查文献或更广范围内不存在正向影响。</p>
+<p>其余已定位正文的文献中，<strong>7 篇</strong>属于基线对比、泛泛背景提及或局限性讨论，已按规则过滤未计入正向影响力证据（涉及标签：泛泛背景提及 6 次、基线对比 1 次）（<a class="ev-ref" href="#evidence-E021" data-evidence-id="E021">[E021]</a> <a class="ev-ref" href="#evidence-E022" data-evidence-id="E022">[E022]</a> <a class="ev-ref" href="#evidence-E024" data-evidence-id="E024">[E024]</a> <a class="ev-ref" href="#evidence-E025" data-evidence-id="E025">[E025]</a> <a class="ev-ref" href="#evidence-E026" data-evidence-id="E026">[E026]</a> <a class="ev-ref" href="#evidence-E027" data-evidence-id="E027">[E027]</a> <a class="ev-ref" href="#evidence-E028" data-evidence-id="E028">[E028]</a>）；另有 <strong>13 篇</strong>引用用途未确认，未纳入正向统计（1 篇已定位正文但因证据不足、模型限制或预算上限暂保留未知；12 篇超出单篇全文核查预算尚未检查）。<strong>本次结论严格限定于本次实际核查材料。</strong></p>
+          </div>
+        </article>
+        
+    </section>
+
+    <section class="card" id="sec-authors">
+      <h2>四、高影响力引用者身份核验</h2>
+      <p class='note-muted'>本次运行未接入外部或本地权威作者头衔核验来源（<code>author_checks: []</code>），因此不对任何施引论文作者作“知名学者 / Fellow / 院士”头衔推断；所有引用判断均严格归属于对应施引论文作者团队。</p>
+    </section>
+
+    <section class="card" id="sec-evidence">
+      <h2>五、完整可回查证据表</h2>
+      <div class="filter-bar">
+        <span class="small muted">按判定筛选：</span>
+        <button type="button" class="filter-btn active" data-filter="all">全部 (40)</button>
+        <button type="button" class="filter-btn" data-filter="included">已纳入 (4)</button>
+        <button type="button" class="filter-btn" data-filter="filtered">已过滤 (8)</button>
+        <button type="button" class="filter-btn" data-filter="unknown">未知 (28)</button>
+      </div>
+      
+        <div class="work-evidence-group" data-work-group="doi:10.52202/079017-2683">
+          <h3 class="group-heading">代表作 1 · FASTopic（共 20 条候选证据）</h3>
+          
+            <div class="evidence-item decision-filtered" id="evidence-E001" data-decision="filtered" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E001">[E001]</span>
+                  <span class="badge badge-filtered">已过滤</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">Beyond Top Words: MonoTM for Topic Modeling with Interpretable Monosemantic Features</strong>
+                </div>
+                <div class="small muted mono">arxiv:2609.09575</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Una Joh、Bei-Yang Yu</span>
+                <span>优先级：#1</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://www.semanticscholar.org/paper/459ec2504731be105f481d62a9f01004aedf011a' target='_blank' rel='noopener'>semantic_scholar</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-filter'>泛泛背景提及</span><span class='badge label-filter'>基线对比</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>施引论文作者团队：背景提及（[F001-001] FASTopic further leverages pretrained transformers while modeling document–topic and topic–word relations in a uni-fied framework designed to be fast, stable, and transferable (Wu et al., 2024b).），实验基线比较（[F001-002] We compare against (i) classical BoW-LDA (Blei et al., 2003) and (ii) other state-of-the-art neural topic models that output document–topic mixtures: CombinedTM (Bianchi et al., 2021a), ZeroShotTM (Bianchi et al., 2021b), ECRTM (Wu et al., 2023), FASTopic (Wu et al., 2024b), and S3 (Kardos et al., 2025).）。在以下实验条件下（To ensure a fair comparison, all baselines that use document embeddings—CombinedTM, Ze-roShotTM, FASTopic, and S3—are run with the same llama-embed-nemotron-8b document em-beddings used by MonoTM. [F001-003]），实验基线比较（[F001-003~1] all baselines that use document embeddings—CombinedTM, Ze-roShotTM, FASTopic, and S3—are run with the same llama-embed-nemotron-8b document em-beddings used by MonoTM）。
+              </div>
+              <div class="small muted">正文定位记录：共 38 页；找到 4 处候选引用位置，保留 3 段正文证据，候选位置中 2 处带显式引用标记；参考文献条目在第 11 页按题名核对。</div>
+              
+              
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F001-001</span>
+                    <span>位置：第 2 页 · §2.2 Topic Modeling</span>
+                    <span>引用标记：<code>(Wu et al., 2024b)</code></span>
+                    <span>所读版本：<a href='https://arxiv.org/pdf/2609.09575' target='_blank' rel='noopener'>preprint / pdf</a></span>
+                  </div>
+                  <blockquote>“FASTopic further leverages pretrained transformers while modeling document–topic and topic–word relations in a uni-fied framework designed to be fast, stable, and transferable (Wu et al., 2024b).”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. FASTopic: pretrained transformer is a fast, adaptive, stable, and transferable topic model.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">FASTopic further leverages pretrained transformers while modeling document–topic and topic–word relations in a uni-fied framework designed to be fast, stable, and transferable (Wu et al., 2024b).</p>
+                  </details>
+                </div>
+                
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F001-002</span>
+                    <span>位置：第 5 页 · §5.2 RQ2: When Do SAE Features Support</span>
+                    <span>引用标记：<code>(Wu et al., 2024b)</code></span>
+                    <span>所读版本：<a href='https://arxiv.org/pdf/2609.09575' target='_blank' rel='noopener'>preprint / pdf</a></span>
+                  </div>
+                  <blockquote>“We compare against (i) classical BoW-LDA (Blei et al., 2003) and (ii) other state-of-the-art neural topic models that output document–topic mixtures: CombinedTM (Bianchi et al., 2021a), ZeroShotTM (Bianchi et al., 2021b), ECRTM (Wu et al., 2023), FASTopic (Wu et al., 2024b), and S3 (Kardos et al., 2025).”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. FASTopic: pretrained transformer is a fast, adaptive, stable, and transferable topic model.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">We compare against (i) classical BoW-LDA (Blei et al., 2003) and (ii) other state-of-the-art neural topic models that output document–topic mixtures: CombinedTM (Bianchi et al., 2021a), ZeroShotTM (Bianchi et al., 2021b), ECRTM (Wu et al., 2023), FASTopic (Wu et al., 2024b), and S3 (Kardos et al., 2025).</p>
+                  </details>
+                </div>
+                
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F001-003</span>
+                    <span>位置：第 5 页 · §5.2 RQ2: When Do SAE Features Support</span>
+                    <span>引用标记：<code>FASTopic</code></span>
+                    <span>所读版本：<a href='https://arxiv.org/pdf/2609.09575' target='_blank' rel='noopener'>preprint / pdf</a></span>
+                  </div>
+                  <blockquote>“To ensure a fair comparison, all baselines that use document embeddings—CombinedTM, Ze-roShotTM, FASTopic, and S3—are run with the same llama-embed-nemotron-8b document em-beddings used by MonoTM.”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. FASTopic: pretrained transformer is a fast, adaptive, stable, and transferable topic model.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">To ensure a fair comparison, all baselines that use document embeddings—CombinedTM, Ze-roShotTM, FASTopic, and S3—are run with the same llama-embed-nemotron-8b document em-beddings used by MonoTM.</p>
+                  </details>
+                </div>
+                
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F001-003~1</span>
+                    <span>位置：第 5 页 · §5.2 RQ2: When Do SAE Features Support</span>
+                    <span>引用标记：<code>FASTopic</code></span>
+                    <span>所读版本：<a href='https://arxiv.org/pdf/2609.09575' target='_blank' rel='noopener'>preprint / pdf</a></span>
+                  </div>
+                  <blockquote>“all baselines that use document embeddings—CombinedTM, Ze-roShotTM, FASTopic, and S3—are run with the same llama-embed-nemotron-8b document em-beddings used by MonoTM”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. FASTopic: pretrained transformer is a fast, adaptive, stable, and transferable topic model.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">To ensure a fair comparison, all baselines that use document embeddings—CombinedTM, Ze-roShotTM, FASTopic, and S3—are run with the same llama-embed-nemotron-8b document em-beddings used by MonoTM.</p>
+                  </details>
+                </div>
+                
+            </div>
+            
+            <div class="evidence-item decision-included" id="evidence-E002" data-decision="included" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E002">[E002]</span>
+                  <span class="badge badge-included">已纳入</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">LLM-Guided Semantic-Aware Clustering for Topic Modeling</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.acl-long.902</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Jianghan Liu、Ziyu Shang、Wenjun Ke、Peng Wang、Zhizhao Luo 等 8 位作者</span>
+                <span>优先级：#2</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4412944965' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-support'>明确正面评价</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>施引论文作者团队：明确正面评价（[F002-002~1] We see that our LiSA surpasses all traditional topic models, as well as reaches compet-itive performance against strong neural topic mod-els (FASTopic).）。
+              </div>
+              <div class="small muted">正文定位记录：共 16 页；找到 4 处候选引用位置，保留 2 段正文证据，候选位置中 3 处带显式引用标记；参考文献条目在第 11 页按题名核对。</div>
+              
+              
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F002-002~1</span>
+                    <span>位置：第 8 页 · §4.2.2 Topic Quality</span>
+                    <span>引用标记：<code>(Wu et al., 2023, 2024a)</code></span>
+                    <span>所读版本：<a href='https://aclanthology.org/2025.acl-long.902.pdf' target='_blank' rel='noopener'>published / pdf</a></span>
+                  </div>
+                  <blockquote>“We see that our LiSA surpasses all traditional topic models, as well as reaches compet-itive performance against strong neural topic mod-els (FASTopic).”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Thong Nguyen, Delvin Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">We see that our LiSA surpasses all traditional topic models, as well as reaches compet-itive performance against strong neural topic mod-els (FASTopic). Recent studies have highlighted that variations in dataset pre-processing settings, including factors such as minimum and maximum document frequency, vocabulary size constraints, and the use of stop word sets, significantly influ-ence the outcomes of topic modeling (Wu et al., 2023, 2024a).</p>
+                  </details>
+                </div>
+                
+            </div>
+            
+            <div class="evidence-item decision-included" id="evidence-E003" data-decision="included" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E003">[E003]</span>
+                  <span class="badge badge-included">已纳入</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">GloCOM: A Short Text Neural Topic Model via Global Clustering Context</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.naacl-long.51</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Quang Duc Nguyen、Tung Nguyen、Duc Anh Nguyen、Linh Ngo Van、Sang Dinh 等 6 位作者</span>
+                <span>优先级：#3</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4411119499' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-support'>明确正面评价</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>施引论文作者团队：明确正面评价（[F003-001~1] FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying topics via word, topic, and document embeddings.）。
+              </div>
+              <div class="small muted">正文定位记录：共 16 页；找到 8 处候选引用位置，保留 2 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 12 页按题名核对。</div>
+              
+              
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F003-001~1</span>
+                    <span>位置：第 6 页 · §4.1 Experimental Setups</span>
+                    <span>引用标记：<code>(Wu et al., 2024b)</code></span>
+                    <span>所读版本：<a href='https://aclanthology.org/2025.naacl-long.51.pdf' target='_blank' rel='noopener'>published / pdf</a></span>
+                  </div>
+                  <blockquote>“FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying topics via word, topic, and document embeddings.”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: A fast, adaptive, stable, and transferable topic modeling paradigm.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">For conven-tional topic models, we consider (i) ProdLDA (Sri-vastava and Sutton, 2017), a pioneering VAE-based topic model; (ii) ETM (Dieng et al., 2020), which incorporates word embeddings; (iii) ECRTM (Wu et al., 2023), based on ETM with regulariza-tion between word and topic embeddings; (iv) FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying topics via word, topic, and document embeddings.</p>
+                  </details>
+                </div>
+                
+            </div>
+            
+            <div class="evidence-item decision-included" id="evidence-E004" data-decision="included" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E004">[E004]</span>
+                  <span class="badge badge-included">已纳入</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">Topic Modeling for Short Texts via Optimal Transport-Based Clustering</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.findings-acl.398</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Tu Vu、Manh Do、Tung Nguyen、Linh Ngo Van、Sang Dinh 等 6 位作者</span>
+                <span>优先级：#4</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4412888380' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-support'>明确正面评价</span><span class='badge label-filter'>基线对比</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>施引论文作者团队：明确正面评价（[F004-001~1] FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying top-ics via word, topic, and document embeddings.），实验基线比较（[F004-002] It significantly outperforms neural topic models (ProdLDA, ETM, ECRTM, FASTopic), short-text specific models (NQTM, TSCTM, KNNTM) and also its base model GloCOM, establishing state-of-the-art results by a large margin.）。
+              </div>
+              <div class="small muted">正文定位记录：共 15 页；找到 4 处候选引用位置，保留 2 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 11 页按题名核对。</div>
+              
+              
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F004-001~1</span>
+                    <span>位置：第 8 页 · §4.1 Settings</span>
+                    <span>引用标记：<code>(Wu et al., 2024b)</code></span>
+                    <span>所读版本：<a href='https://aclanthology.org/2025.findings-acl.398.pdf' target='_blank' rel='noopener'>published / pdf</a></span>
+                  </div>
+                  <blockquote>“FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying top-ics via word, topic, and document embeddings.”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">(Srivastava and Sutton, 2017), a pioneering VAE-based topic model; ETM (Dieng et al., 2020) in-corporates word embeddings; ECRTM (Wu et al., 2023a), based on ETM with regularization between word and topic embeddings; FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying top-ics via word, topic, and document embeddings.</p>
+                  </details>
+                </div>
+                
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F004-002</span>
+                    <span>位置：第 8 页 · §4.2 Topic and Doc-topic Distribution Quality</span>
+                    <span>引用标记：<code>FASTopic</code></span>
+                    <span>所读版本：<a href='https://aclanthology.org/2025.findings-acl.398.pdf' target='_blank' rel='noopener'>published / pdf</a></span>
+                  </div>
+                  <blockquote>“It significantly outperforms neural topic models (ProdLDA, ETM, ECRTM, FASTopic), short-text specific models (NQTM, TSCTM, KNNTM) and also its base model GloCOM, establishing state-of-the-art results by a large margin.”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">It significantly outperforms neural topic models (ProdLDA, ETM, ECRTM, FASTopic), short-text specific models (NQTM, TSCTM, KNNTM) and also its base model GloCOM, establishing state-of-the-art results by a large margin.</p>
+                  </details>
+                </div>
+                
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E005" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E005">[E005]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">Sharpness-Aware Minimization for Topic Models with High-Quality Document Representations</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.naacl-long.231</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Tung Nguyen、Tue Le、Hoang Tran Vuong、Quang Duc Nguyen、Duc Anh Nguyen 等 8 位作者</span>
+                <span>优先级：#5</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4411119579' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>模型调用或证据校验失败（ValueError）：Model request failed: &lt;urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。&gt;
+              </div>
+              <div class="small muted">正文定位记录：共 18 页；找到 25 处候选引用位置，保留 8 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 9 页按题名核对。</div>
+              
+              <div class='note-muted small'>正文已定位 8 段候选片段，但本次未形成可确认引用结论（详见评估说明）。</div>
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E006" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E006">[E006]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">Neural Topic Modeling via Contextual and Graph Information Fusion</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.emnlp-main.670</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Jiyuan Liu、Jiaxing Yan、Chunjiang Zhu、Xingyu Liu、Li Qing 等 6 位作者</span>
+                <span>优先级：#6</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4416036493' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields
+              </div>
+              <div class="small muted">正文定位记录：共 17 页；找到 20 处候选引用位置，保留 8 段正文证据，候选位置中 6 处带显式引用标记；参考文献条目在第 12 页按题名核对。</div>
+              
+              <div class='note-muted small'>正文已定位 8 段候选片段，但本次未形成可确认引用结论（详见评估说明）。</div>
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E007" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E007">[E007]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">Exploiting topic analysis models to explore psychological dimensions in social media data</strong>
+                </div>
+                <div class="small muted mono">doi:10.1038/s41598-026-36339-y</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Manuel Couto、Javier Parapar、David E. Losada</span>
+                <span>优先级：#7</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W7125476076' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>模型调用或证据校验失败（ValueError）：未提取到可溯源正文证据：Quoted predicate cannot be uniquely attributed to the target
+              </div>
+              <div class="small muted">正文定位记录：共 21 页；找到 2 处候选引用位置，保留 2 段正文证据，未发现显式引用标记，按已核对的正文名称与参考文献条目匹配；参考文献条目在第 20 页按题名核对。</div>
+              
+              <div class='note-muted small'>正文已定位 2 段候选片段，但本次未形成可确认引用结论（详见评估说明）。</div>
+            </div>
+            
+            <div class="evidence-item decision-included" id="evidence-E008" data-decision="included" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E008">[E008]</span>
+                  <span class="badge badge-included">已纳入</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">SciTopic: Enhancing Topic Discovery in Scientific Literature Through Advanced LLM</strong>
+                </div>
+                <div class="small muted mono">doi:10.1109/bigdata66926.2025.11401030</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Pengjiang Li、Zaitian Wang、Xinhao Zhang、Ran Zhang、Lu Jiang 等 7 位作者</span>
+                <span>优先级：#8</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W7134202461' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-filter'>泛泛背景提及</span><span class='badge label-filter'>基线对比</span><span class='badge label-support'>明确正面评价</span><span class='badge label-filter'>局限 / 负向讨论</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>施引论文作者团队：背景提及（[F008-004] (x) FASTopic [19] introduces dual semantic-relation reconstruction for adaptive, stable, and transferable topic discovery.），实验基线比较（[F008-006] We qualitatively compared LDA, BERTopic, Fastopic, and SciTopic across topic clarity, distinc-tiveness, and keyword diversity.），明确正面评价（[F008-007] Fastopic covers diverse concepts but includes low-relevance terms that dilute focus, while LDA suffers from generic, overlapping terms with low specificity.），指出局限（[F008-007] Fastopic covers diverse concepts but includes low-relevance terms that dilute focus, while LDA suffers from generic, overlapping terms with low specificity.）。
+              </div>
+              <div class="small muted">正文定位记录：共 10 页；找到 13 处候选引用位置，保留 8 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 9 页按题名核对。</div>
+              
+              
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F008-004</span>
+                    <span>位置：第 6 页</span>
+                    <span>引用标记：<code>[19]</code></span>
+                    <span>所读版本：<a href='https://arxiv.org/pdf/2508.20514' target='_blank' rel='noopener'>preprint / pdf</a></span>
+                  </div>
+                  <blockquote>“(x) FASTopic [19] introduces dual semantic-relation reconstruction for adaptive, stable, and transferable topic discovery.”</blockquote>
+                  <div class="small muted">匹配参考文献：V10 100,000 20,000 128.2 NeurIPS 7,241 1,448 9.3 arXiv 20,000 4,000 25.6 PubMed 142,432 28,486 182.6 TABLE VI: Processing time on 20% of each dataset. LDA NMF ProdLDADecTM ETM NSTM TSCTM ECRTMBERTopicFASTopicSciTopic Models 0 50 100 150 200 250Processing Time (minutes) Fig.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">(x) FASTopic [19] introduces dual semantic-relation reconstruction for adaptive, stable, and transferable topic discovery.</p>
+                  </details>
+                </div>
+                
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F008-006</span>
+                    <span>位置：第 7 页</span>
+                    <span>引用标记：<code>FASTopic</code></span>
+                    <span>所读版本：<a href='https://arxiv.org/pdf/2508.20514' target='_blank' rel='noopener'>preprint / pdf</a></span>
+                  </div>
+                  <blockquote>“We qualitatively compared LDA, BERTopic, Fastopic, and SciTopic across topic clarity, distinc-tiveness, and keyword diversity.”</blockquote>
+                  <div class="small muted">匹配参考文献：V10 100,000 20,000 128.2 NeurIPS 7,241 1,448 9.3 arXiv 20,000 4,000 25.6 PubMed 142,432 28,486 182.6 TABLE VI: Processing time on 20% of each dataset. LDA NMF ProdLDADecTM ETM NSTM TSCTM ECRTMBERTopicFASTopicSciTopic Models 0 50 100 150 200 250Processing Time (minutes) Fig.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">We qualitatively compared LDA, BERTopic, Fastopic, and SciTopic across topic clarity, distinc-tiveness, and keyword diversity.</p>
+                  </details>
+                </div>
+                
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F008-007</span>
+                    <span>位置：第 7 页</span>
+                    <span>引用标记：<code>FASTopic</code></span>
+                    <span>所读版本：<a href='https://arxiv.org/pdf/2508.20514' target='_blank' rel='noopener'>preprint / pdf</a></span>
+                  </div>
+                  <blockquote>“Fastopic covers diverse concepts but includes low-relevance terms that dilute focus, while LDA suffers from generic, overlapping terms with low specificity.”</blockquote>
+                  <div class="small muted">匹配参考文献：V10 100,000 20,000 128.2 NeurIPS 7,241 1,448 9.3 arXiv 20,000 4,000 25.6 PubMed 142,432 28,486 182.6 TABLE VI: Processing time on 20% of each dataset. LDA NMF ProdLDADecTM ETM NSTM TSCTM ECRTMBERTopicFASTopicSciTopic Models 0 50 100 150 200 250Processing Time (minutes) Fig.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">Fastopic covers diverse concepts but includes low-relevance terms that dilute focus, while LDA suffers from generic, overlapping terms with low specificity.</p>
+                  </details>
+                </div>
+                
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E009" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E009">[E009]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Turftopic: Topic Modelling with Contextual Representations from Sentence Transformers</strong>
+                </div>
+                <div class="small muted mono">doi:10.21105/joss.08183</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Márton Kardos、Kenneth C. Enevoldsen、Jan Kostkan、Ross Deans Kristensen-McLachlan、Roberta Rocca</span>
+                <span>优先级：#9</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4411979263' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E010" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E010">[E010]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">BERTDetect: A Neural Topic Modelling Approach for Android Malware Detection</strong>
+                </div>
+                <div class="small muted mono">doi:10.1145/3701716.3717501</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Nishavi Ranaweera、Jiarui Xu、Suranga Seneviratne、Aruna Seneviratne</span>
+                <span>优先级：#10</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4410632523' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E011" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E011">[E011]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Sparse Autoencoders are Topic Models</strong>
+                </div>
+                <div class="small muted mono">arxiv:2511.16309</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Girrbach, Leander、Akata, Zeynep</span>
+                <span>优先级：#11</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4416550528' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E012" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E012">[E012]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">E-LDA: Toward Interpretable LDA Topic Models with Strong Guarantees in Logarithmic Parallel Time</strong>
+                </div>
+                <div class="small muted mono">arxiv:2506.07747</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Breuer, Adam</span>
+                <span>优先级：#12</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4417135119' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E013" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E013">[E013]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Merging Embedded Topics with Optimal Transport for Online Topic Modeling on Data Streams</strong>
+                </div>
+                <div class="small muted mono">doi:10.1007/978-3-032-06109-6_17</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Federica Granese、Benjamin Navet、Serena Villata、Charles Bouveyron</span>
+                <span>优先级：#13</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4414668244' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E014" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E014">[E014]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Poisson-Process Topic Model for Integrating Knowledge from Pre-trained Language Models</strong>
+                </div>
+                <div class="small muted mono">doi:10.1080/01621459.2026.2712002</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Morgane Austern、Yuanchuan Guo、Zheng Tracy Ke、Tianle Liu</span>
+                <span>优先级：#14</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W7197018578' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E015" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E015">[E015]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Constrained Non-negative Matrix Factorization for Guided Topic Modeling of Minority Topics</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.emnlp-main.1802</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Seyedeh Fatemeh Ebrahimi、Jaakko Peltonen</span>
+                <span>优先级：#15</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4416035068' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E016" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E016">[E016]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Improving Topic Modeling of Social Media Short Texts with Rephrasing: A Case Study of COVID-19 Related Tweets</strong>
+                </div>
+                <div class="small muted mono">arxiv:2510.18908</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Xin, Wangjiaxuan、Yin, Shuhua、Chen, Shi、Ge, Yaorong</span>
+                <span>优先级：#16</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4416245704' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E017" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E017">[E017]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">topicwizard -- a Modern, Model-agnostic Framework for Topic Model Visualization and Interpretation</strong>
+                </div>
+                <div class="small muted mono">arxiv:2505.13034</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Kardos, Márton、Enevoldsen, Kenneth C.、Nielbo, Kristoffer Laigaard</span>
+                <span>优先级：#17</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4417287006' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E018" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E018">[E018]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Hierarchical Graph Topic Modeling with Topic Tree-based Transformer</strong>
+                </div>
+                <div class="small muted mono">arxiv:2502.11345</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Zhang, Delvin Ce、Yang, Menglin、Wu, Xiaobao、Zhang, Jiasheng、Lauw, Hady W.</span>
+                <span>优先级：#18</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4407696130' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E019" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E019">[E019]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Understanding Cross-Domain Adaptation in Low-Resource Topic Modeling</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.acl-long.298</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Pritom Saha Akash、Kevin Chen-Chuan Chang</span>
+                <span>优先级：#19</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4412945684' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E020" data-decision="unknown" data-work="doi:10.52202/079017-2683">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E020">[E020]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">ProtoXTM: Cross-Lingual Topic Modeling with Document-Level Prototype-based Contrastive Learning</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.findings-emnlp.1107</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Seung-Won Seo、Soon-Sun Kwon</span>
+                <span>优先级：#20</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4416033912' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+        </div>
+        
+        <div class="work-evidence-group" data-work-group="doi:10.18653/v1/2025.acl-long.901">
+          <h3 class="group-heading">代表作 2 · AntiLeakBench（共 20 条候选证据）</h3>
+          
+            <div class="evidence-item decision-filtered" id="evidence-E021" data-decision="filtered" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E021">[E021]</span>
+                  <span class="badge badge-filtered">已过滤</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">OracleProto: A Reproducible Framework for Benchmarking LLM Forecasting via Knowledge Cutoffs and Temporal Masking</strong>
+                </div>
+                <div class="small muted mono">arxiv:2605.03762</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Yi-Ding Ma、Cheng-Yu Ruan、Kai-Bo Huang、Jin Tan、Zhong-Liang Yang 等 6 位作者</span>
+                <span>优先级：#1</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://www.semanticscholar.org/paper/3ddbc473f59fe05a6b6678094462f709c890e0a3' target='_blank' rel='noopener'>semantic_scholar</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-filter'>泛泛背景提及</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>施引论文作者团队：背景提及（[F021-001~1] Meanwhile, building and updating bench-marks requires effort in design, screening, and review (Zhu et al., 2024; Wu et al., 2025).）。
+              </div>
+              <div class="small muted">正文定位记录：共 22 页；找到 1 处候选引用位置，保留 1 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 10 页按题名核对。</div>
+              
+              
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F021-001~1</span>
+                    <span>位置：第 2 页 · §1 Introduction</span>
+                    <span>引用标记：<code>(Zhu et al., 2024; Wu et al., 2025)</code></span>
+                    <span>所读版本：<a href='https://arxiv.org/pdf/2605.03762' target='_blank' rel='noopener'>preprint / pdf</a></span>
+                  </div>
+                  <blockquote>“Meanwhile, building and updating bench-marks requires effort in design, screening, and review (Zhu et al., 2024; Wu et al., 2025).”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2025. An-tiLeakBench: Preventing data contamination by au-tomatically constructing benchmarks with updated real-world knowledge.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">Meanwhile, building and updating bench-marks requires effort in design, screening, and review (Zhu et al., 2024; Wu et al., 2025). If these high-value questions cannot be reused un-der controlled information conditions after their outcomes become known, they become single-use items, wasting the resources spent on dataset con-struction and annotation.</p>
+                  </details>
+                </div>
+                
+            </div>
+            
+            <div class="evidence-item decision-filtered" id="evidence-E022" data-decision="filtered" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E022">[E022]</span>
+                  <span class="badge badge-filtered">已过滤</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">Benchmarking Large Language Models Under Data Contamination: A Survey from Static to Dynamic Evaluation</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.emnlp-main.511</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Simin Chen、Yiming Chen、Zexin Li、Yifan Jiang、Zhongwei Wan 等 11 位作者</span>
+                <span>优先级：#2</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4416036918' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-filter'>泛泛背景提及</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>施引论文作者团队：背景提及（[F022-003] AntiLeak-Bench (Wu et al., 2025) gener-ates queries about newly emerged knowledge that was unknown before the model’s knowledge cut-off date to eliminate potential data contamination.）。
+              </div>
+              <div class="small muted">正文定位记录：共 19 页；找到 4 处候选引用位置，保留 4 段正文证据，候选位置中 4 处带显式引用标记；参考文献条目在第 15 页按题名核对。</div>
+              
+              
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F022-003</span>
+                    <span>位置：第 7 页 · §4.4.1 Temporal Cutoff</span>
+                    <span>引用标记：<code>(Wu et al., 2025)</code></span>
+                    <span>所读版本：<a href='https://aclanthology.org/2025.emnlp-main.511.pdf' target='_blank' rel='noopener'>published / pdf</a></span>
+                  </div>
+                  <blockquote>“AntiLeak-Bench (Wu et al., 2025) gener-ates queries about newly emerged knowledge that was unknown before the model’s knowledge cut-off date to eliminate potential data contamination.”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2025. An-tiLeakBench: Preventing data contamination by au-tomatically constructing benchmarks with updated real-world knowledge.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">AntiLeak-Bench (Wu et al., 2025) gener-ates queries about newly emerged knowledge that was unknown before the model’s knowledge cut-off date to eliminate potential data contamination.</p>
+                  </details>
+                </div>
+                
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E023" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E023">[E023]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">The Emperor&#x27;s New Clothes in Benchmarking? A Rigorous Examination of Mitigation Strategies for LLM Benchmark Data Contamination</strong>
+                </div>
+                <div class="small muted mono">arxiv:2503.16402</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Sun, Yifan、Wang, Han、Li, Dongbai、Wang, Gang、Zhang, Huan</span>
+                <span>优先级：#3</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4415289333' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields
+              </div>
+              <div class="small muted">正文定位记录：共 26 页；找到 1 处候选引用位置，保留 1 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 13 页按题名核对。</div>
+              
+              <div class='note-muted small'>正文已定位 1 段候选片段，但本次未形成可确认引用结论（详见评估说明）。</div>
+            </div>
+            
+            <div class="evidence-item decision-filtered" id="evidence-E024" data-decision="filtered" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E024">[E024]</span>
+                  <span class="badge badge-filtered">已过滤</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">Test of Time: Rethinking Temporal Signal of Benchmark Contamination</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2026.acl-long.1693</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Terry Jingchen Zhang、Gopal Dev、Ning Wang、Max Obreiter、Punya Syon Pandey 等 11 位作者</span>
+                <span>优先级：#4</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4414968375' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-filter'>基线对比</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>施引论文作者团队：将目标工作用于对比（[F024-001] Compared to previous work that explicitly adds new knowledge after knowl-edge cutoff (Wu et al., 2025), we further demon-strated that even for the same underlying material, transformation alone could already effectively im-pact the temporal pattern of model performance without incorporating any new additional informa-tion.）。
+              </div>
+              <div class="small muted">正文定位记录：共 18 页；找到 1 处候选引用位置，保留 1 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 11 页按题名核对。</div>
+              
+              
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F024-001</span>
+                    <span>位置：第 9 页 · §6 Discussion</span>
+                    <span>引用标记：<code>(Wu et al., 2025)</code></span>
+                    <span>所读版本：<a href='https://aclanthology.org/2026.acl-long.1693.pdf' target='_blank' rel='noopener'>published / pdf</a></span>
+                  </div>
+                  <blockquote>“Compared to previous work that explicitly adds new knowledge after knowl-edge cutoff (Wu et al., 2025), we further demon-strated that even for the same underlying material, transformation alone could already effectively im-pact the temporal pattern of model performance without incorporating any new additional informa-tion.”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2025. An-tiLeakBench: Preventing Data Contamination by Au-tomatically Constructing Benchmarks with Updated Real-World Knowledge.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">Compared to previous work that explicitly adds new knowledge after knowl-edge cutoff (Wu et al., 2025), we further demon-strated that even for the same underlying material, transformation alone could already effectively im-pact the temporal pattern of model performance without incorporating any new additional informa-tion.</p>
+                  </details>
+                </div>
+                
+            </div>
+            
+            <div class="evidence-item decision-filtered" id="evidence-E025" data-decision="filtered" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E025">[E025]</span>
+                  <span class="badge badge-filtered">已过滤</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">Temporal Leakage in LLM Backtesting: Measurement, Validation, and Adjusted Scores</strong>
+                </div>
+                <div class="small muted mono">arxiv:2608.02985</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Zhang, Zeyu、Stadie, Bradly C.</span>
+                <span>优先级：#5</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W7172497056' target='_blank' rel='noopener'>openalex</a> · <a href='https://www.semanticscholar.org/paper/0542860820b3a718c13a6644fd8f1c262d792fda' target='_blank' rel='noopener'>semantic_scholar</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-filter'>泛泛背景提及</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>施引论文作者团队：背景提及（[F025-001~1] Live and date-stamped benchmarks avoid contamination by construction (White et al., 2025; Jain et al., 2025; Wu et al., 2025).）。
+              </div>
+              <div class="small muted">正文定位记录：共 47 页；找到 1 处候选引用位置，保留 1 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 16 页按题名核对。</div>
+              
+              
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F025-001~1</span>
+                    <span>位置：第 12 页 · §8 Related Work</span>
+                    <span>引用标记：<code>(White et al., 2025; Jain et al., 2025; Wu et al., 2025)</code></span>
+                    <span>所读版本：<a href='https://arxiv.org/pdf/2608.02985' target='_blank' rel='noopener'>preprint / pdf</a></span>
+                  </div>
+                  <blockquote>“Live and date-stamped benchmarks avoid contamination by construction (White et al., 2025; Jain et al., 2025; Wu et al., 2025).”</blockquote>
+                  <div class="small muted">匹配参考文献：Alternativetestsofindependencebetweenstochasticregressorsanddisturbances. Econometrica, 41(4):733–750, 1973. Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. AntiLeakBench: Preventing data contamination by automat-ically constructing benchmarks with updated real-world knowledge.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">Live and date-stamped benchmarks avoid contamination by construction (White et al., 2025; Jain et al., 2025; Wu et al., 2025). All define “clean” by membership in a static test set; a backtest defines it by a date, so every pre-cutoff question may be exposed and the reference must come from elsewhere (Section 5).</p>
+                  </details>
+                </div>
+                
+            </div>
+            
+            <div class="evidence-item decision-filtered" id="evidence-E026" data-decision="filtered" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E026">[E026]</span>
+                  <span class="badge badge-filtered">已过滤</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">Pretraining Data Exposure in Large Language Models: A Survey of Membership Inference, Data Contamination, and Security Implications</strong>
+                </div>
+                <div class="small muted mono">doi:10.1007/978-3-031-97144-0_14</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Ziyi Tong、Feifei Sun、Le Minh Nguyen</span>
+                <span>优先级：#6</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4411814271' target='_blank' rel='noopener'>openalex</a> · <a href='https://www.semanticscholar.org/paper/a7b2e177436385fae9ddd65536eae8d9380716dc' target='_blank' rel='noopener'>semantic_scholar</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-filter'>泛泛背景提及</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>施引论文作者团队：背景提及（[F026-001] Systems like AntiLeak-Bench[59] use au-tomated frameworks to create contamination-free benchmarks.）。
+              </div>
+              <div class="small muted">正文定位记录：共 11 页；找到 1 处候选引用位置，保留 1 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 11 页按题名核对。</div>
+              
+              
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F026-001</span>
+                    <span>位置：第 5 页 · §5 Mitigation and Defense Mechanisms for PDE</span>
+                    <span>引用标记：<code>[59]</code></span>
+                    <span>所读版本：<a href='https://arxiv.org/pdf/2605.26133' target='_blank' rel='noopener'>preprint / pdf</a></span>
+                  </div>
+                  <blockquote>“Systems like AntiLeak-Bench[59] use au-tomated frameworks to create contamination-free benchmarks.”</blockquote>
+                  <div class="small muted">匹配参考文献：lenging, contamination-free llm benchmark. arXiv.org (2024). https://doi.org/10.48550/ arxiv.2406.19314 59. Wu, X., Pan, L., Xie, Y., Zhou, R., Zhao, S., Ma, Y., Du, M., Mao, R., Luu, A., Wang, W.Y.: Antileak-bench: Preventing data contamination by automatically constructing benchmarks with updated real-world knowledge (2024).</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">Systems like AntiLeak-Bench[59] use au-tomated frameworks to create contamination-free benchmarks.</p>
+                  </details>
+                </div>
+                
+            </div>
+            
+            <div class="evidence-item decision-filtered" id="evidence-E027" data-decision="filtered" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E027">[E027]</span>
+                  <span class="badge badge-filtered">已过滤</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">Harnessing Temporal Databases for Systematic Evaluation of Factual Time-Sensitive Question-Answering in Large Language Models</strong>
+                </div>
+                <div class="small muted mono">arxiv:2508.02045</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Kim, Soyeon、Wang, Jindong、Xie, Xing、Whang, Steven Euijong</span>
+                <span>优先级：#7</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4417101819' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-filter'>泛泛背景提及</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>施引论文作者团队：背景提及（[F027-002~1] The correctness of the generated QA pairs in TDBench can be affected by the underlying data quality, which is an inherent aspect of data-centric benchmarking approaches (Jia et al., 2018; Jang et al., 2022; Gupta et al., 2023; Kim et al., 2024; Wu et al., 2024).）。
+              </div>
+              <div class="small muted">正文定位记录：共 34 页；找到 2 处候选引用位置，保留 2 段正文证据，候选位置中 2 处带显式引用标记；参考文献条目在第 15 页按题名核对。</div>
+              
+              
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F027-002~1</span>
+                    <span>位置：第 10 页 · §7 LIMITATION</span>
+                    <span>引用标记：<code>(Jia et al., 2018; Jang et al., 2022; Gupta et al., 2023; Kim et al., 2024; Wu et al., 2024)</code></span>
+                    <span>所读版本：<a href='https://proceedings.iclr.cc/paper_files/paper/2026/file/2cbeff05cd646fcc09f6c3c48ba56f74-Paper-Conference.pdf' target='_blank' rel='noopener'>published / pdf</a></span>
+                  </div>
+                  <blockquote>“The correctness of the generated QA pairs in TDBench can be affected by the underlying data quality, which is an inherent aspect of data-centric benchmarking approaches (Jia et al., 2018; Jang et al., 2022; Gupta et al., 2023; Kim et al., 2024; Wu et al., 2024).”</blockquote>
+                  <div class="small muted">匹配参考文献：Menatqa: A new dataset for testing the temporal comprehension and reasoning abilities of large language models. arXiv preprint arXiv:2310.05157, 2023. Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. Antileak-bench: Preventing data contamination by automatically constructing benchmarks with updated real-world knowledge.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">The correctness of the generated QA pairs in TDBench can be affected by the underlying data quality, which is an inherent aspect of data-centric benchmarking approaches (Jia et al., 2018; Jang et al., 2022; Gupta et al., 2023; Kim et al., 2024; Wu et al., 2024). For example, data quality issues like factual inconsistencies and domain-specific anomalies (Wang &amp; Strong, 1996) can lead to noisy QA pairs.</p>
+                  </details>
+                </div>
+                
+            </div>
+            
+            <div class="evidence-item decision-filtered" id="evidence-E028" data-decision="filtered" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E028">[E028]</span>
+                  <span class="badge badge-filtered">已过滤</span>
+                  <span class="badge badge-status">正文已定位</span>
+                  <strong class="citing-title">CoreEval: Automatically Building Contamination-Resilient Datasets with Real-World Knowledge toward Reliable LLM Evaluation</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.acl-long.1085</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Jingqian Zhao、Bingbing Wang、Geng Tu、Yice Zhang、Qianlong Wang 等 8 位作者</span>
+                <span>优先级：#8</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4412944747' target='_blank' rel='noopener'>openalex</a> · <a href='https://www.semanticscholar.org/paper/3fc454fa17402b5d801fb5845b1591702bec00ef' target='_blank' rel='noopener'>semantic_scholar</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-filter'>泛泛背景提及</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>施引论文作者团队：背景提及（[F028-001~1] data generation, which leverages newly collected data to create task-specific datasets (Li et al., 2024b; Wu et al., 2024)），背景提及（[F028-002~1] However, due to the time-consuming and labor-intensive nature of this process, automatic update methods have emerged (Wu et al., 2024).）。
+              </div>
+              <div class="small muted">正文定位记录：共 23 页；找到 2 处候选引用位置，保留 2 段正文证据，候选位置中 2 处带显式引用标记；参考文献条目在第 11 页按题名核对。</div>
+              
+              
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F028-001~1</span>
+                    <span>位置：第 1 页 · §1 Introduction</span>
+                    <span>引用标记：<code>(Li et al., 2024b; Wu et al., 2024)</code></span>
+                    <span>所读版本：<a href='https://aclanthology.org/2025.acl-long.1085.pdf' target='_blank' rel='noopener'>published / pdf</a></span>
+                  </div>
+                  <blockquote>“data generation, which leverages newly collected data to create task-specific datasets (Li et al., 2024b; Wu et al., 2024)”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2024. Antileak-bench: Preventing data contami-nation by automatically constructing benchmarks with updated real-world knowledge.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">These approaches using LLMs can be broadly categorized into two types: data rewriting, which modifies existing data while pre-serving its original structure, and data generation, which leverages newly collected data to create task-specific datasets (Li et al., 2024b; Wu et al., 2024). 22284</p>
+                  </details>
+                </div>
+                
+                <div class="fragment-box">
+                  <div class="fragment-meta">
+                    <span class="mono strong">F028-002~1</span>
+                    <span>位置：第 2 页 · §2.2 Contamination-Resilient Method</span>
+                    <span>引用标记：<code>(Wu et al., 2024)</code></span>
+                    <span>所读版本：<a href='https://aclanthology.org/2025.acl-long.1085.pdf' target='_blank' rel='noopener'>published / pdf</a></span>
+                  </div>
+                  <blockquote>“However, due to the time-consuming and labor-intensive nature of this process, automatic update methods have emerged (Wu et al., 2024).”</blockquote>
+                  <div class="small muted">匹配参考文献：Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2024. Antileak-bench: Preventing data contami-nation by automatically constructing benchmarks with updated real-world knowledge.</div>
+                  <details class="context-details">
+                    <summary>查看邻近原文上下文</summary>
+                    <p class="context-text">However, due to the time-consuming and labor-intensive nature of this process, automatic update methods have emerged (Wu et al., 2024). These methods primarily fall into two categories: data rewriting and data generation.</p>
+                  </details>
+                </div>
+                
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E029" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E029">[E029]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">DyePack: Provably Flagging Test Set Contamination in LLMs Using Backdoors</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.emnlp-main.776</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Yize Cheng、Wenxiao Wang、Mazda Moayeri、Soheil Feizi</span>
+                <span>优先级：#9</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4416036350' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E030" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E030">[E030]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">LLM Benchmark Datasets Should Be Contamination-Resistant</strong>
+                </div>
+                <div class="small muted mono">arxiv:2605.19999</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Al-Lawati, Ali、Lucas, Jason、Lee, Dongwon、Wang, Suhang</span>
+                <span>优先级：#10</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W7161769046' target='_blank' rel='noopener'>openalex</a> · <a href='https://www.semanticscholar.org/paper/cf688e567b37e8212ca611340111ccdae033442b' target='_blank' rel='noopener'>semantic_scholar</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E031" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E031">[E031]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">GLEAN: Grounded Lightweight Evaluation Anchors for Contamination-Aware Tabular Reasoning</strong>
+                </div>
+                <div class="small muted mono">arxiv:2603.02212</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Wang, Qizhi</span>
+                <span>优先级：#11</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W7133486270' target='_blank' rel='noopener'>openalex</a> · <a href='https://www.semanticscholar.org/paper/5e005fad05a065187f8000dbb02f9b5f2b5c0916' target='_blank' rel='noopener'>semantic_scholar</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E032" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E032">[E032]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Uncertainty-based Debiasing and Unlearning for Decontamination</strong>
+                </div>
+                <div class="small muted mono">arxiv:2606.23313</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Sun, Guangzhi、Zhan, Xiao、Gales, Mark</span>
+                <span>优先级：#12</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W7165672336' target='_blank' rel='noopener'>openalex</a> · <a href='https://www.semanticscholar.org/paper/c6fd96938e04090bbe9a27c532317dc7bf72e701' target='_blank' rel='noopener'>semantic_scholar</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E033" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E033">[E033]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">LatentDemandBench: A Contamination-Resistant Diagnostic for Pre-Recognition Product–Need Ranking in Synthetic Economies</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/2026.finnlp-1.29</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Avinash Goutham Aluguvelly</span>
+                <span>优先级：#13</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W7224473042' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E034" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E034">[E034]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">RuleArena: A Benchmark for Rule-Guided Reasoning with LLMs in Real-World Scenarios</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.acl-long.27</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Ruiwen Zhou、Wenyue Hua、Liangming Pan、Sitao Cheng、Xiaobao Wu 等 7 位作者</span>
+                <span>优先级：#14</span>
+                <span>时间关系：时间关系待确认</span>
+                <span>图谱来源：<a href='https://openalex.org/W4412886984' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E035" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E035">[E035]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Toward Generalizable Evaluation in the LLM Era: A Survey Beyond Benchmarks</strong>
+                </div>
+                <div class="small muted mono">arxiv:2504.18838</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Cao, Yixin、Hong, Shibo、Li, Xinze、Ying, Jiahao、Ma, Yubo 等 27 位作者</span>
+                <span>优先级：#15</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4416888703' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E036" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E036">[E036]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Full-Step-DPO: Self-Supervised Preference Optimization with Step-wise Rewards for Mathematical Reasoning</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.findings-acl.1249</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Huimin Xu、Xin Mao、Feng-Lin Li、Xiaobao Wu、Wang Chen 等 7 位作者</span>
+                <span>优先级：#16</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4412944601' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E037" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E037">[E037]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Affective-ROPTester: Capability and Bias Analysis of LLMs in Predicting Retinopathy of Prematurity</strong>
+                </div>
+                <div class="small muted mono">doi:10.1109/taffc.2025.3631581</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Shuai Zhao、Yulin Zhang、Luwei Xiao、Xinyi Wu、Yanhao Jia 等 10 位作者</span>
+                <span>优先级：#17</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4416114026' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E038" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E038">[E038]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Autonomous Research Agents: A Survey of AI Scientists and the Verification Gap</strong>
+                </div>
+                <div class="small muted mono">arxiv:2608.05179</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2026</span>
+                <span>作者：Ding, Tianyu、Nannapaneni, Aditya、Liu, Bingfan、Zhang, Ling</span>
+                <span>优先级：#18</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W7201873470' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E039" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E039">[E039]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Sailing by the Stars: A Survey on Reward Models and Learning Strategies for Learning from Rewards</strong>
+                </div>
+                <div class="small muted mono">arxiv:2505.02686</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Wu, Xiaobao</span>
+                <span>优先级：#19</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4417346923' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+            <div class="evidence-item decision-unknown" id="evidence-E040" data-decision="unknown" data-work="doi:10.18653/v1/2025.acl-long.901">
+              <div class="evidence-top">
+                <div class="evidence-title-wrap">
+                  <span class="ev-id-pill" data-evidence-id="E040">[E040]</span>
+                  <span class="badge badge-unknown">未知</span>
+                  <span class="badge badge-status">预算内未核查</span>
+                  <strong class="citing-title">Towards Storage-Efficient Visual Document Retrieval: An Empirical Study on Reducing Patch-Level Embeddings</strong>
+                </div>
+                <div class="small muted mono">doi:10.18653/v1/2025.findings-acl.1003</div>
+              </div>
+              <div class="meta-line small">
+                <span>年份：2025</span>
+                <span>作者：Yubo Ma、Jinsong Li、Yuhang Zang、Xiaobao Wu、Xiaoyi Dong 等 11 位作者</span>
+                <span>优先级：#20</span>
+                <span>时间关系：晚于目标首次公开</span>
+                <span>图谱来源：<a href='https://openalex.org/W4412887838' target='_blank' rel='noopener'>openalex</a> · <a href='https://openalex.org/W4416137155' target='_blank' rel='noopener'>openalex</a></span>
+              </div>
+              <div class="labels-row"><span class='badge label-neutral'>无定性标签</span></div>
+              <div class="assessment-box">
+                <strong>核查判断：</strong>已达到每篇代表作 8 次全文核查预算。
+              </div>
+              <div class="small muted">正文定位记录：已达到每篇代表作 8 次全文核查预算。</div>
+              
+              
+            </div>
+            
+        </div>
+        
+    </section>
+
+    <section class="card" id="sec-process">
+      <h2>六、智能体关键决策与过程轨迹</h2>
+      <p class="small muted">以下高亮展示由中间证据触发的补查、身份核验、扩读、停止或异常降级事件，可用于核验智能体自主决策路径。</p>
+      
+        <div class="event-card outcome-ok">
+          <div class="event-head">
+            <span class="mono strong">A001</span>
+            <span class="badge badge-stage">学术检索 (A)</span>
+            <code class="action-chip">semantic_scholar_supplement</code>
+            <span class="badge badge-outcome-ok">成功</span>
+            <span class="small muted">剩余预算：请求 91 / 模型 30</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>OpenAlex 主检索已完成</div>
+          <div class="small"><strong>处理详情：</strong>响应 30 条，可识别 30 条。下页 offset 为 30，本轮仅取首批。 查询 https://api.semanticscholar.org/graph/v1/paper/ARXIV:2405.17978/citations?offset=0&amp;limit=30&amp;fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>works.json#doi:10.52202/079017-2683</code> <code class='ref-chip'>candidates.json#doi:10.52202/079017-2683</code></div>
+        </div>
+        
+        <div class="event-card outcome-ok">
+          <div class="event-head">
+            <span class="mono strong">A003</span>
+            <span class="badge badge-stage">学术检索 (A)</span>
+            <code class="action-chip">semantic_scholar_supplement</code>
+            <span class="badge badge-outcome-ok">成功</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 30</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>OpenAlex 主检索已完成</div>
+          <div class="small"><strong>处理详情：</strong>响应 30 条，可识别 30 条。下页 offset 为 30，本轮仅取首批。 查询 https://api.semanticscholar.org/graph/v1/paper/ARXIV:2412.13670/citations?offset=0&amp;limit=30&amp;fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>works.json#doi:10.18653/v1/2025.acl-long.901</code> <code class='ref-chip'>candidates.json#doi:10.18653/v1/2025.acl-long.901</code></div>
+        </div>
+        
+        <div class="event-card outcome-failed">
+          <div class="event-head">
+            <span class="mono strong">C005</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">assess</code>
+            <span class="badge badge-outcome-failed">失败</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 25</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>读取初始定位片段。</div>
+          <div class="small"><strong>处理详情：</strong>模型调用或证据校验失败（ValueError）：Model request failed: &lt;urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。&gt;</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>contexts.json#F005-001</code> <code class='ref-chip'>contexts.json#F005-002</code> <code class='ref-chip'>contexts.json#F005-003</code> <code class='ref-chip'>contexts.json#F005-004</code> <code class='ref-chip'>contexts.json#F005-005</code> <code class='ref-chip'>contexts.json#F005-006</code> <code class='ref-chip'>contexts.json#F005-007</code> <code class='ref-chip'>contexts.json#F005-008</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C006</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 25</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>模型调用或证据校验失败（ValueError）：Model request failed: &lt;urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。&gt;</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E005</code></div>
+        </div>
+        
+        <div class="event-card outcome-failed">
+          <div class="event-head">
+            <span class="mono strong">C007</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">assess</code>
+            <span class="badge badge-outcome-failed">失败</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 24</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>读取初始定位片段。</div>
+          <div class="small"><strong>处理详情：</strong>模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>contexts.json#F006-001</code> <code class='ref-chip'>contexts.json#F006-002</code> <code class='ref-chip'>contexts.json#F006-003</code> <code class='ref-chip'>contexts.json#F006-004</code> <code class='ref-chip'>contexts.json#F006-005</code> <code class='ref-chip'>contexts.json#F006-006</code> <code class='ref-chip'>contexts.json#F006-007</code> <code class='ref-chip'>contexts.json#F006-008</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C008</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 24</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E006</code></div>
+        </div>
+        
+        <div class="event-card outcome-failed">
+          <div class="event-head">
+            <span class="mono strong">C009</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">assess</code>
+            <span class="badge badge-outcome-failed">失败</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 23</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>读取初始定位片段。</div>
+          <div class="small"><strong>处理详情：</strong>模型调用或证据校验失败（ValueError）：未提取到可溯源正文证据：Quoted predicate cannot be uniquely attributed to the target</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>contexts.json#F007-001</code> <code class='ref-chip'>contexts.json#F007-002</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C010</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 23</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>模型调用或证据校验失败（ValueError）：未提取到可溯源正文证据：Quoted predicate cannot be uniquely attributed to the target</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E007</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C012</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 22</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E009</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C013</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 22</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E010</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C014</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 22</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E011</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C015</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 22</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E012</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C016</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 22</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E013</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C017</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 22</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E014</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C018</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 22</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E015</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C019</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 22</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E016</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C020</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 22</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E017</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C021</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 22</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E018</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C022</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 22</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E019</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C023</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 22</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E020</code></div>
+        </div>
+        
+        <div class="event-card outcome-failed">
+          <div class="event-head">
+            <span class="mono strong">C026</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">assess</code>
+            <span class="badge badge-outcome-failed">失败</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 19</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>读取初始定位片段。</div>
+          <div class="small"><strong>处理详情：</strong>模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>contexts.json#F023-001</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C027</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 19</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E023</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C033</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 14</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E029</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C034</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 14</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E030</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C035</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 14</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E031</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C036</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 14</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E032</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C037</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 14</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E033</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C038</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 14</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E034</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C039</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 14</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E035</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C040</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 14</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E036</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C041</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 14</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E037</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C042</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 14</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E038</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C043</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 14</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E039</code></div>
+        </div>
+        
+        <div class="event-card outcome-stopped">
+          <div class="event-head">
+            <span class="mono strong">C044</span>
+            <span class="badge badge-stage">证据决策 (C)</span>
+            <code class="action-chip">stop</code>
+            <span class="badge badge-outcome-stopped">停止</span>
+            <span class="small muted">剩余预算：请求 89 / 模型 14</span>
+          </div>
+          <div class="small"><strong>触发原因：</strong>已达到每篇代表作 8 次全文核查预算。</div>
+          <div class="small"><strong>处理详情：</strong>保留未确认状态。</div>
+          <div class="small muted">关联产物：<code class='ref-chip'>evidence.json#E040</code></div>
+        </div>
+        
+      <details style="margin-top: 14px;">
+        <summary class="small strong" style="cursor: pointer; color: var(--primary);">展开完整过程事件账本（共 51 条事件）</summary>
+        <div class="table-wrap" style="margin-top: 10px;">
+          <table>
+            <thead>
+              <tr><th>编号</th><th>阶段</th><th>动作</th><th>结果</th><th>触发原因</th><th>详情</th><th>剩余预算(请求/模型)</th></tr>
+            </thead>
+            <tbody><tr><td class='mono'>A001</td><td>学术检索 (A)</td><td class='mono'>semantic_scholar_supplement</td><td>成功</td><td>OpenAlex 主检索已完成</td><td>响应 30 条，可识别 30 条。下页 offset 为 30，本轮仅取首批。 查询 https://api.semanticscholar.org/graph/v1/paper/ARXIV:2405.17978/citations?offset=0&amp;limit=30&amp;fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl</td><td class='mono small'>91 / 30</td></tr><tr><td class='mono'>A002</td><td>学术检索 (A)</td><td class='mono'>retrieval_finished</td><td>成功</td><td>已核验代表作输入</td><td>取得 OpenAlex 记录 113 条、Semantic Scholar 记录 30 条，合并与筛选后输出 20 篇候选。</td><td class='mono small'>91 / 30</td></tr><tr><td class='mono'>A003</td><td>学术检索 (A)</td><td class='mono'>semantic_scholar_supplement</td><td>成功</td><td>OpenAlex 主检索已完成</td><td>响应 30 条，可识别 30 条。下页 offset 为 30，本轮仅取首批。 查询 https://api.semanticscholar.org/graph/v1/paper/ARXIV:2412.13670/citations?offset=0&amp;limit=30&amp;fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl</td><td class='mono small'>89 / 30</td></tr><tr><td class='mono'>A004</td><td>学术检索 (A)</td><td class='mono'>retrieval_finished</td><td>成功</td><td>已核验代表作输入</td><td>取得 OpenAlex 记录 71 条、Semantic Scholar 记录 30 条，合并与筛选后输出 20 篇候选。</td><td class='mono small'>89 / 30</td></tr><tr><td class='mono'>B001</td><td>全文定位 (B)</td><td class='mono'>full_text_locate</td><td>成功</td><td>读取代表作与候选施引队列</td><td>全文定位完成：候选 20 对，尝试 8 对，取得正文 8 对，定位引用 8 对（共 35 段原文片段），未取得全文 0 对，解析失败 0 对，正文未定位 0 对，预算外未查 12 对。</td><td class='mono small'>89 / 30</td></tr><tr><td class='mono'>B002</td><td>全文定位 (B)</td><td class='mono'>full_text_locate</td><td>成功</td><td>读取代表作与候选施引队列</td><td>全文定位完成：候选 20 对，尝试 8 对，取得正文 8 对，定位引用 8 对（共 13 段原文片段），未取得全文 0 对，解析失败 0 对，正文未定位 0 对，预算外未查 12 对。</td><td class='mono small'>89 / 30</td></tr><tr><td class='mono'>C001</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>成功</td><td>读取初始定位片段。</td><td>完成初判。模型预算 30 → 29。</td><td class='mono small'>89 / 29</td></tr><tr><td class='mono'>C002</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>成功</td><td>读取初始定位片段。</td><td>完成初判。模型预算 29 → 28。</td><td class='mono small'>89 / 28</td></tr><tr><td class='mono'>C003</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>成功</td><td>读取初始定位片段。</td><td>完成初判。模型预算 28 → 27。</td><td class='mono small'>89 / 27</td></tr><tr><td class='mono'>C004</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>成功</td><td>读取初始定位片段。</td><td>完成初判。模型预算 27 → 26。</td><td class='mono small'>89 / 26</td></tr><tr><td class='mono'>C005</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>失败</td><td>读取初始定位片段。</td><td>模型调用或证据校验失败（ValueError）：Model request failed: &lt;urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。&gt;</td><td class='mono small'>89 / 25</td></tr><tr><td class='mono'>C006</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>模型调用或证据校验失败（ValueError）：Model request failed: &lt;urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。&gt;</td><td>保留未确认状态。</td><td class='mono small'>89 / 25</td></tr><tr><td class='mono'>C007</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>失败</td><td>读取初始定位片段。</td><td>模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields</td><td class='mono small'>89 / 24</td></tr><tr><td class='mono'>C008</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields</td><td>保留未确认状态。</td><td class='mono small'>89 / 24</td></tr><tr><td class='mono'>C009</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>失败</td><td>读取初始定位片段。</td><td>模型调用或证据校验失败（ValueError）：未提取到可溯源正文证据：Quoted predicate cannot be uniquely attributed to the target</td><td class='mono small'>89 / 23</td></tr><tr><td class='mono'>C010</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>模型调用或证据校验失败（ValueError）：未提取到可溯源正文证据：Quoted predicate cannot be uniquely attributed to the target</td><td>保留未确认状态。</td><td class='mono small'>89 / 23</td></tr><tr><td class='mono'>C011</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>成功</td><td>读取初始定位片段。</td><td>完成初判。模型预算 23 → 22。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C012</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C013</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C014</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C015</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C016</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C017</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C018</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C019</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C020</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C021</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C022</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C023</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 22</td></tr><tr><td class='mono'>C024</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>成功</td><td>读取初始定位片段。</td><td>完成初判。模型预算 22 → 21。</td><td class='mono small'>89 / 21</td></tr><tr><td class='mono'>C025</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>成功</td><td>读取初始定位片段。</td><td>完成初判。模型预算 21 → 20。</td><td class='mono small'>89 / 20</td></tr><tr><td class='mono'>C026</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>失败</td><td>读取初始定位片段。</td><td>模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields</td><td class='mono small'>89 / 19</td></tr><tr><td class='mono'>C027</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>模型调用或证据校验失败（ValueError）：Missing or invalid assessment proposal fields</td><td>保留未确认状态。</td><td class='mono small'>89 / 19</td></tr><tr><td class='mono'>C028</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>成功</td><td>读取初始定位片段。</td><td>完成初判。模型预算 19 → 18。</td><td class='mono small'>89 / 18</td></tr><tr><td class='mono'>C029</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>成功</td><td>读取初始定位片段。</td><td>完成初判。模型预算 18 → 17。</td><td class='mono small'>89 / 17</td></tr><tr><td class='mono'>C030</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>成功</td><td>读取初始定位片段。</td><td>完成初判。模型预算 17 → 16。</td><td class='mono small'>89 / 16</td></tr><tr><td class='mono'>C031</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>成功</td><td>读取初始定位片段。</td><td>完成初判。模型预算 16 → 15。</td><td class='mono small'>89 / 15</td></tr><tr><td class='mono'>C032</td><td>证据决策 (C)</td><td class='mono'>assess</td><td>成功</td><td>读取初始定位片段。</td><td>完成初判。模型预算 15 → 14。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>C033</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>C034</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>C035</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>C036</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>C037</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>C038</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>C039</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>C040</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>C041</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>C042</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>C043</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>C044</td><td>证据决策 (C)</td><td class='mono'>stop</td><td>停止</td><td>已达到每篇代表作 8 次全文核查预算。</td><td>保留未确认状态。</td><td class='mono small'>89 / 14</td></tr><tr><td class='mono'>D001</td><td>集成与报告 (D)</td><td class='mono'>generate_report</td><td>成功</td><td>A/B/C 产物齐备，执行集成校验与中文报告生成</td><td>汇总 2 篇代表作、40 条候选论文对、40 条证据记录，产出 process.json、coverage.json 与 report.html。</td><td class='mono small'>89 / 14</td></tr></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="sec-limits">
+      <h2>七、方法局限与技术边界说明</h2>
+      <ul>
+        <li><strong>时间与文献范围限制：</strong>本次仅覆盖 2024-01-01 至 2026-12-05 期间，来源限定为 openalex、semantic_scholar、arxiv，每篇代表作至多纳入 20 篇候选、至多尝试核查 8 篇全文。</li><li><strong>正文可得性与解析限制：</strong>在 40 条候选论文对中，预算外未核查 24 对、未取得公开全文 0 对、正文解析失败 0 对、已读正文但未定位目标引用 0 对。以上记录均严格记为“未知”，未计入正向结论，也不代表不存在正向引用。</li><li><strong>接口、解析与模型调用异常：</strong>过程日志共记录 4 次失败事件（含网络/全文解析/模型校验失败），失败条目均已按保守原则降级保留或标记未知，避免臆测。</li>
+      </ul>
+    </section>
+
+    
+  </div>
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.filter-btn');
+      var items = document.querySelectorAll('.evidence-item');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var mode = btn.getAttribute('data-filter');
+          items.forEach(function (el) {
+            var dec = el.getAttribute('data-decision');
+            if (mode === 'all' || dec === mode) {
+              el.classList.remove('hidden');
+            } else {
+              el.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
