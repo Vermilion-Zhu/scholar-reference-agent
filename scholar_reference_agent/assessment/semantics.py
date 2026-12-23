@@ -44,6 +44,9 @@ PROSE = words(r"is|are|was|were|has|have|had|can|does|do|did|requires?|uses?|rel
               r"follows?|enables?|performs?|adopts?|focuses|forms?|describes?|proposed|"
               r"appears?|represents?|maps?|learns?|combines?|encodes?|consists?|evaluated|"
               r"predicts?|trains?|contains?|computes?|processes?|developed|operates?|belongs?")
+MODELING_PREDICATE = re.compile(
+    r"\s+(?:(?:also|[\w-]+ly)\s+)?models\s+(?!(?:and|or|in|of|for|with|is|are|was|were)\b)\w", re.I
+)
 POSITIVE = words(r"excellent|outstanding|superior|effective|informative|accurat(?:e|ely)|"
                  r"(?:more|highly) (?:coherent|precise|robust)|stable|robust|reliable|"
                  r"strong(?:er)?|cleanest|better|(?:high|higher|greater|improved) (?:accuracy|precision|quality)|"
@@ -98,6 +101,7 @@ GROUPED_CITATION = re.compile(
     r"\[\s*\d+(?:\s*[,;–-]\s*\d+)+\s*\]|\([^();]+;\s*[^()]+\)"
 )
 CITATION_YEAR = re.compile(r"\b(?:18|19|20)\d{2}[a-z]?\s*$", re.I)
+NUMBERED_REFERENCE = re.compile(r"(?<![\w.])([1-9]\d{0,2})\.\s+(?=[A-Z][\w'’-]+,)")
 
 
 def _citation_groups(text):
@@ -105,6 +109,16 @@ def _citation_groups(text):
             if match[0].startswith("[")
             or all(CITATION_YEAR.search(entry) or re.fullmatch(r"\s*[A-Z]\s*", entry)
                    for entry in match[0][1:-1].split(";"))]
+
+
+def _numbered_background_aliases(frag):
+    """Recover a joined PDF citation when its own bibliography entry names the method."""
+    marker = frag["citation_marker"].strip()
+    if not re.fullmatch(r"[A-Za-z][\w-]+", marker):
+        return ()
+    title = re.compile(rf"\.\s+{re.escape(marker)}\s*[:.]", re.I)
+    entries = NUMBERED_REFERENCE.split(frag.get("matched_reference", ""))
+    return tuple(marker + number for number, entry in zip(entries[1::2], entries[2::2]) if title.search(entry))
 
 
 def names_for(frag, aliases):
@@ -443,7 +457,8 @@ def _label_in_clause(frag, row, span, label, names, prior):
     if label == "baseline_comparison":
         return None
     if label == "background_mention" and local_target and (
-            MENTION.search(selected) or selected_target and (MENTION.search(local) or _prose(selected))):
+            MENTION.search(selected) or selected_target and (MENTION.search(local) or _prose(selected))
+            or any(a <= target.start() and MODELING_PREDICATE.match(local, target.end(), b) for target in targets)):
         return label, DESCRIPTIONS[label]
     if label in {"explicit_praise", "criticism"}:
         cue_pattern = POSITIVE if label == "explicit_praise" else NEGATIVE
@@ -493,6 +508,8 @@ def classify(frag, span, label, aliases=()):
     text = frag["context"]
     if not (0 <= span.start < span.end <= len(text) and text[span.start:span.end] == span.exact_text):
         raise ValueError("Invalid claim offsets")
+    if label == "background_mention":
+        aliases = (*aliases, *_numbered_background_aliases(frag))
     names = names_for(frag, aliases)
     found = set()
     rows = _clauses(text)

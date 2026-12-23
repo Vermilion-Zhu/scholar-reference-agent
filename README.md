@@ -10,6 +10,7 @@
 - [模块交接接口 v1.0](docs/interface-v1.md)
 - [吴小宝老师的代表作与全文联调样本](docs/teacher-1-selection.md)
 - [A 组首轮检索与 B 组交接](docs/group-b-handoff.md)
+- [D 组集成、校验与中文报告说明](docs/group-d-handoff.md)
 
 ## 快速开始
 
@@ -51,10 +52,32 @@ python -m unittest discover -s tests -v
 
 [A 组自动筛选验收](docs/project-plan.md#a-组自动筛选验收)记录真实运行、候选筛选规则和产物。
 
+### D 组集成、校验与中文报告
+
+D 组提供三个子命令，支持从已有产物离线汇总报告、校验整个运行目录，或一键串联 A → B → C → D 端到端归档到全新的 `runs/<run_id>/`。
+
+```powershell
+# 1. 一键端到端运行（离线模型冒烟，可复用 A 检索与 B 全文快照或在线直跑）
+python -m scholar_reference_agent run examples/survey.xiaobao-wu.json --seed-evidence examples/xiaobao-wu-seed-evidence.json --output runs/e2e-offline-demo
+
+# 2. 使用真实在线模型（需先按 .env.example 配置 .env 或环境变量）并记录脱敏原始响应
+python -m scholar_reference_agent run examples/survey.xiaobao-wu.json --seed-evidence examples/xiaobao-wu-seed-evidence.json --live --raw-responses --output runs/e2e-live-v1
+
+# 3. 仅离线汇总已有 A/B/C 产物并生成 process.json、coverage.json、report.html 与 evidence.csv
+python -m scholar_reference_agent report --run-dir runs/e2e-live-v1
+
+# 4. 独立执行 interface-v1.0 完整契约与脱敏自检
+python -m scholar_reference_agent validate-run runs/e2e-live-v1
+```
+
+可选参数：`--discover`（自动消歧筛选代表作）、`--from-retrieval <目录>`（复用历史 A 检索快照）、`--reuse-contexts <路径>`（复用历史 B 全文快照）、`--expansions <路径>` / `--passages <路径>`（接入扩读章节池与页文核对）、`--author-registry <路径>`（注入本地已核验官方作者头衔名录，模板见 `examples/author-registry.example.json`）、`--verify-authors-openalex`（通过 OpenAlex API 远程核验施引作者公开引用指标，计入共享请求预算）、`--amendments <路径>`（附带独立的人工核查修正附录，不改写原始系统输出）。
+
 | 路径 | 用途 |
 | --- | --- |
-| `scholar_reference_agent/` | 命令行入口、配置读取、双源施引检索与全文定位 |
+| `scholar_reference_agent/` | 命令行入口、配置读取、双源施引检索、全文定位、证据决策与集成报告 |
 | `examples/survey.example.json` | 调研输入和预算示例 |
-| `docs/` | 作业原文、调研与开发计划 |
+| `examples/author-registry.example.json` | 本地官方来源作者头衔核验名录模板 |
+| `examples/amendments.example.json` | 人工复核修正附录模板 |
+| `docs/` | 作业原文、调研、开发计划与各组交接文档 |
 
 接入服务时可参照 `.env.example` 配置进程环境变量。真实密钥保存在本地。首次真实运行的提交材料应包含脱敏输入、原始报告、证据、过程记录和覆盖统计。

@@ -1,0 +1,3881 @@
+{
+  "schema_version": "1.0",
+  "run_id": "e2e-live-v2",
+  "items": [
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "arxiv:2609.09575",
+        "title": "Beyond Top Words: MonoTM for Topic Modeling with Interpretable Monosemantic Features",
+        "ids": {
+          "arxiv": "2609.09575",
+          "s2": "459ec2504731be105f481d62a9f01004aedf011a"
+        },
+        "authors": [
+          {
+            "name": "Una Joh",
+            "affiliations": [],
+            "ids": {
+              "s2": "2261205959"
+            }
+          },
+          {
+            "name": "Bei-Yang Yu",
+            "affiliations": [],
+            "ids": {
+              "s2": "2483096742"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": "2026-09-09",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2609.09575",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "semantic_scholar",
+            "url": "https://www.semanticscholar.org/paper/459ec2504731be105f481d62a9f01004aedf011a",
+            "retrieved_at": "2026-12-10T10:46:39Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "semantic_scholar",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2405.17978/citations?offset=0&limit=30&fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl",
+          "retrieved_at": "2026-12-10T10:46:39Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配，由 Semantic Scholar 补充。",
+      "priority": 1
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.acl-long.902",
+        "title": "LLM-Guided Semantic-Aware Clustering for Topic Modeling",
+        "ids": {
+          "doi": "10.18653/v1/2025.acl-long.902",
+          "openalex": "W4412944965"
+        },
+        "authors": [
+          {
+            "name": "Jianghan Liu",
+            "affiliations": [
+              "College of Software Engineering , Southeast University"
+            ],
+            "ids": {
+              "openalex": "A5113306743",
+              "orcid": "0009-0000-6422-9056"
+            }
+          },
+          {
+            "name": "Ziyu Shang",
+            "affiliations": [
+              "School of Computer Science and Engineering , Southeast University"
+            ],
+            "ids": {
+              "openalex": "A5008140023",
+              "orcid": "0000-0002-3737-4634"
+            }
+          },
+          {
+            "name": "Wenjun Ke",
+            "affiliations": [
+              "Key Laboratory of New Generation Artificial Intelligence Technology and Its Interdisciplinary Applications (Southeast University) , Ministry of Education , China",
+              "School of Computer Science and Engineering , Southeast University"
+            ],
+            "ids": {
+              "openalex": "A5007700207",
+              "orcid": "0000-0002-8836-3257"
+            }
+          },
+          {
+            "name": "Peng Wang",
+            "affiliations": [
+              "Key Laboratory of New Generation Artificial Intelligence Technology and Its Interdisciplinary Applications (Southeast University) , Ministry of Education , China",
+              "School of Computer Science and Engineering , Southeast University"
+            ],
+            "ids": {
+              "openalex": "A5058176560",
+              "orcid": "0000-0001-8782-857X"
+            }
+          },
+          {
+            "name": "Zhizhao Luo",
+            "affiliations": [
+              "Beijing Institute of Technology , Zhuhai"
+            ],
+            "ids": {
+              "openalex": "A5086880771",
+              "orcid": "0000-0002-8285-9673"
+            }
+          },
+          {
+            "name": "Jiajun Liu",
+            "affiliations": [
+              "School of Computer Science and Engineering , Southeast University"
+            ],
+            "ids": {
+              "openalex": "A5029321864",
+              "orcid": "0000-0002-7871-0518"
+            }
+          },
+          {
+            "name": "Guozheng Li",
+            "affiliations": [
+              "School of Computer Science and Engineering , Southeast University"
+            ],
+            "ids": {
+              "openalex": "A5089711319",
+              "orcid": "0000-0001-5568-0347"
+            }
+          },
+          {
+            "name": "Yining Li",
+            "affiliations": [
+              "College of Software Engineering , Southeast University"
+            ],
+            "ids": {
+              "openalex": "A5101546250",
+              "orcid": "0009-0007-6685-6230"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.acl-long.902.pdf",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4412944965",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 2
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.naacl-long.51",
+        "title": "GloCOM: A Short Text Neural Topic Model via Global Clustering Context",
+        "ids": {
+          "doi": "10.18653/v1/2025.naacl-long.51",
+          "arxiv": "2412.00525",
+          "openalex": "W4411119499"
+        },
+        "authors": [
+          {
+            "name": "Quang Duc Nguyen",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam",
+              "Nanyang Technological University , Singapore"
+            ],
+            "ids": {
+              "openalex": "A5056431386",
+              "orcid": "0000-0001-9638-8289"
+            }
+          },
+          {
+            "name": "Tung Nguyen",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5100642009",
+              "orcid": "0000-0003-4232-0566"
+            }
+          },
+          {
+            "name": "Duc Anh Nguyen",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5101999873",
+              "orcid": "0000-0002-9856-2110"
+            }
+          },
+          {
+            "name": "Linh Ngo Van",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5022485068",
+              "orcid": "0000-0002-0011-5137"
+            }
+          },
+          {
+            "name": "Sang Dinh",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5025948040",
+              "orcid": "0000-0003-2242-8043"
+            }
+          },
+          {
+            "name": "Thien Huu Nguyen",
+            "affiliations": [
+              "University of Oregon , USA"
+            ],
+            "ids": {
+              "openalex": "A5026113034",
+              "orcid": "0000-0003-3768-4736"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.naacl-long.51.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2412.00525",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4411119499",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 3
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.findings-acl.398",
+        "title": "Topic Modeling for Short Texts via Optimal Transport-Based Clustering",
+        "ids": {
+          "doi": "10.18653/v1/2025.findings-acl.398",
+          "openalex": "W4412888380"
+        },
+        "authors": [
+          {
+            "name": "Tu Vu",
+            "affiliations": [
+              "Bytedance Inc"
+            ],
+            "ids": {
+              "openalex": "A5110616429",
+              "orcid": "0009-0000-7193-9793"
+            }
+          },
+          {
+            "name": "Manh Do",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {}
+          },
+          {
+            "name": "Tung Nguyen",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5111018725",
+              "orcid": "0009-0009-3535-1242"
+            }
+          },
+          {
+            "name": "Linh Ngo Van",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5022485068",
+              "orcid": "0000-0002-0011-5137"
+            }
+          },
+          {
+            "name": "Sang Dinh",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5025948040",
+              "orcid": "0000-0003-2242-8043"
+            }
+          },
+          {
+            "name": "Thien Huu Nguyen",
+            "affiliations": [
+              "University of Oregon , USA"
+            ],
+            "ids": {
+              "openalex": "A5026113034",
+              "orcid": "0000-0003-3768-4736"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.findings-acl.398.pdf",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4412888380",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 4
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.naacl-long.231",
+        "title": "Sharpness-Aware Minimization for Topic Models with High-Quality Document Representations",
+        "ids": {
+          "doi": "10.18653/v1/2025.naacl-long.231",
+          "openalex": "W4411119579"
+        },
+        "authors": [
+          {
+            "name": "Tung Nguyen",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5111018725",
+              "orcid": "0009-0009-3535-1242"
+            }
+          },
+          {
+            "name": "Tue Le",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5014374360",
+              "orcid": "0000-0001-5755-7473"
+            }
+          },
+          {
+            "name": "Hoang Tran Vuong",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5111092070",
+              "orcid": "0009-0004-0986-8700"
+            }
+          },
+          {
+            "name": "Quang Duc Nguyen",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5056431386",
+              "orcid": "0000-0001-9638-8289"
+            }
+          },
+          {
+            "name": "Duc Anh Nguyen",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5101999873",
+              "orcid": "0000-0002-9856-2110"
+            }
+          },
+          {
+            "name": "Linh Ngo Van",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5022485068",
+              "orcid": "0000-0002-0011-5137"
+            }
+          },
+          {
+            "name": "Sang Dinh",
+            "affiliations": [
+              "Hanoi University of Science and Technology (HUST) , Vietnam"
+            ],
+            "ids": {
+              "openalex": "A5025948040",
+              "orcid": "0000-0003-2242-8043"
+            }
+          },
+          {
+            "name": "Thien Huu Nguyen",
+            "affiliations": [
+              "University of Oregon , USA"
+            ],
+            "ids": {
+              "openalex": "A5026113034",
+              "orcid": "0000-0003-3768-4736"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.naacl-long.231.pdf",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4411119579",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 5
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.emnlp-main.670",
+        "title": "Neural Topic Modeling via Contextual and Graph Information Fusion",
+        "ids": {
+          "doi": "10.18653/v1/2025.emnlp-main.670",
+          "openalex": "W4416036493"
+        },
+        "authors": [
+          {
+            "name": "Jiyuan Liu",
+            "affiliations": [
+              "School of Computer Science and Engineering , Guangdong Key Laboratory of Big Data Analysis and Processing , Sun Yat-sen University , Guangzhou , China"
+            ],
+            "ids": {
+              "openalex": "A5086854946"
+            }
+          },
+          {
+            "name": "Jiaxing Yan",
+            "affiliations": [
+              "School of Computer Science and Engineering , Guangdong Key Laboratory of Big Data Analysis and Processing , Sun Yat-sen University , Guangzhou , China"
+            ],
+            "ids": {
+              "openalex": "A5057058957",
+              "orcid": "0009-0001-2483-5227"
+            }
+          },
+          {
+            "name": "Chunjiang Zhu",
+            "affiliations": [
+              "Department of Computer Science , Old Dominion University , Norfolk , VA 23529 , USA"
+            ],
+            "ids": {
+              "openalex": "A5055242074",
+              "orcid": "0000-0002-5227-3575"
+            }
+          },
+          {
+            "name": "Xingyu Liu",
+            "affiliations": [
+              "School of Computer Science and Engineering , Guangdong Key Laboratory of Big Data Analysis and Processing , Sun Yat-sen University , Guangzhou , China"
+            ],
+            "ids": {
+              "openalex": "A5113219532",
+              "orcid": "0009-0001-1750-2133"
+            }
+          },
+          {
+            "name": "Li Qing",
+            "affiliations": [
+              "The Hong Kong Polytechnic University"
+            ],
+            "ids": {
+              "openalex": "A5100404176",
+              "orcid": "0000-0003-3370-471X"
+            }
+          },
+          {
+            "name": "Yanghui Rao",
+            "affiliations": [
+              "School of Computer Science and Engineering , Guangdong Key Laboratory of Big Data Analysis and Processing , Sun Yat-sen University , Guangzhou , China"
+            ],
+            "ids": {
+              "openalex": "A5058291454",
+              "orcid": "0000-0003-1610-9599"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.emnlp-main.670.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://digitalcommons.odu.edu/computerscience_fac_pubs/413",
+            "format": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4416036493",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 6
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.1038/s41598-026-36339-y",
+        "title": "Exploiting topic analysis models to explore psychological dimensions in social media data",
+        "ids": {
+          "doi": "10.1038/s41598-026-36339-y",
+          "openalex": "W7125476076"
+        },
+        "authors": [
+          {
+            "name": "Manuel Couto",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5123656218",
+              "orcid": "0000-0002-0593-7199"
+            }
+          },
+          {
+            "name": "Javier Parapar",
+            "affiliations": [
+              "Information Retrieval Lab, CITIC, Universidade de A Coruña, A Coruña, Spain"
+            ],
+            "ids": {
+              "openalex": "A5046723532",
+              "orcid": "0000-0002-5997-8252"
+            }
+          },
+          {
+            "name": "David E. Losada",
+            "affiliations": [
+              "Centro Singular de Investigación en Tecnoloxías Intelixentes (CiTIUS), Universidade de Santiago de Compostela, Santiago de Compostela, Spain"
+            ],
+            "ids": {
+              "openalex": "A5020247368",
+              "orcid": "0000-0001-8823-7501"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": "2026-01-23",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://www.nature.com/articles/s41598-026-36339-y_reference.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "published",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12902091/",
+            "format": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W7125476076",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 7
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.1109/bigdata66926.2025.11401030",
+        "title": "SciTopic: Enhancing Topic Discovery in Scientific Literature Through Advanced LLM",
+        "ids": {
+          "doi": "10.1109/bigdata66926.2025.11401030",
+          "arxiv": "2508.20514",
+          "openalex": "W7134202461"
+        },
+        "authors": [
+          {
+            "name": "Pengjiang Li",
+            "affiliations": [
+              "Chinese Academy of Sciences,Computer Network Information Center,Beijing,China",
+              "University of Chinese Academy of Sciences, Beijing, China"
+            ],
+            "ids": {
+              "openalex": "A5007615104",
+              "orcid": "0000-0003-1115-0664"
+            }
+          },
+          {
+            "name": "Zaitian Wang",
+            "affiliations": [
+              "Chinese Academy of Sciences,Computer Network Information Center,Beijing,China",
+              "University of Chinese Academy of Sciences, Beijing, China"
+            ],
+            "ids": {
+              "openalex": "A5128368838"
+            }
+          },
+          {
+            "name": "Xinhao Zhang",
+            "affiliations": [
+              "Portland State University,Department of Computer Science,Portland,US"
+            ],
+            "ids": {
+              "openalex": "A5107569105"
+            }
+          },
+          {
+            "name": "Ran Zhang",
+            "affiliations": [
+              "Chinese Academy of Sciences,Computer Network Information Center,Beijing,China",
+              "University of Chinese Academy of Sciences, Beijing, China"
+            ],
+            "ids": {
+              "openalex": "A5128354552"
+            }
+          },
+          {
+            "name": "Lu Jiang",
+            "affiliations": [
+              "Information Science and Technology College, Dalian Maritime University,Dalian,China"
+            ],
+            "ids": {
+              "openalex": "A5128362067"
+            }
+          },
+          {
+            "name": "Pengfei Wang",
+            "affiliations": [
+              "Chinese Academy of Sciences,Computer Network Information Center,Beijing,China",
+              "University of Chinese Academy of Sciences, Beijing, China"
+            ],
+            "ids": {
+              "openalex": "A5128331301"
+            }
+          },
+          {
+            "name": "Yuanchun Zhou",
+            "affiliations": [
+              "Chinese Academy of Sciences,Computer Network Information Center,Beijing,China",
+              "University of Chinese Academy of Sciences, Beijing, China"
+            ],
+            "ids": {
+              "openalex": "A5124038062",
+              "orcid": "0000-0003-2144-1131"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2508.20514",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://pdxscholar.library.pdx.edu/compsci_fac/404",
+            "format": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W7134202461",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 8
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.21105/joss.08183",
+        "title": "Turftopic: Topic Modelling with Contextual Representations from Sentence Transformers",
+        "ids": {
+          "doi": "10.21105/joss.08183",
+          "openalex": "W4411979263"
+        },
+        "authors": [
+          {
+            "name": "Márton Kardos",
+            "affiliations": [
+              "Center for Humanities Computing, Aarhus University, Denmark"
+            ],
+            "ids": {
+              "openalex": "A5092833960",
+              "orcid": "0000-0001-9652-4498"
+            }
+          },
+          {
+            "name": "Kenneth C. Enevoldsen",
+            "affiliations": [
+              "Center for Humanities Computing, Aarhus University, Denmark"
+            ],
+            "ids": {
+              "openalex": "A5087151587",
+              "orcid": "0000-0001-8733-0966"
+            }
+          },
+          {
+            "name": "Jan Kostkan",
+            "affiliations": [
+              "Center for Humanities Computing, Aarhus University, Denmark"
+            ],
+            "ids": {
+              "openalex": "A5052897345",
+              "orcid": "0000-0002-9707-7121"
+            }
+          },
+          {
+            "name": "Ross Deans Kristensen-McLachlan",
+            "affiliations": [
+              "Center for Humanities Computing, Aarhus University, Denmark",
+              "Department of Linguistics, Cognitive Science, and Semiotics, Aarhus University, Denmark"
+            ],
+            "ids": {
+              "openalex": "A5087405347",
+              "orcid": "0000-0001-8714-1911"
+            }
+          },
+          {
+            "name": "Roberta Rocca",
+            "affiliations": [
+              "Interacting Minds Center, Aarhus University, Denmark"
+            ],
+            "ids": {
+              "openalex": "A5046123428",
+              "orcid": "0000-0001-9017-8088"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": "2025-07-03",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://joss.theoj.org/papers/10.21105/joss.08183.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "published",
+            "url": "https://pure.au.dk/portal/en/publications/ef0f4c19-ca3b-4b5c-a079-7fb2afc00c57",
+            "format": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4411979263",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 9
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.1145/3701716.3717501",
+        "title": "BERTDetect: A Neural Topic Modelling Approach for Android Malware Detection",
+        "ids": {
+          "doi": "10.1145/3701716.3717501",
+          "openalex": "W4410632523"
+        },
+        "authors": [
+          {
+            "name": "Nishavi Ranaweera",
+            "affiliations": [
+              "University of New South Wales, Sydney, Australia"
+            ],
+            "ids": {
+              "openalex": "A5114403031",
+              "orcid": "0009-0005-5058-9823"
+            }
+          },
+          {
+            "name": "Jiarui Xu",
+            "affiliations": [
+              "University of Sydney, Sydney, Australia"
+            ],
+            "ids": {
+              "orcid": "0009-0007-6066-5492"
+            }
+          },
+          {
+            "name": "Suranga Seneviratne",
+            "affiliations": [
+              "University of Sydney, Sydney, Australia"
+            ],
+            "ids": {
+              "openalex": "A5038376039",
+              "orcid": "0000-0002-5485-5595"
+            }
+          },
+          {
+            "name": "Aruna Seneviratne",
+            "affiliations": [
+              "University of New South Wales, Sydney, Australia"
+            ],
+            "ids": {
+              "openalex": "A5031507494",
+              "orcid": "0000-0001-6894-7987"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": "2025-05-08",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://dl.acm.org/doi/pdf/10.1145/3701716.3717501",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4410632523",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 10
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "arxiv:2511.16309",
+        "title": "Sparse Autoencoders are Topic Models",
+        "ids": {
+          "arxiv": "2511.16309",
+          "openalex": "W4416550528"
+        },
+        "authors": [
+          {
+            "name": "Girrbach, Leander",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5015190855"
+            }
+          },
+          {
+            "name": "Akata, Zeynep",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5040372929",
+              "orcid": "0000-0002-1432-7747"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/girrbach26a/girrbach26a.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2511.16309",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4416550528",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 11
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "arxiv:2506.07747",
+        "title": "E-LDA: Toward Interpretable LDA Topic Models with Strong Guarantees in Logarithmic Parallel Time",
+        "ids": {
+          "arxiv": "2506.07747",
+          "openalex": "W4417135119"
+        },
+        "authors": [
+          {
+            "name": "Breuer, Adam",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5007064090",
+              "orcid": "0000-0002-5978-1070"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/breuer25a/breuer25a.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2506.07747",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4417135119",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 12
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.1007/978-3-032-06109-6_17",
+        "title": "Merging Embedded Topics with Optimal Transport for Online Topic Modeling on Data Streams",
+        "ids": {
+          "doi": "10.1007/978-3-032-06109-6_17",
+          "arxiv": "2504.07711",
+          "openalex": "W4414668244"
+        },
+        "authors": [
+          {
+            "name": "Federica Granese",
+            "affiliations": [
+              "Inria, Defence and Security mission, Paris, France",
+              "Université Côte d’Azur, CNRS, Inria, I3S, Marianne, France"
+            ],
+            "ids": {
+              "openalex": "A5007579755",
+              "orcid": "0000-0002-0084-521X"
+            }
+          },
+          {
+            "name": "Benjamin Navet",
+            "affiliations": [
+              "Université Côte d’Azur, 3IA TechPool, Nice, France"
+            ],
+            "ids": {
+              "openalex": "A5117452048",
+              "orcid": "0009-0005-8523-0941"
+            }
+          },
+          {
+            "name": "Serena Villata",
+            "affiliations": [
+              "Université Côte d’Azur, CNRS, Inria, I3S, Marianne, France"
+            ],
+            "ids": {
+              "openalex": "A5016281730",
+              "orcid": "0000-0003-3495-493X"
+            }
+          },
+          {
+            "name": "Charles Bouveyron",
+            "affiliations": [
+              "Université Côte d’Azur, Inria, CNRS, LJAD, Maasai, France"
+            ],
+            "ids": {
+              "openalex": "A5051332724",
+              "orcid": "0000-0002-6956-4491"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2504.07711",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4414668244",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 13
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.1080/01621459.2026.2712002",
+        "title": "Poisson-Process Topic Model for Integrating Knowledge from Pre-trained Language Models",
+        "ids": {
+          "doi": "10.1080/01621459.2026.2712002",
+          "arxiv": "2503.17809",
+          "openalex": "W7197018578"
+        },
+        "authors": [
+          {
+            "name": "Morgane Austern",
+            "affiliations": [
+              "Harvard University"
+            ],
+            "ids": {
+              "openalex": "A5044354848",
+              "orcid": "0000-0003-1497-065X"
+            }
+          },
+          {
+            "name": "Yuanchuan Guo",
+            "affiliations": [
+              "Harvard University"
+            ],
+            "ids": {
+              "openalex": "A5134333706"
+            }
+          },
+          {
+            "name": "Zheng Tracy Ke",
+            "affiliations": [
+              "Harvard University"
+            ],
+            "ids": {
+              "openalex": "A5012542050",
+              "orcid": "0000-0002-4550-235X"
+            }
+          },
+          {
+            "name": "Tianle Liu",
+            "affiliations": [
+              "Harvard University"
+            ],
+            "ids": {
+              "openalex": "A5103013079",
+              "orcid": "0000-0003-4995-8781"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2503.17809",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W7197018578",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 14
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.emnlp-main.1802",
+        "title": "Constrained Non-negative Matrix Factorization for Guided Topic Modeling of Minority Topics",
+        "ids": {
+          "doi": "10.18653/v1/2025.emnlp-main.1802",
+          "arxiv": "2505.16493",
+          "openalex": "W4416035068"
+        },
+        "authors": [
+          {
+            "name": "Seyedeh Fatemeh Ebrahimi",
+            "affiliations": [
+              "Faculty of Information Technology and Communication Sciences Tampere University"
+            ],
+            "ids": {
+              "openalex": "A5120308740",
+              "orcid": "0009-0001-4909-6117"
+            }
+          },
+          {
+            "name": "Jaakko Peltonen",
+            "affiliations": [
+              "Faculty of Information Technology and Communication Sciences Tampere University"
+            ],
+            "ids": {
+              "openalex": "A5059446980",
+              "orcid": "0000-0003-3485-8585"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.emnlp-main.1802.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2505.16493",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V03",
+            "kind": "published",
+            "url": "https://trepo.tuni.fi/handle/10024/234177",
+            "format": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4416035068",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 15
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "arxiv:2510.18908",
+        "title": "Improving Topic Modeling of Social Media Short Texts with Rephrasing: A Case Study of COVID-19 Related Tweets",
+        "ids": {
+          "arxiv": "2510.18908",
+          "openalex": "W4416245704"
+        },
+        "authors": [
+          {
+            "name": "Xin, Wangjiaxuan",
+            "affiliations": [
+              "College of Computing and Informatics , University of North Carolina at Charlotte , Charlotte , North Carolina , NC , United States"
+            ],
+            "ids": {
+              "openalex": "A5111345675",
+              "orcid": "0009-0009-5073-097X"
+            }
+          },
+          {
+            "name": "Yin, Shuhua",
+            "affiliations": [
+              "Department of Epidemiology and Community Health , University of North Carolina at Charlotte , Charlotte , NC , United States",
+              "University of North Carolina at Charlotte 9201 University City Blvd Charlotte , NC , 28223 United States"
+            ],
+            "ids": {
+              "openalex": "A5016038271",
+              "orcid": "0000-0001-5735-5804"
+            }
+          },
+          {
+            "name": "Chen, Shi",
+            "affiliations": [
+              "Department of Epidemiology and Community Health , University of North Carolina at Charlotte , Charlotte , NC , United States"
+            ],
+            "ids": {
+              "openalex": "A5100362195",
+              "orcid": "0000-0002-2316-111X"
+            }
+          },
+          {
+            "name": "Ge, Yaorong",
+            "affiliations": [
+              "College of Computing and Informatics , University of North Carolina at Charlotte , Charlotte , North Carolina , NC , United States"
+            ],
+            "ids": {
+              "openalex": "A5029749535",
+              "orcid": "0000-0002-9576-0293"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": "2025-10-21",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2510.18908",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4416245704",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 16
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "arxiv:2505.13034",
+        "title": "topicwizard -- a Modern, Model-agnostic Framework for Topic Model Visualization and Interpretation",
+        "ids": {
+          "arxiv": "2505.13034",
+          "openalex": "W4417287006"
+        },
+        "authors": [
+          {
+            "name": "Kardos, Márton",
+            "affiliations": [
+              "Aarhus University"
+            ],
+            "ids": {
+              "openalex": "A5092833960",
+              "orcid": "0000-0001-9652-4498"
+            }
+          },
+          {
+            "name": "Enevoldsen, Kenneth C.",
+            "affiliations": [
+              "Aarhus University"
+            ],
+            "ids": {
+              "openalex": "A5087151587",
+              "orcid": "0000-0001-8733-0966"
+            }
+          },
+          {
+            "name": "Nielbo, Kristoffer Laigaard",
+            "affiliations": [
+              "Aarhus University"
+            ],
+            "ids": {
+              "openalex": "A5018362446",
+              "orcid": "0000-0002-5116-5070"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": "2025-05-19",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2505.13034",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://pure.au.dk/ws/files/434352316/2505.13034v1.pdf",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4417287006",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 17
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "arxiv:2502.11345",
+        "title": "Hierarchical Graph Topic Modeling with Topic Tree-based Transformer",
+        "ids": {
+          "arxiv": "2502.11345",
+          "openalex": "W4407696130"
+        },
+        "authors": [
+          {
+            "name": "Zhang, Delvin Ce",
+            "affiliations": [
+              "The Pennsylvania State University ,"
+            ],
+            "ids": {
+              "openalex": "A5034752587",
+              "orcid": "0000-0001-5571-9766"
+            }
+          },
+          {
+            "name": "Yang, Menglin",
+            "affiliations": [
+              "Hong Kong University of Science and Technology (Guangzhou) ,"
+            ],
+            "ids": {
+              "openalex": "A5135315775",
+              "orcid": "0000-0003-2510-5282"
+            }
+          },
+          {
+            "name": "Wu, Xiaobao",
+            "affiliations": [
+              "Nanyang Technological University ,"
+            ],
+            "ids": {
+              "openalex": "A5166018959"
+            }
+          },
+          {
+            "name": "Zhang, Jiasheng",
+            "affiliations": [
+              "University of Electronic Science and Technology of China ,"
+            ],
+            "ids": {
+              "openalex": "A5100743596",
+              "orcid": "0000-0001-5498-5739"
+            }
+          },
+          {
+            "name": "Lauw, Hady W.",
+            "affiliations": [
+              "Singapore Management University"
+            ],
+            "ids": {
+              "openalex": "A5065067629",
+              "orcid": "0000-0002-8245-8677"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": "2025-02-17",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2502.11345",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4407696130",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 18
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.acl-long.298",
+        "title": "Understanding Cross-Domain Adaptation in Low-Resource Topic Modeling",
+        "ids": {
+          "doi": "10.18653/v1/2025.acl-long.298",
+          "arxiv": "2506.07453",
+          "openalex": "W4412945684"
+        },
+        "authors": [
+          {
+            "name": "Pritom Saha Akash",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5061048925"
+            }
+          },
+          {
+            "name": "Kevin Chen-Chuan Chang",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5101880377",
+              "orcid": "0000-0003-0997-6803"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.acl-long.298.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2506.07453",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4412945684",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 19
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.findings-emnlp.1107",
+        "title": "ProtoXTM: Cross-Lingual Topic Modeling with Document-Level Prototype-based Contrastive Learning",
+        "ids": {
+          "doi": "10.18653/v1/2025.findings-emnlp.1107",
+          "openalex": "W4416033912"
+        },
+        "authors": [
+          {
+            "name": "Seung-Won Seo",
+            "affiliations": [
+              "Department of Mathematics Ajou University"
+            ],
+            "ids": {
+              "openalex": "A5108330279",
+              "orcid": "0009-0008-9222-4453"
+            }
+          },
+          {
+            "name": "Soon-Sun Kwon",
+            "affiliations": [
+              "Department of Mathematics Ajou University"
+            ],
+            "ids": {
+              "openalex": "A5076655220",
+              "orcid": "0000-0002-3344-1609"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.findings-emnlp.1107.pdf",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4416033912",
+            "retrieved_at": "2026-12-10T10:46:31Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4415796369&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:31Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 20
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "arxiv:2605.03762",
+        "title": "OracleProto: A Reproducible Framework for Benchmarking LLM Forecasting via Knowledge Cutoffs and Temporal Masking",
+        "ids": {
+          "arxiv": "2605.03762",
+          "s2": "3ddbc473f59fe05a6b6678094462f709c890e0a3"
+        },
+        "authors": [
+          {
+            "name": "Yi-Ding Ma",
+            "affiliations": [],
+            "ids": {
+              "s2": "2382924880"
+            }
+          },
+          {
+            "name": "Cheng-Yu Ruan",
+            "affiliations": [],
+            "ids": {
+              "s2": "2282419612"
+            }
+          },
+          {
+            "name": "Kai-Bo Huang",
+            "affiliations": [],
+            "ids": {
+              "s2": "2299928563"
+            }
+          },
+          {
+            "name": "Jin Tan",
+            "affiliations": [],
+            "ids": {
+              "s2": "2392381070"
+            }
+          },
+          {
+            "name": "Zhong-Liang Yang",
+            "affiliations": [],
+            "ids": {
+              "s2": "2268641224"
+            }
+          },
+          {
+            "name": "Lin-Na Zhou",
+            "affiliations": [],
+            "ids": {
+              "s2": "2300029622"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": "2026-05-05",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2605.03762",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "semantic_scholar",
+            "url": "https://www.semanticscholar.org/paper/3ddbc473f59fe05a6b6678094462f709c890e0a3",
+            "retrieved_at": "2026-12-10T10:46:42Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "semantic_scholar",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2412.13670/citations?offset=0&limit=30&fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl",
+          "retrieved_at": "2026-12-10T10:46:42Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配，由 Semantic Scholar 补充。",
+      "priority": 1
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.emnlp-main.511",
+        "title": "Benchmarking Large Language Models Under Data Contamination: A Survey from Static to Dynamic Evaluation",
+        "ids": {
+          "doi": "10.18653/v1/2025.emnlp-main.511",
+          "arxiv": "2502.17521",
+          "openalex": "W4416036918"
+        },
+        "authors": [
+          {
+            "name": "Simin Chen",
+            "affiliations": [
+              "Columbia University"
+            ],
+            "ids": {
+              "openalex": "A5029676112",
+              "orcid": "0009-0006-2807-0109"
+            }
+          },
+          {
+            "name": "Yiming Chen",
+            "affiliations": [
+              "National University of Singapore"
+            ],
+            "ids": {
+              "openalex": "A5100333350",
+              "orcid": "0000-0001-7593-3065"
+            }
+          },
+          {
+            "name": "Zexin Li",
+            "affiliations": [
+              "University of California , Riverside"
+            ],
+            "ids": {
+              "openalex": "A5103043367",
+              "orcid": "0000-0002-5033-8064"
+            }
+          },
+          {
+            "name": "Yifan Jiang",
+            "affiliations": [
+              "University of Southern California"
+            ],
+            "ids": {
+              "openalex": "A5101505103",
+              "orcid": "0000-0002-6696-3980"
+            }
+          },
+          {
+            "name": "Zhongwei Wan",
+            "affiliations": [
+              "The Ohio State University"
+            ],
+            "ids": {
+              "openalex": "A5061473466",
+              "orcid": "0000-0002-2790-0290"
+            }
+          },
+          {
+            "name": "Yixin He",
+            "affiliations": [
+              "University of Southern California"
+            ],
+            "ids": {
+              "openalex": "A5045331954",
+              "orcid": "0000-0001-9999-3679"
+            }
+          },
+          {
+            "name": "Dezhi Ran",
+            "affiliations": [
+              "Peking University"
+            ],
+            "ids": {
+              "openalex": "A5032514248",
+              "orcid": "0000-0002-7916-255X"
+            }
+          },
+          {
+            "name": "Tianle Gu",
+            "affiliations": [
+              "Tsinghua University"
+            ],
+            "ids": {
+              "openalex": "A5083979772",
+              "orcid": "0000-0002-3749-0272"
+            }
+          },
+          {
+            "name": "Haizhou Li",
+            "affiliations": [
+              "National University of Singapore",
+              "The Chinese University of Hong Kong , Shenzhen"
+            ],
+            "ids": {
+              "openalex": "A5032690182",
+              "orcid": "0000-0001-9158-9401"
+            }
+          },
+          {
+            "name": "Tao Xie",
+            "affiliations": [
+              "Peking University"
+            ],
+            "ids": {
+              "openalex": "A5048118068",
+              "orcid": "0000-0002-6731-216X"
+            }
+          },
+          {
+            "name": "Baishakhi Ray",
+            "affiliations": [
+              "Columbia University"
+            ],
+            "ids": {
+              "openalex": "A5064541855",
+              "orcid": "0000-0003-3406-5235"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.emnlp-main.511.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2502.17521",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4416036918",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 2
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "arxiv:2503.16402",
+        "title": "The Emperor's New Clothes in Benchmarking? A Rigorous Examination of Mitigation Strategies for LLM Benchmark Data Contamination",
+        "ids": {
+          "arxiv": "2503.16402",
+          "openalex": "W4415289333"
+        },
+        "authors": [
+          {
+            "name": "Sun, Yifan",
+            "affiliations": [],
+            "ids": {}
+          },
+          {
+            "name": "Wang, Han",
+            "affiliations": [],
+            "ids": {}
+          },
+          {
+            "name": "Li, Dongbai",
+            "affiliations": [],
+            "ids": {}
+          },
+          {
+            "name": "Wang, Gang",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5032988165",
+              "orcid": "0000-0002-1916-6110"
+            }
+          },
+          {
+            "name": "Zhang, Huan",
+            "affiliations": [],
+            "ids": {}
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/sun25t/sun25t.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2503.16402",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4415289333",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 3
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2026.acl-long.1693",
+        "title": "Test of Time: Rethinking Temporal Signal of Benchmark Contamination",
+        "ids": {
+          "doi": "10.18653/v1/2026.acl-long.1693",
+          "arxiv": "2509.00072",
+          "openalex": "W4414968375"
+        },
+        "authors": [
+          {
+            "name": "Terry Jingchen Zhang",
+            "affiliations": [
+              "ETH Zürich &",
+              "Jinesis Lab , University of Toronto & Vector Institute"
+            ],
+            "ids": {
+              "openalex": "A5060440105",
+              "orcid": "0009-0009-1271-4696"
+            }
+          },
+          {
+            "name": "Gopal Dev",
+            "affiliations": [
+              "Jinesis Lab , University of Toronto & Vector Institute",
+              "Max Planck Institute for Intelligent Systems , Tübingen , Germany"
+            ],
+            "ids": {}
+          },
+          {
+            "name": "Ning Wang",
+            "affiliations": [
+              "ETH Zürich &"
+            ],
+            "ids": {
+              "openalex": "A5100387130",
+              "orcid": "0000-0002-2846-3352"
+            }
+          },
+          {
+            "name": "Max Obreiter",
+            "affiliations": [
+              "ETH Zürich &"
+            ],
+            "ids": {}
+          },
+          {
+            "name": "Punya Syon Pandey",
+            "affiliations": [
+              "Jinesis Lab , University of Toronto & Vector Institute"
+            ],
+            "ids": {}
+          },
+          {
+            "name": "Keenan Samway",
+            "affiliations": [
+              "Jinesis Lab , University of Toronto & Vector Institute",
+              "Max Planck Institute for Intelligent Systems , Tübingen , Germany"
+            ],
+            "ids": {
+              "openalex": "A5119938831"
+            }
+          },
+          {
+            "name": "Wenyuan Jiang",
+            "affiliations": [
+              "ETH Zürich &"
+            ],
+            "ids": {
+              "openalex": "A5111260534",
+              "orcid": "0000-0003-4646-7960"
+            }
+          },
+          {
+            "name": "Yinya Huang",
+            "affiliations": [
+              "ETH Zürich &"
+            ],
+            "ids": {
+              "openalex": "A5045946026",
+              "orcid": "0000-0002-0686-0832"
+            }
+          },
+          {
+            "name": "Bernhard Schölkopf",
+            "affiliations": [
+              "ELLIS Institute Tübingen",
+              "Max Planck Institute for Intelligent Systems , Tübingen , Germany"
+            ],
+            "ids": {
+              "openalex": "A5044005697",
+              "orcid": "0000-0002-8177-0925"
+            }
+          },
+          {
+            "name": "Mrinmaya Sachan",
+            "affiliations": [
+              "ETH AI Center",
+              "ETH Zürich &"
+            ],
+            "ids": {
+              "openalex": "A5002316432",
+              "orcid": "0000-0001-8787-8681"
+            }
+          },
+          {
+            "name": "Zhijing Jin",
+            "affiliations": [
+              "Jinesis Lab , University of Toronto & Vector Institute",
+              "Max Planck Institute for Intelligent Systems , Tübingen , Germany"
+            ],
+            "ids": {
+              "openalex": "A5016724158",
+              "orcid": "0000-0003-0238-9024"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2026.acl-long.1693.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2509.00072",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V03",
+            "kind": "published",
+            "url": "http://hdl.handle.net/20.500.11850/809854",
+            "format": "unknown"
+          },
+          {
+            "version_id": "V04",
+            "kind": "unknown",
+            "url": "https://doi.org/10.3929/ethz-c-000809854",
+            "format": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4414968375",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 4
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "arxiv:2608.02985",
+        "title": "Temporal Leakage in LLM Backtesting: Measurement, Validation, and Adjusted Scores",
+        "ids": {
+          "arxiv": "2608.02985",
+          "openalex": "W7172497056",
+          "s2": "0542860820b3a718c13a6644fd8f1c262d792fda"
+        },
+        "authors": [
+          {
+            "name": "Zhang, Zeyu",
+            "affiliations": [
+              "Department of Statistics and Data Science Northwestern University"
+            ],
+            "ids": {
+              "openalex": "A5144436722"
+            }
+          },
+          {
+            "name": "Stadie, Bradly C.",
+            "affiliations": [
+              "Department of Statistics and Data Science Northwestern University"
+            ],
+            "ids": {
+              "openalex": "A5004762590"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://openreview.net/pdf?id=x3qagPELrp",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2608.02985",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W7172497056",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          },
+          {
+            "provider": "semantic_scholar",
+            "url": "https://www.semanticscholar.org/paper/0542860820b3a718c13a6644fd8f1c262d792fda",
+            "retrieved_at": "2026-12-10T10:46:42Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        },
+        {
+          "provider": "semantic_scholar",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2412.13670/citations?offset=0&limit=30&fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl",
+          "retrieved_at": "2026-12-10T10:46:42Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 5
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "doi:10.1007/978-3-031-97144-0_14",
+        "title": "Pretraining Data Exposure in Large Language Models: A Survey of Membership Inference, Data Contamination, and Security Implications",
+        "ids": {
+          "doi": "10.1007/978-3-031-97144-0_14",
+          "arxiv": "2605.26133",
+          "openalex": "W4411814271",
+          "s2": "a7b2e177436385fae9ddd65536eae8d9380716dc"
+        },
+        "authors": [
+          {
+            "name": "Ziyi Tong",
+            "affiliations": [
+              "Japan Advanced Institute of Science and Technology, Nomi, Japan"
+            ],
+            "ids": {
+              "openalex": "A5045823167",
+              "orcid": "0009-0007-5701-9705"
+            }
+          },
+          {
+            "name": "Feifei Sun",
+            "affiliations": [
+              "Japan Advanced Institute of Science and Technology, Nomi, Japan"
+            ],
+            "ids": {
+              "openalex": "A5100563417",
+              "orcid": "0009-0008-7001-9977"
+            }
+          },
+          {
+            "name": "Le Minh Nguyen",
+            "affiliations": [
+              "Japan Advanced Institute of Science and Technology, Nomi, Japan"
+            ],
+            "ids": {
+              "openalex": "A5077641909",
+              "orcid": "0000-0002-2265-1010"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": "2025-07-01",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2605.26133",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4411814271",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          },
+          {
+            "provider": "semantic_scholar",
+            "url": "https://www.semanticscholar.org/paper/a7b2e177436385fae9ddd65536eae8d9380716dc",
+            "retrieved_at": "2026-12-10T10:46:42Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        },
+        {
+          "provider": "semantic_scholar",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2412.13670/citations?offset=0&limit=30&fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl",
+          "retrieved_at": "2026-12-10T10:46:42Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 6
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "arxiv:2508.02045",
+        "title": "Harnessing Temporal Databases for Systematic Evaluation of Factual Time-Sensitive Question-Answering in Large Language Models",
+        "ids": {
+          "arxiv": "2508.02045",
+          "openalex": "W4417101819"
+        },
+        "authors": [
+          {
+            "name": "Kim, Soyeon",
+            "affiliations": [
+              "KAIST ,"
+            ],
+            "ids": {
+              "openalex": "A5100350562",
+              "orcid": "0000-0001-7049-9191"
+            }
+          },
+          {
+            "name": "Wang, Jindong",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5100700956",
+              "orcid": "0000-0002-4833-0880"
+            }
+          },
+          {
+            "name": "Xie, Xing",
+            "affiliations": [
+              "Microsoft Research Asia ,"
+            ],
+            "ids": {
+              "openalex": "A5101255352",
+              "orcid": "0009-0009-3257-3077"
+            }
+          },
+          {
+            "name": "Whang, Steven Euijong",
+            "affiliations": [
+              "KAIST ,"
+            ],
+            "ids": {
+              "openalex": "A5012631773",
+              "orcid": "0000-0001-6419-931X"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/2cbeff05cd646fcc09f6c3c48ba56f74-Paper-Conference.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2508.02045",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4417101819",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 7
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.acl-long.1085",
+        "title": "CoreEval: Automatically Building Contamination-Resilient Datasets with Real-World Knowledge toward Reliable LLM Evaluation",
+        "ids": {
+          "doi": "10.18653/v1/2025.acl-long.1085",
+          "arxiv": "2511.18889",
+          "openalex": "W4412944747",
+          "s2": "3fc454fa17402b5d801fb5845b1591702bec00ef"
+        },
+        "authors": [
+          {
+            "name": "Jingqian Zhao",
+            "affiliations": [
+              "Harbin Institute of Technology , Shenzhen , China"
+            ],
+            "ids": {
+              "openalex": "A5041732698"
+            }
+          },
+          {
+            "name": "Bingbing Wang",
+            "affiliations": [
+              "Harbin Institute of Technology , Shenzhen , China"
+            ],
+            "ids": {
+              "openalex": "A5100760975",
+              "orcid": "0000-0002-4401-5357"
+            }
+          },
+          {
+            "name": "Geng Tu",
+            "affiliations": [
+              "Harbin Institute of Technology , Shenzhen , China"
+            ],
+            "ids": {
+              "openalex": "A5077104771",
+              "orcid": "0009-0008-8256-7049"
+            }
+          },
+          {
+            "name": "Yice Zhang",
+            "affiliations": [
+              "Harbin Institute of Technology , Shenzhen , China"
+            ],
+            "ids": {
+              "openalex": "A5001954281"
+            }
+          },
+          {
+            "name": "Qianlong Wang",
+            "affiliations": [
+              "Harbin Institute of Technology , Shenzhen , China"
+            ],
+            "ids": {
+              "openalex": "A5101912799",
+              "orcid": "0000-0003-0195-9857"
+            }
+          },
+          {
+            "name": "Bin Liang",
+            "affiliations": [
+              "The Chinese University of Hong Kong , Hong Kong , China"
+            ],
+            "ids": {
+              "openalex": "A5009679536",
+              "orcid": "0000-0002-7592-5484"
+            }
+          },
+          {
+            "name": "Jing Li",
+            "affiliations": [
+              "The Hong Kong Polytechnic University , Hong Kong , China"
+            ],
+            "ids": {}
+          },
+          {
+            "name": "Ruifeng Xu",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5100616656",
+              "orcid": "0009-0000-4425-0763"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.acl-long.1085.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2511.18889",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4412944747",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          },
+          {
+            "provider": "semantic_scholar",
+            "url": "https://www.semanticscholar.org/paper/3fc454fa17402b5d801fb5845b1591702bec00ef",
+            "retrieved_at": "2026-12-10T10:46:42Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        },
+        {
+          "provider": "semantic_scholar",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2412.13670/citations?offset=0&limit=30&fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl",
+          "retrieved_at": "2026-12-10T10:46:42Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 8
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.emnlp-main.776",
+        "title": "DyePack: Provably Flagging Test Set Contamination in LLMs Using Backdoors",
+        "ids": {
+          "doi": "10.18653/v1/2025.emnlp-main.776",
+          "arxiv": "2505.23001",
+          "openalex": "W4416036350"
+        },
+        "authors": [
+          {
+            "name": "Yize Cheng",
+            "affiliations": [
+              "University of Maryland , College Park"
+            ],
+            "ids": {}
+          },
+          {
+            "name": "Wenxiao Wang",
+            "affiliations": [
+              "University of Maryland , College Park"
+            ],
+            "ids": {
+              "openalex": "A5101701726",
+              "orcid": "0000-0001-7328-0267"
+            }
+          },
+          {
+            "name": "Mazda Moayeri",
+            "affiliations": [
+              "University of Maryland , College Park"
+            ],
+            "ids": {
+              "openalex": "A5077078550",
+              "orcid": "0009-0006-2842-5352"
+            }
+          },
+          {
+            "name": "Soheil Feizi",
+            "affiliations": [
+              "University of Maryland , College Park"
+            ],
+            "ids": {
+              "openalex": "A5025450606",
+              "orcid": "0000-0003-0944-8242"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.emnlp-main.776.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2505.23001",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4416036350",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 9
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "arxiv:2605.19999",
+        "title": "LLM Benchmark Datasets Should Be Contamination-Resistant",
+        "ids": {
+          "arxiv": "2605.19999",
+          "openalex": "W7161769046",
+          "s2": "cf688e567b37e8212ca611340111ccdae033442b"
+        },
+        "authors": [
+          {
+            "name": "Al-Lawati, Ali",
+            "affiliations": [
+              "The Pennsylvania State University , University Park , PA , USA"
+            ],
+            "ids": {
+              "openalex": "A5127889923"
+            }
+          },
+          {
+            "name": "Lucas, Jason",
+            "affiliations": [
+              "The Pennsylvania State University , University Park , PA , USA"
+            ],
+            "ids": {
+              "openalex": "A5127938019"
+            }
+          },
+          {
+            "name": "Lee, Dongwon",
+            "affiliations": [
+              "The Pennsylvania State University , University Park , PA , USA"
+            ],
+            "ids": {
+              "openalex": "A5132926968"
+            }
+          },
+          {
+            "name": "Wang, Suhang",
+            "affiliations": [
+              "The Pennsylvania State University , University Park , PA , USA"
+            ],
+            "ids": {
+              "openalex": "A5137169168"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/lawati26a/lawati26a.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2605.19999",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W7161769046",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          },
+          {
+            "provider": "semantic_scholar",
+            "url": "https://www.semanticscholar.org/paper/cf688e567b37e8212ca611340111ccdae033442b",
+            "retrieved_at": "2026-12-10T10:46:42Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        },
+        {
+          "provider": "semantic_scholar",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2412.13670/citations?offset=0&limit=30&fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl",
+          "retrieved_at": "2026-12-10T10:46:42Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 10
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "arxiv:2603.02212",
+        "title": "GLEAN: Grounded Lightweight Evaluation Anchors for Contamination-Aware Tabular Reasoning",
+        "ids": {
+          "arxiv": "2603.02212",
+          "openalex": "W7133486270",
+          "s2": "5e005fad05a065187f8000dbb02f9b5f2b5c0916"
+        },
+        "authors": [
+          {
+            "name": "Wang, Qizhi",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5128072792"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": "2026-01-22",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2603.02212",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W7133486270",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          },
+          {
+            "provider": "semantic_scholar",
+            "url": "https://www.semanticscholar.org/paper/5e005fad05a065187f8000dbb02f9b5f2b5c0916",
+            "retrieved_at": "2026-12-10T10:46:42Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        },
+        {
+          "provider": "semantic_scholar",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2412.13670/citations?offset=0&limit=30&fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl",
+          "retrieved_at": "2026-12-10T10:46:42Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 11
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "arxiv:2606.23313",
+        "title": "Uncertainty-based Debiasing and Unlearning for Decontamination",
+        "ids": {
+          "arxiv": "2606.23313",
+          "openalex": "W7165672336",
+          "s2": "c6fd96938e04090bbe9a27c532317dc7bf72e701"
+        },
+        "authors": [
+          {
+            "name": "Sun, Guangzhi",
+            "affiliations": [
+              "Department of Engineering , University of Cambridge"
+            ],
+            "ids": {
+              "openalex": "A5077772423",
+              "orcid": "0000-0002-5886-056X"
+            }
+          },
+          {
+            "name": "Zhan, Xiao",
+            "affiliations": [
+              "Department of Engineering , University of Cambridge",
+              "VRAIN , Universitat Politècnica de València"
+            ],
+            "ids": {
+              "openalex": "A5097391710"
+            }
+          },
+          {
+            "name": "Gales, Mark",
+            "affiliations": [
+              "Department of Engineering , University of Cambridge"
+            ],
+            "ids": {
+              "openalex": "A5050766679",
+              "orcid": "0000-0002-5311-8219"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": "2026-06-22",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2606.23313",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W7165672336",
+            "retrieved_at": "2026-12-10T10:46:37Z"
+          },
+          {
+            "provider": "semantic_scholar",
+            "url": "https://www.semanticscholar.org/paper/c6fd96938e04090bbe9a27c532317dc7bf72e701",
+            "retrieved_at": "2026-12-10T10:46:42Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=2&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:37Z"
+        },
+        {
+          "provider": "semantic_scholar",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:2412.13670/citations?offset=0&limit=30&fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cauthors%2Curl",
+          "retrieved_at": "2026-12-10T10:46:42Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 12
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "doi:10.18653/2026.finnlp-1.29",
+        "title": "LatentDemandBench: A Contamination-Resistant Diagnostic for Pre-Recognition Product–Need Ranking in Synthetic Economies",
+        "ids": {
+          "doi": "10.18653/2026.finnlp-1.29",
+          "openalex": "W7224473042"
+        },
+        "authors": [
+          {
+            "name": "Avinash Goutham Aluguvelly",
+            "affiliations": [
+              "The University of Texas at Austin"
+            ],
+            "ids": {
+              "openalex": "A5134178152",
+              "orcid": "0009-0000-1519-407X"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2026.finnlp-1.29.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "unknown",
+            "url": "https://doi.org/10.48448/gyy9-pg81",
+            "format": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W7224473042",
+            "retrieved_at": "2026-12-10T10:46:37Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=2&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:37Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配。",
+      "priority": 13
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.acl-long.27",
+        "title": "RuleArena: A Benchmark for Rule-Guided Reasoning with LLMs in Real-World Scenarios",
+        "ids": {
+          "doi": "10.18653/v1/2025.acl-long.27",
+          "arxiv": "2412.08972",
+          "openalex": "W4412886984"
+        },
+        "authors": [
+          {
+            "name": "Ruiwen Zhou",
+            "affiliations": [
+              "University of California , Santa Barbara"
+            ],
+            "ids": {}
+          },
+          {
+            "name": "Wenyue Hua",
+            "affiliations": [
+              "University of California , Santa Barbara"
+            ],
+            "ids": {
+              "openalex": "A5042013742",
+              "orcid": "0009-0008-2043-2704"
+            }
+          },
+          {
+            "name": "Liangming Pan",
+            "affiliations": [
+              "University of Arizona"
+            ],
+            "ids": {
+              "openalex": "A5011007223",
+              "orcid": "0000-0002-4636-397X"
+            }
+          },
+          {
+            "name": "Sitao Cheng",
+            "affiliations": [
+              "University of California , Santa Barbara"
+            ],
+            "ids": {
+              "openalex": "A5101277493"
+            }
+          },
+          {
+            "name": "Xiaobao Wu",
+            "affiliations": [
+              "Nanyang Technological University",
+              "University of California , Santa Barbara"
+            ],
+            "ids": {
+              "openalex": "A5011376608",
+              "orcid": "0000-0003-0076-3924"
+            }
+          },
+          {
+            "name": "En Yu",
+            "affiliations": [
+              "University of California , Santa Barbara"
+            ],
+            "ids": {
+              "openalex": "A5072520382",
+              "orcid": "0009-0005-3335-5486"
+            }
+          },
+          {
+            "name": "William Yang Wang",
+            "affiliations": [
+              "University of California , Santa Barbara"
+            ],
+            "ids": {
+              "openalex": "A5100702485",
+              "orcid": "0000-0001-6153-8240"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.acl-long.27.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2412.08972",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4412886984",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        }
+      ],
+      "chronology": "uncertain",
+      "selection_reason": "有开放 PDF 线索，题名与代表作方向匹配，施引日期精度不足或与代表作首次公开时间重叠。",
+      "priority": 14
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "arxiv:2504.18838",
+        "title": "Toward Generalizable Evaluation in the LLM Era: A Survey Beyond Benchmarks",
+        "ids": {
+          "arxiv": "2504.18838",
+          "openalex": "W4416888703"
+        },
+        "authors": [
+          {
+            "name": "Cao, Yixin",
+            "affiliations": [
+              "Fudan University ,"
+            ],
+            "ids": {
+              "openalex": "A5101488072",
+              "orcid": "0009-0003-5638-2538"
+            }
+          },
+          {
+            "name": "Hong, Shibo",
+            "affiliations": [
+              "Fudan University ,"
+            ],
+            "ids": {
+              "openalex": "A5007734813",
+              "orcid": "0009-0009-6403-166X"
+            }
+          },
+          {
+            "name": "Li, Xinze",
+            "affiliations": [
+              "Nanyang Technological University ,"
+            ],
+            "ids": {
+              "openalex": "A5109769450"
+            }
+          },
+          {
+            "name": "Ying, Jiahao",
+            "affiliations": [
+              "Singapore Management University ,"
+            ],
+            "ids": {
+              "openalex": "A5101210903"
+            }
+          },
+          {
+            "name": "Ma, Yubo",
+            "affiliations": [
+              "Nanyang Technological University ,"
+            ],
+            "ids": {
+              "openalex": "A5165948183"
+            }
+          },
+          {
+            "name": "Liang, Haiyuan",
+            "affiliations": [
+              "Fudan University ,"
+            ],
+            "ids": {
+              "openalex": "A5110880181"
+            }
+          },
+          {
+            "name": "Liu, Yantao",
+            "affiliations": [
+              "Fudan University ,"
+            ],
+            "ids": {
+              "openalex": "A5101477343",
+              "orcid": "0009-0005-5656-9233"
+            }
+          },
+          {
+            "name": "Yao, Zijun",
+            "affiliations": [
+              "Tsinghua University ,"
+            ],
+            "ids": {
+              "openalex": "A5046687207",
+              "orcid": "0000-0002-0288-9283"
+            }
+          },
+          {
+            "name": "Wang, Xiaozhi",
+            "affiliations": [
+              "Tsinghua University ,"
+            ],
+            "ids": {
+              "openalex": "A5100775958",
+              "orcid": "0000-0002-5727-143X"
+            }
+          },
+          {
+            "name": "Huang, Dan",
+            "affiliations": [
+              "Singapore Management University ,"
+            ],
+            "ids": {
+              "openalex": "A5101554377",
+              "orcid": "0000-0001-5810-5380"
+            }
+          },
+          {
+            "name": "Zhang, Wenxuan",
+            "affiliations": [
+              "Singapore University of Technology and Design ,"
+            ],
+            "ids": {
+              "openalex": "A5100629632",
+              "orcid": "0000-0002-8910-2956"
+            }
+          },
+          {
+            "name": "Huang, Lifu",
+            "affiliations": [
+              "University of California Davis ,"
+            ],
+            "ids": {
+              "openalex": "A5166035933"
+            }
+          },
+          {
+            "name": "Chen, Muhao",
+            "affiliations": [
+              "University of California Davis ,"
+            ],
+            "ids": {
+              "openalex": "A5166035934"
+            }
+          },
+          {
+            "name": "Hou, Lei",
+            "affiliations": [
+              "Tsinghua University ,"
+            ],
+            "ids": {
+              "openalex": "A5166035935"
+            }
+          },
+          {
+            "name": "Sun, Qianru",
+            "affiliations": [
+              "Singapore Management University ,"
+            ],
+            "ids": {
+              "openalex": "A5027645873"
+            }
+          },
+          {
+            "name": "Ma, Xingjun",
+            "affiliations": [
+              "Fudan University ,"
+            ],
+            "ids": {
+              "openalex": "A5078711649",
+              "orcid": "0000-0003-2099-4973"
+            }
+          },
+          {
+            "name": "Wu, Zuxuan",
+            "affiliations": [
+              "Fudan University ,"
+            ],
+            "ids": {
+              "openalex": "A5026167547",
+              "orcid": "0000-0002-8689-5807"
+            }
+          },
+          {
+            "name": "Kan, Min-Yen",
+            "affiliations": [
+              "National University of Singapore ,"
+            ],
+            "ids": {
+              "openalex": "A5066305082",
+              "orcid": "0000-0001-8507-3716"
+            }
+          },
+          {
+            "name": "Lo, David",
+            "affiliations": [
+              "Singapore Management University ,"
+            ],
+            "ids": {
+              "openalex": "A5081036622",
+              "orcid": "0000-0002-4367-7201"
+            }
+          },
+          {
+            "name": "Zhang, Qi",
+            "affiliations": [
+              "Fudan University ,"
+            ],
+            "ids": {
+              "openalex": "A5101204196",
+              "orcid": "0009-0001-2003-4430"
+            }
+          },
+          {
+            "name": "Ji, Heng",
+            "affiliations": [
+              "University of Illinois Urbana-Champaign ,"
+            ],
+            "ids": {
+              "openalex": "A5075033889",
+              "orcid": "0000-0002-0464-7966"
+            }
+          },
+          {
+            "name": "Jiang, Jing",
+            "affiliations": [
+              "Australian National University"
+            ],
+            "ids": {
+              "openalex": "A5044562617",
+              "orcid": "0000-0002-6582-0654"
+            }
+          },
+          {
+            "name": "Li, Juanzi",
+            "affiliations": [
+              "Tsinghua University ,"
+            ],
+            "ids": {
+              "openalex": "A5003324011",
+              "orcid": "0000-0002-6244-0664"
+            }
+          },
+          {
+            "name": "Sun, Aixin",
+            "affiliations": [
+              "Nanyang Technological University ,"
+            ],
+            "ids": {
+              "openalex": "A5100618738",
+              "orcid": "0000-0003-0764-4258"
+            }
+          },
+          {
+            "name": "Huang, Xuanjing",
+            "affiliations": [
+              "Fudan University ,"
+            ],
+            "ids": {
+              "openalex": "A5088834359",
+              "orcid": "0000-0001-9197-9426"
+            }
+          },
+          {
+            "name": "Chua, Tat-Seng",
+            "affiliations": [
+              "National University of Singapore ,"
+            ],
+            "ids": {
+              "openalex": "A5089404640",
+              "orcid": "0000-0001-6097-7807"
+            }
+          },
+          {
+            "name": "Jiang, Yu-Gang",
+            "affiliations": [
+              "Fudan University ,"
+            ],
+            "ids": {
+              "openalex": "A5165948182"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": "2025-04-26",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2504.18838",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4416888703",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索。",
+      "priority": 15
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.findings-acl.1249",
+        "title": "Full-Step-DPO: Self-Supervised Preference Optimization with Step-wise Rewards for Mathematical Reasoning",
+        "ids": {
+          "doi": "10.18653/v1/2025.findings-acl.1249",
+          "arxiv": "2502.14356",
+          "openalex": "W4412944601"
+        },
+        "authors": [
+          {
+            "name": "Huimin Xu",
+            "affiliations": [
+              "Nanyang Technological University , Singapore"
+            ],
+            "ids": {
+              "openalex": "A5000871321",
+              "orcid": "0009-0006-9958-2283"
+            }
+          },
+          {
+            "name": "Xin Mao",
+            "affiliations": [
+              "Nanyang Technological University , Singapore"
+            ],
+            "ids": {
+              "openalex": "A5102756403",
+              "orcid": "0000-0002-3740-8355"
+            }
+          },
+          {
+            "name": "Feng-Lin Li",
+            "affiliations": [
+              "Shopee Pte. Ltd , Singapore ,"
+            ],
+            "ids": {
+              "openalex": "A5101808283",
+              "orcid": "0000-0002-6046-0223"
+            }
+          },
+          {
+            "name": "Xiaobao Wu",
+            "affiliations": [
+              "Nanyang Technological University , Singapore"
+            ],
+            "ids": {
+              "openalex": "A5011376608",
+              "orcid": "0000-0003-0076-3924"
+            }
+          },
+          {
+            "name": "Wang Chen",
+            "affiliations": [
+              "Shopee Pte. Ltd , Singapore ,"
+            ],
+            "ids": {
+              "openalex": "A5100340740",
+              "orcid": "0000-0001-7892-3575"
+            }
+          },
+          {
+            "name": "Wei Zhang",
+            "affiliations": [
+              "SEA Group , Singapore"
+            ],
+            "ids": {
+              "openalex": "A5101555891",
+              "orcid": "0009-0001-5847-663X"
+            }
+          },
+          {
+            "name": "Anh Tuan Luu",
+            "affiliations": [
+              "Nanyang Technological University , Singapore"
+            ],
+            "ids": {
+              "openalex": "A5050386762",
+              "orcid": "0000-0001-6062-207X"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.findings-acl.1249.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2502.14356",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4412944601",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索。",
+      "priority": 16
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "doi:10.1109/taffc.2025.3631581",
+        "title": "Affective-ROPTester: Capability and Bias Analysis of LLMs in Predicting Retinopathy of Prematurity",
+        "ids": {
+          "doi": "10.1109/taffc.2025.3631581",
+          "arxiv": "2507.05816",
+          "openalex": "W4416114026"
+        },
+        "authors": [
+          {
+            "name": "Shuai Zhao",
+            "affiliations": [
+              "Nanyang Technological University",
+              "College of Computing and Data Science, Nanyang Technological University, Singapore"
+            ],
+            "ids": {
+              "openalex": "A5034822677",
+              "orcid": "0000-0001-5174-5182"
+            }
+          },
+          {
+            "name": "Yulin Zhang",
+            "affiliations": [
+              "Huizhou First Hospital, Huizhou, China",
+              "Department of Ophthalmology, Huizhou First Hospital, Huizhou, Guangdong, China"
+            ],
+            "ids": {
+              "orcid": "0000-0003-1828-1077"
+            }
+          },
+          {
+            "name": "Luwei Xiao",
+            "affiliations": [
+              "East China Normal University, Shanghai, China",
+              "School of Computer Science and Technology, East China Normal University, Shanghai, China"
+            ],
+            "ids": {
+              "openalex": "A5113170068",
+              "orcid": "0000-0001-7229-2741"
+            }
+          },
+          {
+            "name": "Xinyi Wu",
+            "affiliations": [
+              "Shanghai Jiao Tong University, Shanghai, China",
+              "School of Education, Shanghai Jiao Tong University, Shanghai, China"
+            ],
+            "ids": {
+              "openalex": "A5055753914",
+              "orcid": "0009-0007-0446-1516"
+            }
+          },
+          {
+            "name": "Yanhao Jia",
+            "affiliations": [
+              "Nanyang Technological University",
+              "College of Computing and Data Science, Nanyang Technological University, Singapore"
+            ],
+            "ids": {
+              "openalex": "A5114220309",
+              "orcid": "0009-0002-6966-1512"
+            }
+          },
+          {
+            "name": "Zhongliang Guo",
+            "affiliations": [
+              "University of St Andrews, St Andrews, U.K",
+              "School of Computer Science, University of St Andrews, United Kingdom"
+            ],
+            "ids": {
+              "openalex": "A5002383411",
+              "orcid": "0000-0003-0414-379X"
+            }
+          },
+          {
+            "name": "Xiaobao Wu",
+            "affiliations": [
+              "Nanyang Technological University",
+              "College of Computing and Data Science, Nanyang Technological University, Singapore"
+            ],
+            "ids": {
+              "openalex": "A5011376608",
+              "orcid": "0000-0003-0076-3924"
+            }
+          },
+          {
+            "name": "Cong-Duy Nguyen",
+            "affiliations": [
+              "VinUniversity, Hanoi, Vietnam",
+              "College of Computing and Data Science, Nanyang Technological University, Singapore"
+            ],
+            "ids": {
+              "orcid": "0000-0002-0931-460X"
+            }
+          },
+          {
+            "name": "Guoming Zhang",
+            "affiliations": [
+              "Southern Medical University, Shenzhen, China",
+              "Shenzhen Eye Hospital, Shenzhen Eye Medical Center, Southern Medical University, Shenzhen, China"
+            ],
+            "ids": {
+              "openalex": "A5100618997",
+              "orcid": "0000-0003-2123-8125"
+            }
+          },
+          {
+            "name": "Anh Tuan Luu",
+            "affiliations": [
+              "Nanyang Technological University",
+              "College of Computing and Data Science, Nanyang Technological University, Singapore"
+            ],
+            "ids": {
+              "openalex": "A5050386762",
+              "orcid": "0000-0001-6062-207X"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2507.05816",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4416114026",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索。",
+      "priority": 17
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "arxiv:2608.05179",
+        "title": "Autonomous Research Agents: A Survey of AI Scientists and the Verification Gap",
+        "ids": {
+          "arxiv": "2608.05179",
+          "openalex": "W7201873470"
+        },
+        "authors": [
+          {
+            "name": "Ding, Tianyu",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5103030122",
+              "orcid": "0000-0001-8445-4330"
+            }
+          },
+          {
+            "name": "Nannapaneni, Aditya",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5139697916"
+            }
+          },
+          {
+            "name": "Liu, Bingfan",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5145985298"
+            }
+          },
+          {
+            "name": "Zhang, Ling",
+            "affiliations": [],
+            "ids": {
+              "openalex": "A5128478432"
+            }
+          }
+        ],
+        "publication_year": 2026,
+        "first_public_date": "2026-06-29",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2608.05179",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W7201873470",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索。",
+      "priority": 18
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "arxiv:2505.02686",
+        "title": "Sailing by the Stars: A Survey on Reward Models and Learning Strategies for Learning from Rewards",
+        "ids": {
+          "arxiv": "2505.02686",
+          "openalex": "W4417346923"
+        },
+        "authors": [
+          {
+            "name": "Wu, Xiaobao",
+            "affiliations": [
+              "Nanyang Technological University"
+            ],
+            "ids": {
+              "openalex": "A5011376608",
+              "orcid": "0000-0003-0076-3924"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": "2025-05-05",
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2505.02686",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4417346923",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索。",
+      "priority": 19
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_paper": {
+        "work_id": "doi:10.18653/v1/2025.findings-acl.1003",
+        "title": "Towards Storage-Efficient Visual Document Retrieval: An Empirical Study on Reducing Patch-Level Embeddings",
+        "ids": {
+          "doi": "10.18653/v1/2025.findings-acl.1003",
+          "openalex": "W4412887838",
+          "arxiv": "2506.04997",
+          "openalex_aliases": [
+            "W4416137155"
+          ]
+        },
+        "authors": [
+          {
+            "name": "Yubo Ma",
+            "affiliations": [
+              "Nanyang Technological University"
+            ],
+            "ids": {
+              "openalex": "A5102508583",
+              "orcid": "0009-0002-3290-6811"
+            }
+          },
+          {
+            "name": "Jinsong Li",
+            "affiliations": [
+              "Shanghai Artificial Intelligence Laboratory"
+            ],
+            "ids": {
+              "openalex": "A5100324928",
+              "orcid": "0000-0003-3456-662X"
+            }
+          },
+          {
+            "name": "Yuhang Zang",
+            "affiliations": [
+              "Shanghai Artificial Intelligence Laboratory"
+            ],
+            "ids": {
+              "openalex": "A5005200501",
+              "orcid": "0000-0003-1110-5062"
+            }
+          },
+          {
+            "name": "Xiaobao Wu",
+            "affiliations": [
+              "Nanyang Technological University"
+            ],
+            "ids": {
+              "openalex": "A5011376608",
+              "orcid": "0000-0003-0076-3924"
+            }
+          },
+          {
+            "name": "Xiaoyi Dong",
+            "affiliations": [
+              "Shanghai Artificial Intelligence Laboratory"
+            ],
+            "ids": {
+              "openalex": "A5055238399",
+              "orcid": "0000-0002-4654-835X"
+            }
+          },
+          {
+            "name": "Pan Zhang",
+            "affiliations": [
+              "Shanghai Artificial Intelligence Laboratory"
+            ],
+            "ids": {}
+          },
+          {
+            "name": "Yuhang Cao",
+            "affiliations": [
+              "Shanghai Artificial Intelligence Laboratory"
+            ],
+            "ids": {
+              "openalex": "A5010183483",
+              "orcid": "0009-0008-3627-590X"
+            }
+          },
+          {
+            "name": "Haodong Duan",
+            "affiliations": [
+              "Shanghai Artificial Intelligence Laboratory"
+            ],
+            "ids": {
+              "openalex": "A5028468431",
+              "orcid": "0000-0002-3052-4177"
+            }
+          },
+          {
+            "name": "Jiaqi Wang",
+            "affiliations": [
+              "Shanghai Artificial Intelligence Laboratory"
+            ],
+            "ids": {
+              "openalex": "A5100365355",
+              "orcid": "0009-0001-9427-3776"
+            }
+          },
+          {
+            "name": "Yixin Cao",
+            "affiliations": [
+              "Institute of Trustworthy Embodied AI , Fudan University"
+            ],
+            "ids": {
+              "openalex": "A5112402882"
+            }
+          },
+          {
+            "name": "Aixin Sun",
+            "affiliations": [
+              "Nanyang Technological University"
+            ],
+            "ids": {
+              "openalex": "A5100618738",
+              "orcid": "0000-0003-0764-4258"
+            }
+          }
+        ],
+        "publication_year": 2025,
+        "first_public_date": null,
+        "versions": [
+          {
+            "version_id": "V01",
+            "kind": "published",
+            "url": "https://aclanthology.org/2025.findings-acl.1003.pdf",
+            "format": "pdf"
+          },
+          {
+            "version_id": "V02",
+            "kind": "preprint",
+            "url": "https://arxiv.org/pdf/2506.04997",
+            "format": "pdf"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4412887838",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          },
+          {
+            "provider": "openalex",
+            "url": "https://openalex.org/W4416137155",
+            "retrieved_at": "2026-12-10T10:46:36Z"
+          }
+        ]
+      },
+      "citation_sources": [
+        {
+          "provider": "openalex",
+          "url": "https://api.openalex.org/works?select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cpublication_year%2Cids%2Cauthorships%2Clocations&filter=cites%3AW4412944919&sort=cited_by_count%3Adesc&page=1&per_page=50",
+          "retrieved_at": "2026-12-10T10:46:36Z"
+        }
+      ],
+      "chronology": "after_target",
+      "selection_reason": "有开放 PDF 线索。",
+      "priority": 20
+    }
+  ]
+}

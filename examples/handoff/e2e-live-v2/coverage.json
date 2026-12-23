@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "run_id": "e2e-live-v2",
+  "items": [
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "retrieved_count": 143,
+      "unique_count": 112,
+      "excluded_count": 2,
+      "candidate_count": 20,
+      "full_text_attempted_count": 8,
+      "full_text_obtained_count": 8,
+      "citation_located_count": 8,
+      "included_count": 4,
+      "filtered_count": 1,
+      "unknown_count": 15
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "retrieved_count": 101,
+      "unique_count": 73,
+      "excluded_count": 1,
+      "candidate_count": 20,
+      "full_text_attempted_count": 8,
+      "full_text_obtained_count": 8,
+      "citation_located_count": 8,
+      "included_count": 0,
+      "filtered_count": 7,
+      "unknown_count": 13
+    }
+  ]
+}

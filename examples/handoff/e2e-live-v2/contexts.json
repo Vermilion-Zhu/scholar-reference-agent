@@ -1,0 +1,1195 @@
+{
+  "schema_version": "1.0",
+  "run_id": "e2e-live-v2",
+  "items": [
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2609.09575",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "preprint",
+          "url": "https://arxiv.org/pdf/2609.09575",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F001-001",
+          "version_id": "V01",
+          "quote": "FASTopic further leverages pretrained transformers while modeling document–topic and topic–word relations in a uni-fied framework designed to be fast, stable, and transferable (Wu et al., 2024b).",
+          "context": "FASTopic further leverages pretrained transformers while modeling document–topic and topic–word relations in a uni-fied framework designed to be fast, stable, and transferable (Wu et al., 2024b).",
+          "citation_marker": "(Wu et al., 2024b)",
+          "matched_reference": "Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. FASTopic: pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 2,
+            "section": "2.2 Topic Modeling",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F001-002",
+          "version_id": "V01",
+          "quote": "We compare against (i) classical BoW-LDA (Blei et al., 2003) and (ii) other state-of-the-art neural topic models that output document–topic mixtures: CombinedTM (Bianchi et al., 2021a), ZeroShotTM (Bianchi et al., 2021b), ECRTM (Wu et al., 2023), FASTopic (Wu et al., 2024b), and S3 (Kardos et al., 2025).",
+          "context": "We compare against (i) classical BoW-LDA (Blei et al., 2003) and (ii) other state-of-the-art neural topic models that output document–topic mixtures: CombinedTM (Bianchi et al., 2021a), ZeroShotTM (Bianchi et al., 2021b), ECRTM (Wu et al., 2023), FASTopic (Wu et al., 2024b), and S3 (Kardos et al., 2025).",
+          "citation_marker": "(Wu et al., 2024b)",
+          "matched_reference": "Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. FASTopic: pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 5,
+            "section": "5.2 RQ2: When Do SAE Features Support",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F001-003",
+          "version_id": "V01",
+          "quote": "To ensure a fair comparison, all baselines that use document embeddings—CombinedTM, Ze-roShotTM, FASTopic, and S3—are run with the same llama-embed-nemotron-8b document em-beddings used by MonoTM.",
+          "context": "To ensure a fair comparison, all baselines that use document embeddings—CombinedTM, Ze-roShotTM, FASTopic, and S3—are run with the same llama-embed-nemotron-8b document em-beddings used by MonoTM.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. FASTopic: pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 5,
+            "section": "5.2 RQ2: When Do SAE Features Support",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F001-003~1",
+          "version_id": "V01",
+          "quote": "all baselines that use document embeddings—CombinedTM, Ze-roShotTM, FASTopic, and S3—are run with the same llama-embed-nemotron-8b document em-beddings used by MonoTM",
+          "context": "To ensure a fair comparison, all baselines that use document embeddings—CombinedTM, Ze-roShotTM, FASTopic, and S3—are run with the same llama-embed-nemotron-8b document em-beddings used by MonoTM.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. FASTopic: pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 5,
+            "section": "5.2 RQ2: When Do SAE Features Support",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 38 页；找到 4 处候选引用位置，保留 3 段正文证据，候选位置中 2 处带显式引用标记；参考文献条目在第 11 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.902",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "published",
+          "url": "https://aclanthology.org/2025.acl-long.902.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F002-001",
+          "version_id": "V01",
+          "quote": "In this work, we evaluate our LiSA against tra-ditional topic models (LDA (Blei et al., 2003), NMF (Févotte and Idier, 2011), CTM (Song et al., 2020)), neural topic models (FASTopic (Wu et al., 2024b)) and cluster-based topic mod-els (BERTopic (Grootendorst, 2022), Prompt-Topic (Wang et al., 2023), TopicGPT (Pham et al., 2024)).",
+          "context": "In this work, we evaluate our LiSA against tra-ditional topic models (LDA (Blei et al., 2003), NMF (Févotte and Idier, 2011), CTM (Song et al., 2020)), neural topic models (FASTopic (Wu et al., 2024b)) and cluster-based topic mod-els (BERTopic (Grootendorst, 2022), Prompt-Topic (Wang et al., 2023), TopicGPT (Pham et al., 2024)).",
+          "citation_marker": "(Wu et al., 2024b)",
+          "matched_reference": "Xiaobao Wu, Thong Nguyen, Delvin Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 6,
+            "section": "4.1.3 Baselines",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F002-002",
+          "version_id": "V01",
+          "quote": "We see that our LiSA surpasses all traditional topic models, as well as reaches compet-itive performance against strong neural topic mod-els (FASTopic). Recent studies have highlighted that variations in dataset pre-processing settings, including factors such as minimum and maximum document frequency, vocabulary size constraints, and the use of stop word sets, significantly influ-ence the outcomes of topic modeling (Wu et al., 2023, 2024a).",
+          "context": "We see that our LiSA surpasses all traditional topic models, as well as reaches compet-itive performance against strong neural topic mod-els (FASTopic). Recent studies have highlighted that variations in dataset pre-processing settings, including factors such as minimum and maximum document frequency, vocabulary size constraints, and the use of stop word sets, significantly influ-ence the outcomes of topic modeling (Wu et al., 2023, 2024a).",
+          "citation_marker": "(Wu et al., 2023, 2024a)",
+          "matched_reference": "Xiaobao Wu, Thong Nguyen, Delvin Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 8,
+            "section": "4.2.2 Topic Quality",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F002-002~1",
+          "version_id": "V01",
+          "quote": "We see that our LiSA surpasses all traditional topic models, as well as reaches compet-itive performance against strong neural topic mod-els (FASTopic).",
+          "context": "We see that our LiSA surpasses all traditional topic models, as well as reaches compet-itive performance against strong neural topic mod-els (FASTopic). Recent studies have highlighted that variations in dataset pre-processing settings, including factors such as minimum and maximum document frequency, vocabulary size constraints, and the use of stop word sets, significantly influ-ence the outcomes of topic modeling (Wu et al., 2023, 2024a).",
+          "citation_marker": "(Wu et al., 2023, 2024a)",
+          "matched_reference": "Xiaobao Wu, Thong Nguyen, Delvin Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 8,
+            "section": "4.2.2 Topic Quality",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 16 页；找到 4 处候选引用位置，保留 2 段正文证据，候选位置中 3 处带显式引用标记；参考文献条目在第 11 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.naacl-long.51",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "published",
+          "url": "https://aclanthology.org/2025.naacl-long.51.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F003-001",
+          "version_id": "V01",
+          "quote": "For conven-tional topic models, we consider (i) ProdLDA (Sri-vastava and Sutton, 2017), a pioneering VAE-based topic model; (ii) ETM (Dieng et al., 2020), which incorporates word embeddings; (iii) ECRTM (Wu et al., 2023), based on ETM with regulariza-tion between word and topic embeddings; (iv) FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying topics via word, topic, and document embeddings.",
+          "context": "For conven-tional topic models, we consider (i) ProdLDA (Sri-vastava and Sutton, 2017), a pioneering VAE-based topic model; (ii) ETM (Dieng et al., 2020), which incorporates word embeddings; (iii) ECRTM (Wu et al., 2023), based on ETM with regulariza-tion between word and topic embeddings; (iv) FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying topics via word, topic, and document embeddings.",
+          "citation_marker": "(Wu et al., 2024b)",
+          "matched_reference": "Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: A fast, adaptive, stable, and transferable topic modeling paradigm.",
+          "locator": {
+            "page": 6,
+            "section": "4.1 Experimental Setups",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F003-002",
+          "version_id": "V01",
+          "quote": "Model Training Time (s) Memory Required (MB) ProdLDA 48 818 ETM 38 838 ECRTM 350 846 FASTopic 24 2506 NQTM 385 6126 TSCTM 76 818 KNNTM* 53 2120 GloCOM 540 1298 Table 6: Comparison of different topic modeling meth-ods in terms of time and memory consumption for train-ing.",
+          "context": "Model Training Time (s) Memory Required (MB) ProdLDA 48 818 ETM 38 838 ECRTM 350 846 FASTopic 24 2506 NQTM 385 6126 TSCTM 76 818 KNNTM* 53 2120 GloCOM 540 1298 Table 6: Comparison of different topic modeling meth-ods in terms of time and memory consumption for train-ing.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: A fast, adaptive, stable, and transferable topic modeling paradigm.",
+          "locator": {
+            "page": 14,
+            "section": "C.2 Model Implementation",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F003-001~1",
+          "version_id": "V01",
+          "quote": "FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying topics via word, topic, and document embeddings.",
+          "context": "For conven-tional topic models, we consider (i) ProdLDA (Sri-vastava and Sutton, 2017), a pioneering VAE-based topic model; (ii) ETM (Dieng et al., 2020), which incorporates word embeddings; (iii) ECRTM (Wu et al., 2023), based on ETM with regulariza-tion between word and topic embeddings; (iv) FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying topics via word, topic, and document embeddings.",
+          "citation_marker": "(Wu et al., 2024b)",
+          "matched_reference": "Xiaobao Wu, Thong Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: A fast, adaptive, stable, and transferable topic modeling paradigm.",
+          "locator": {
+            "page": 6,
+            "section": "4.1 Experimental Setups",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 16 页；找到 8 处候选引用位置，保留 2 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 12 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-acl.398",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "published",
+          "url": "https://aclanthology.org/2025.findings-acl.398.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F004-001",
+          "version_id": "V01",
+          "quote": "(Srivastava and Sutton, 2017), a pioneering VAE-based topic model; ETM (Dieng et al., 2020) in-corporates word embeddings; ECRTM (Wu et al., 2023a), based on ETM with regularization between word and topic embeddings; FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying top-ics via word, topic, and document embeddings.",
+          "context": "(Srivastava and Sutton, 2017), a pioneering VAE-based topic model; ETM (Dieng et al., 2020) in-corporates word embeddings; ECRTM (Wu et al., 2023a), based on ETM with regularization between word and topic embeddings; FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying top-ics via word, topic, and document embeddings.",
+          "citation_marker": "(Wu et al., 2024b)",
+          "matched_reference": "Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 8,
+            "section": "4.1 Settings",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F004-002",
+          "version_id": "V01",
+          "quote": "It significantly outperforms neural topic models (ProdLDA, ETM, ECRTM, FASTopic), short-text specific models (NQTM, TSCTM, KNNTM) and also its base model GloCOM, establishing state-of-the-art results by a large margin.",
+          "context": "It significantly outperforms neural topic models (ProdLDA, ETM, ECRTM, FASTopic), short-text specific models (NQTM, TSCTM, KNNTM) and also its base model GloCOM, establishing state-of-the-art results by a large margin.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 8,
+            "section": "4.2 Topic and Doc-topic Distribution Quality",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F004-001~1",
+          "version_id": "V01",
+          "quote": "FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying top-ics via word, topic, and document embeddings.",
+          "context": "(Srivastava and Sutton, 2017), a pioneering VAE-based topic model; ETM (Dieng et al., 2020) in-corporates word embeddings; ECRTM (Wu et al., 2023a), based on ETM with regularization between word and topic embeddings; FASTopic (Wu et al., 2024b), a state-of-the-art model for identifying top-ics via word, topic, and document embeddings.",
+          "citation_marker": "(Wu et al., 2024b)",
+          "matched_reference": "Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 8,
+            "section": "4.1 Settings",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 15 页；找到 4 处候选引用位置，保留 2 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 11 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.naacl-long.231",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "published",
+          "url": "https://aclanthology.org/2025.naacl-long.231.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F005-001",
+          "version_id": "V01",
+          "quote": "Conversely, FASTopic (Wu et al., 2024b) relies only on OT distance to model topics.",
+          "context": "Conversely, FASTopic (Wu et al., 2024b) relies only on OT distance to model topics.",
+          "citation_marker": "(Wu et al., 2024b)",
+          "matched_reference": "D15 Purity NMI Cv15 TD15 Purity NMI ETM 0.354 0.719 0.405 0.192 0.353 0.624 0.428 0.208 + F-SAM 0.356 0.696 0.473 0.248 0.354 0.583 0.472 0.239 + DREAM 0.365 0.661 0.507 0.260 0.353 0.634 0.487 0.253 FASTopic 0.",
+          "locator": {
+            "page": 3,
+            "section": "3.1 Topic Models",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F005-002",
+          "version_id": "V01",
+          "quote": "These include ETM (Di-eng et al., 2020), a neural topic model that in-tegrates word embeddings; ECRTM (Wu et al., 2023b), which enhances topic coherence and diver-sity through clustering regularization in the word embedding space; FASTopic (Wu et al., 2024b), which formulates the semantic relationships among documents, words, and topics as an Optimal Trans-port problem; and NeuroMax (Pham et al., 2024b) which regularizes doc-topic distributions with pre-trained language model embeddings via maximiz-ing mutual information.",
+          "context": "These include ETM (Di-eng et al., 2020), a neural topic model that in-tegrates word embeddings; ECRTM (Wu et al., 2023b), which enhances topic coherence and diver-sity through clustering regularization in the word embedding space; FASTopic (Wu et al., 2024b), which formulates the semantic relationships among documents, words, and topics as an Optimal Trans-port problem; and NeuroMax (Pham et al., 2024b) which regularizes doc-topic distributions with pre-trained language model embeddings via maximiz-ing mutual information.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "D15 Purity NMI Cv15 TD15 Purity NMI ETM 0.354 0.719 0.405 0.192 0.353 0.624 0.428 0.208 + F-SAM 0.356 0.696 0.473 0.248 0.354 0.583 0.472 0.239 + DREAM 0.365 0.661 0.507 0.260 0.353 0.634 0.487 0.253 FASTopic 0.",
+          "locator": {
+            "page": 7,
+            "section": "5.1 Settings",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F005-003",
+          "version_id": "V01",
+          "quote": "This improvement is evident not only in simpler models like ETM but also in cutting-edge models such as Neuro-Max and FASTopic. By integrating high clustering-awareness with sharpness-awareness, DREAM ef-fectively guides models to learn more accurate doc-4513",
+          "context": "This improvement is evident not only in simpler models like ETM but also in cutting-edge models such as Neuro-Max and FASTopic. By integrating high clustering-awareness with sharpness-awareness, DREAM ef-fectively guides models to learn more accurate doc-4513",
+          "citation_marker": "FASTopic",
+          "matched_reference": "D15 Purity NMI Cv15 TD15 Purity NMI ETM 0.354 0.719 0.405 0.192 0.353 0.624 0.428 0.208 + F-SAM 0.356 0.696 0.473 0.248 0.354 0.583 0.472 0.239 + DREAM 0.365 0.661 0.507 0.260 0.353 0.634 0.487 0.253 FASTopic 0.",
+          "locator": {
+            "page": 7,
+            "section": "5.2 Results in standard datasets",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F005-004",
+          "version_id": "V01",
+          "quote": "Con-sequently, DREAM demonstrates even greater ad-Dataset Method Cv TD 20NG Top2Vec 0.441 0.356 BERTopic 0.382 0.680 ECRTM + DREAM 0.442 0.855 NeuroMax + DREAM 0.446 0.857 FASTopic + DREAM 0.430 0.903 AGNews Top2Vec 0.384 0.121 BERTopic 0.389 0.735 ECRTM + DREAM 0.464 0.831 NeuroMax + DREAM 0.386 0.942 FASTopic + DREAM 0.388 0.923 Table 4: Performance comparison with clustering-based methods on 20NG and AGNews with K = 50.",
+          "context": "Con-sequently, DREAM demonstrates even greater ad-Dataset Method Cv TD 20NG Top2Vec 0.441 0.356 BERTopic 0.382 0.680 ECRTM + DREAM 0.442 0.855 NeuroMax + DREAM 0.446 0.857 FASTopic + DREAM 0.430 0.903 AGNews Top2Vec 0.384 0.121 BERTopic 0.389 0.735 ECRTM + DREAM 0.464 0.831 NeuroMax + DREAM 0.386 0.942 FASTopic + DREAM 0.388 0.923 Table 4: Performance comparison with clustering-based methods on 20NG and AGNews with K = 50.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "D15 Purity NMI Cv15 TD15 Purity NMI ETM 0.354 0.719 0.405 0.192 0.353 0.624 0.428 0.208 + F-SAM 0.356 0.696 0.473 0.248 0.354 0.583 0.472 0.239 + DREAM 0.365 0.661 0.507 0.260 0.353 0.634 0.487 0.253 FASTopic 0.",
+          "locator": {
+            "page": 8,
+            "section": "5.3 Results in short and noisy data",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F005-005",
+          "version_id": "V01",
+          "quote": "For the four topic modeling frameworks ETM, ECRTM, FASTopic, and NeuroMax, only ETM does not have any specific hyperparameters, while the others are configured as follows: 4519",
+          "context": "For the four topic modeling frameworks ETM, ECRTM, FASTopic, and NeuroMax, only ETM does not have any specific hyperparameters, while the others are configured as follows: 4519",
+          "citation_marker": "FASTopic",
+          "matched_reference": "D15 Purity NMI Cv15 TD15 Purity NMI ETM 0.354 0.719 0.405 0.192 0.353 0.624 0.428 0.208 + F-SAM 0.356 0.696 0.473 0.248 0.354 0.583 0.472 0.239 + DREAM 0.365 0.661 0.507 0.260 0.353 0.634 0.487 0.253 FASTopic 0.",
+          "locator": {
+            "page": 13,
+            "section": "B Experiment Details",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F005-006",
+          "version_id": "V01",
+          "quote": "NeuroMax YahooAnswers 1.842 1.794 3.960 3.892 FASTopic YahooAnswers 0.058 1.386 2.433 2.212 Table 7: Training Time Comparison (seconds) Model Dataset Cv15 TD15 Purity NMI FASTopic + DREAM (HDBSCAN) 20NG 0.430 0.903 0.630 0.549 FASTopic + DREAM (HAC) 20NG 0.417 0.925 0.611 0.551 FASTopic + DREAM (HDBSCAN) YahooAnswers 0.391 0.900 0.641 0.391 FASTopic + DREAM (HAC) YahooAnswers 0.375 0.929 0.639 0.375 FASTopic + DREAM (HDBSCAN) AGNews 0.387 0.876 0.864 0.393 FASTopic + DREAM (HAC) AGNews 0.392 0.863 0.856 0.379 FASTopic + DREAM (HDBSCAN) GoogleNews 0.391 0.563 0.359 0.692 FASTopic + DREAM (HAC) GoogleNews 0.446 0.500 0.353 0.703 FASTopic + DREAM (HDBSCAN) SearchSnippets 0.396 0.735 0.814 0.502 FASTopic + DREAM (HAC) SearchSnippets 0.402 0.792 0.814 0.482 Table 8: Impact of Clustering Methods on FASTopic",
+          "context": "Method Dataset Baseline Baseline + OT F-SAM DREAM ECRTM 20NG 1.332 1.361 2.470 2.480 NeuroMax 20NG 2.823 2.732 6.330 6.177 FASTopic 20NG 0.081 1.695 2.937 2.751 ECRTM YahooAnswers 1.142 1.128 2.165 2.137 NeuroMax YahooAnswers 1.842 1.794 3.960 3.892 FASTopic YahooAnswers 0.058 1.386 2.433 2.212 Table 7: Training Time Comparison (seconds) Model Dataset Cv15 TD15 Purity NMI FASTopic + DREAM (HDBSCAN) 20NG 0.430 0.903 0.630 0.549 FASTopic + DREAM (HAC) 20NG 0.417 0.925 0.611 0.551 FASTopic + DREAM (HDBSCAN) YahooAnswers 0.391 0.900 0.641 0.391 FASTopic + DREAM (HAC) YahooAnswers 0.375 0.929 0.639 0.375 FASTopic + DREAM (HDBSCAN) AGNews 0.387 0.876 0.864 0.393 FASTopic + DREAM (HAC) AGNews 0.392 0.863 0.856 0.379 FASTopic + DREAM (HDBSCAN) GoogleNews 0.391 0.563 0.359 0.692 FASTopic + DREAM (HAC) GoogleNews 0.446 0.500 0.353 0.703 FASTopic + DREAM (HDBSCAN) SearchSnippets 0.396 0.735 0.814 0.502 FASTopic + DREAM (HAC) SearchSnippets 0.402 0.792 0.814 0.482 Table 8: Impact of Clustering Methods on FASTopic + DREAM Performance distance can be computed in parallel per batch through matrix operations (details of implementation are in the accompanying source code).",
+          "citation_marker": "FASTopic",
+          "matched_reference": "D15 Purity NMI Cv15 TD15 Purity NMI ETM 0.354 0.719 0.405 0.192 0.353 0.624 0.428 0.208 + F-SAM 0.356 0.696 0.473 0.248 0.354 0.583 0.472 0.239 + DREAM 0.365 0.661 0.507 0.260 0.353 0.634 0.487 0.253 FASTopic 0.",
+          "locator": {
+            "page": 15,
+            "section": "B.4 Scalability and Computational Cost",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F005-007",
+          "version_id": "V01",
+          "quote": "FASTopic + DREAM with AGNews (K = 50) Topic #1 : turkey annan ministers vows turkish ambassador calm chirac kofi constitution Topic #2 : lives land apparently victim friends alert threatening cause schools believed Topic #3 : photo size color font gates washingtonpostcom sans verdana serif helvetica Topic #4 : intel chip ibm dell storage amd memory processor servers dual Topic #5 : microsoft software internet",
+          "context": "FASTopic + DREAM with AGNews (K = 50) Topic #1 : turkey annan ministers vows turkish ambassador calm chirac kofi constitution Topic #2 : lives land apparently victim friends alert threatening cause schools believed Topic #3 : photo size color font gates washingtonpostcom sans verdana serif helvetica Topic #4 : intel chip ibm dell storage amd memory processor servers dual Topic #5 : microsoft software internet computer music search online service web google Topic #6 : hollywood movie satellite virgin film entertainment commercial venture blockbuster ebay Topic #7 : ceo disney executive eisner owner walt owners marsh chairman sue Topic #8 : enterprise application unveils feature platform halo infoworld",
+          "citation_marker": "FASTopic",
+          "matched_reference": "D15 Purity NMI Cv15 TD15 Purity NMI ETM 0.354 0.719 0.405 0.192 0.353 0.624 0.428 0.208 + F-SAM 0.356 0.696 0.473 0.248 0.354 0.583 0.472 0.239 + DREAM 0.365 0.661 0.507 0.260 0.353 0.634 0.487 0.253 FASTopic 0.",
+          "locator": {
+            "page": 18,
+            "section": "C Examples of Topics",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F005-008",
+          "version_id": "V01",
+          "quote": "The topic diversity value of 0.923 in the FASTopic + DREAM model, although lower than the original model’s 0.960, is still sufficiently high to preserve a broad range of topics.",
+          "context": "The topic diversity value of 0.923 in the FASTopic + DREAM model, although lower than the original model’s 0.960, is still sufficiently high to preserve a broad range of topics.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "D15 Purity NMI Cv15 TD15 Purity NMI ETM 0.354 0.719 0.405 0.192 0.353 0.624 0.428 0.208 + F-SAM 0.356 0.696 0.473 0.248 0.354 0.583 0.472 0.239 + DREAM 0.365 0.661 0.507 0.260 0.353 0.634 0.487 0.253 FASTopic 0.",
+          "locator": {
+            "page": 18,
+            "section": "C Examples of Topics",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 18 页；找到 25 处候选引用位置，保留 8 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 9 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.670",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "published",
+          "url": "https://aclanthology.org/2025.emnlp-main.670.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F006-001",
+          "version_id": "V01",
+          "quote": "com/Liujyuan/CGTM Model Label NPMI Topic words FASTopic religion 0.154 Topic#1 douglas, johnson, influence, link, lord baseball 0.084 Topic#2 playoff, local, seattle, open, situation CGTM religion 0.368 Topic#1 god faith religion love belief baseball 0.380 Topic#2 pitching hitter pitch season players Table 1: Top 5 related words and NPMI score of the discovered topics by FASTopic (Wu et al., 2024b) and our CGTM on 20News.",
+          "context": "com/Liujyuan/CGTM Model Label NPMI Topic words FASTopic religion 0.154 Topic#1 douglas, johnson, influence, link, lord baseball 0.084 Topic#2 playoff, local, seattle, open, situation CGTM religion 0.368 Topic#1 god faith religion love belief baseball 0.380 Topic#2 pitching hitter pitch season players Table 1: Top 5 related words and NPMI score of the discovered topics by FASTopic (Wu et al., 2024b) and our CGTM on 20News.",
+          "citation_marker": "(Wu et al., 2024b)",
+          "matched_reference": "Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 1,
+            "section": "1 Introduction",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F006-002",
+          "version_id": "V01",
+          "quote": "As exemplified in Topic#1 of Table 1, the existing FASTopic (Wu et al., 2024b) excessively focuses on fringe topic words like ‘douglas’ and ‘johnson’.",
+          "context": "As exemplified in Topic#1 of Table 1, the existing FASTopic (Wu et al., 2024b) excessively focuses on fringe topic words like ‘douglas’ and ‘johnson’.",
+          "citation_marker": "(Wu et al., 2024b)",
+          "matched_reference": "Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 1,
+            "section": "1 Introduction",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F006-003",
+          "version_id": "V01",
+          "quote": "Contextual topic models include: 3) CombinedTM (Bianchi et al., 2021), 4) BERTopic (Grootendorst, 2022), 5) CWTM (Fang et al., 2024), 6) FASTopic (Wu et al., 2024b). Graph-based topic models include: 7) GNTM (Shen et al., 2021), 8) GINopic (Adhya and Sanyal, 2024).",
+          "context": "Contextual topic models include: 3) CombinedTM (Bianchi et al., 2021), 4) BERTopic (Grootendorst, 2022), 5) CWTM (Fang et al., 2024), 6) FASTopic (Wu et al., 2024b). Graph-based topic models include: 7) GNTM (Shen et al., 2021), 8) GINopic (Adhya and Sanyal, 2024).",
+          "citation_marker": "(Wu et al., 2024b)",
+          "matched_reference": "Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 6,
+            "section": "4.1 Experimental Settings",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F006-004",
+          "version_id": "V01",
+          "quote": ", FASTopic and Com-binedTM) have low topic interpretability due to the lack of topic-level constraints on contextual in-formation, thus preventing access to informative topics.",
+          "context": ", FASTopic and Com-binedTM) have low topic interpretability due to the lack of topic-level constraints on contextual in-formation, thus preventing access to informative topics.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 6,
+            "section": "4.2 Topic-Word Distribution Quality",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F006-005",
+          "version_id": "V01",
+          "quote": "3, the performance of CGTM on all datasets is comparable to the optimal model FASTopic at a high level. The good classification results of FASTopic and CombinedTM may be due to their sacrificed topic quality, which retains much of the original PLM embedding information, making them suitable for document classification.",
+          "context": "3, the performance of CGTM on all datasets is comparable to the optimal model FASTopic at a high level. The good classification results of FASTopic and CombinedTM may be due to their sacrificed topic quality, which retains much of the original PLM embedding information, making them suitable for document classification.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 7,
+            "section": "4.3 Document-Topic Distribution Quality",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F006-006",
+          "version_id": "V01",
+          "quote": "ProdLDA CombinedTM FASTopic GINopic CGTM WIS 0.408 0.213 0.216 0.530 0.750 TIS 0.594 0.320 0.313 0.713 0.713 4.4 Human Evaluation Human evaluation is crucial in developing new topic models, ensuring that the model is consis-tent with human understanding and expectations (Gao et al., 2024).",
+          "context": "ProdLDA CombinedTM FASTopic GINopic CGTM WIS 0.408 0.213 0.216 0.530 0.750 TIS 0.594 0.320 0.313 0.713 0.713 4.4 Human Evaluation Human evaluation is crucial in developing new topic models, ensuring that the model is consis-tent with human understanding and expectations (Gao et al., 2024).",
+          "citation_marker": "(Gao et al., 2024)",
+          "matched_reference": "Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 7,
+            "section": "4.3 Document-Topic Distribution Quality",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F006-007",
+          "version_id": "V01",
+          "quote": "Two points from the results are worth empha-sizing: (1) As shown in Table 4, several models that excel in document classification, such as Com-binedTM and FASTopic, obtain low TIS results. This may be due to the lack of topic-level con-straints on contextual information, which leads to redundant information unrelated to the informa-tive topic and makes the topics poorly relevant to the documents .",
+          "context": "Two points from the results are worth empha-sizing: (1) As shown in Table 4, several models that excel in document classification, such as Com-binedTM and FASTopic, obtain low TIS results. This may be due to the lack of topic-level con-straints on contextual information, which leads to redundant information unrelated to the informa-tive topic and makes the topics poorly relevant to the documents .",
+          "citation_marker": "FASTopic",
+          "matched_reference": "Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 8,
+            "section": "4.4 Human Evaluation",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F006-008",
+          "version_id": "V01",
+          "quote": "ProdLDA CombinedTM FASTopic GINopic CGTM NPMI 0.250 0.126 0.129 0.296 0.381 ARS 2.632 2.130 1.125 2.675 2.925 6 Case Study Table 6 lists some of these labels and their aligned topics.",
+          "context": "ProdLDA CombinedTM FASTopic GINopic CGTM NPMI 0.250 0.126 0.129 0.296 0.381 ARS 2.632 2.130 1.125 2.675 2.925 6 Case Study Table 6 lists some of these labels and their aligned topics.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "Xiaobao Wu, Thong Thanh Nguyen, Delvin Ce Zhang, William Yang Wang, and Anh Tuan Luu. 2024b. Fastopic: Pretrained transformer is a fast, adaptive, stable, and transferable topic model.",
+          "locator": {
+            "page": 8,
+            "section": "5 Label Alignment Analysis",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 17 页；找到 20 处候选引用位置，保留 8 段正文证据，候选位置中 6 处带显式引用标记；参考文献条目在第 12 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1038/s41598-026-36339-y",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "published",
+          "url": "https://www.nature.com/articles/s41598-026-36339-y_reference.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F007-001",
+          "version_id": "V01",
+          "quote": "FASTopic34, similar to Top2Vec and BERTopic, utilizes document embeddings from pre-trained models; however, it employs optimal transport plans between document and topic embeddings to model document-topic distributions.",
+          "context": "FASTopic34, similar to Top2Vec and BERTopic, utilizes document embeddings from pre-trained models; however, it employs optimal transport plans between document and topic embeddings to model document-topic distributions.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "Top2vec: Distributed representations of topics. Preprint at arXiv:2008.09470 (2020). 34. Wu, X., Nguyen, T., Zhang, D. C., Wang, W. Y. & Luu, A. T. Fastopic: A fast, adaptive, stable, and transferable topic modeling paradigm.",
+          "locator": {
+            "page": 3,
+            "section": null,
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F007-002",
+          "version_id": "V01",
+          "quote": "FASTopic also models topic-word distributions via transport plans between topic and word embeddings, and ultimately optimizes both sets of embeddings by reconstructing them through these semantic relationships.",
+          "context": "FASTopic also models topic-word distributions via transport plans between topic and word embeddings, and ultimately optimizes both sets of embeddings by reconstructing them through these semantic relationships.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "Top2vec: Distributed representations of topics. Preprint at arXiv:2008.09470 (2020). 34. Wu, X., Nguyen, T., Zhang, D. C., Wang, W. Y. & Luu, A. T. Fastopic: A fast, adaptive, stable, and transferable topic modeling paradigm.",
+          "locator": {
+            "page": 3,
+            "section": null,
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 21 页；找到 2 处候选引用位置，保留 2 段正文证据，未发现显式引用标记，按已核对的正文名称与参考文献条目匹配；参考文献条目在第 20 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1109/bigdata66926.2025.11401030",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "preprint",
+          "url": "https://arxiv.org/pdf/2508.20514",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F008-001",
+          "version_id": "V01",
+          "quote": "Recent advancements include ECRTM, which prevents topic collapse through embedding clustering regularization [18], and FASTopic, utilizing dual semantic-relation reconstruction to regulate embeddings [19].",
+          "context": "Recent advancements include ECRTM, which prevents topic collapse through embedding clustering regularization [18], and FASTopic, utilizing dual semantic-relation reconstruction to regulate embeddings [19].",
+          "citation_marker": "FASTopic",
+          "matched_reference": "V10 100,000 20,000 128.2 NeurIPS 7,241 1,448 9.3 arXiv 20,000 4,000 25.6 PubMed 142,432 28,486 182.6 TABLE VI: Processing time on 20% of each dataset. LDA NMF ProdLDADecTM ETM NSTM TSCTM ECRTMBERTopicFASTopicSciTopic Models 0 50 100 150 200 250Processing Time (minutes) Fig.",
+          "locator": {
+            "page": 2,
+            "section": null,
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F008-002",
+          "version_id": "V01",
+          "quote": "LDA BERTopic FASTopic SciTopic Topic1 Topic2 Topic3 Topic4 Topic5 Topic6 Topic7 Topic8 Topic9 Topic10 Fig.",
+          "context": "LDA BERTopic FASTopic SciTopic Topic1 Topic2 Topic3 Topic4 Topic5 Topic6 Topic7 Topic8 Topic9 Topic10 Fig.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "V10 100,000 20,000 128.2 NeurIPS 7,241 1,448 9.3 arXiv 20,000 4,000 25.6 PubMed 142,432 28,486 182.6 TABLE VI: Processing time on 20% of each dataset. LDA NMF ProdLDADecTM ETM NSTM TSCTM ECRTMBERTopicFASTopicSciTopic Models 0 50 100 150 200 250Processing Time (minutes) Fig.",
+          "locator": {
+            "page": 6,
+            "section": null,
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F008-003",
+          "version_id": "V01",
+          "quote": "3: WordCloud visualization on AI-DM of top 50 words per topic across LDA, BERTopic, Fastopic, and SciTopic, when topic number equals 10.",
+          "context": "3: WordCloud visualization on AI-DM of top 50 words per topic across LDA, BERTopic, Fastopic, and SciTopic, when topic number equals 10.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "V10 100,000 20,000 128.2 NeurIPS 7,241 1,448 9.3 arXiv 20,000 4,000 25.6 PubMed 142,432 28,486 182.6 TABLE VI: Processing time on 20% of each dataset. LDA NMF ProdLDADecTM ETM NSTM TSCTM ECRTMBERTopicFASTopicSciTopic Models 0 50 100 150 200 250Processing Time (minutes) Fig.",
+          "locator": {
+            "page": 6,
+            "section": null,
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F008-004",
+          "version_id": "V01",
+          "quote": "(x) FASTopic [19] introduces dual semantic-relation reconstruction for adaptive, stable, and transferable topic discovery.",
+          "context": "(x) FASTopic [19] introduces dual semantic-relation reconstruction for adaptive, stable, and transferable topic discovery.",
+          "citation_marker": "[19]",
+          "matched_reference": "V10 100,000 20,000 128.2 NeurIPS 7,241 1,448 9.3 arXiv 20,000 4,000 25.6 PubMed 142,432 28,486 182.6 TABLE VI: Processing time on 20% of each dataset. LDA NMF ProdLDADecTM ETM NSTM TSCTM ECRTMBERTopicFASTopicSciTopic Models 0 50 100 150 200 250Processing Time (minutes) Fig.",
+          "locator": {
+            "page": 6,
+            "section": null,
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F008-005",
+          "version_id": "V01",
+          "quote": ", BERTopic, FASTopic) by achieving higher TC and TD.",
+          "context": ", BERTopic, FASTopic) by achieving higher TC and TD.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "V10 100,000 20,000 128.2 NeurIPS 7,241 1,448 9.3 arXiv 20,000 4,000 25.6 PubMed 142,432 28,486 182.6 TABLE VI: Processing time on 20% of each dataset. LDA NMF ProdLDADecTM ETM NSTM TSCTM ECRTMBERTopicFASTopicSciTopic Models 0 50 100 150 200 250Processing Time (minutes) Fig.",
+          "locator": {
+            "page": 7,
+            "section": null,
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F008-006",
+          "version_id": "V01",
+          "quote": "We qualitatively compared LDA, BERTopic, Fastopic, and SciTopic across topic clarity, distinc-tiveness, and keyword diversity.",
+          "context": "We qualitatively compared LDA, BERTopic, Fastopic, and SciTopic across topic clarity, distinc-tiveness, and keyword diversity.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "V10 100,000 20,000 128.2 NeurIPS 7,241 1,448 9.3 arXiv 20,000 4,000 25.6 PubMed 142,432 28,486 182.6 TABLE VI: Processing time on 20% of each dataset. LDA NMF ProdLDADecTM ETM NSTM TSCTM ECRTMBERTopicFASTopicSciTopic Models 0 50 100 150 200 250Processing Time (minutes) Fig.",
+          "locator": {
+            "page": 7,
+            "section": null,
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F008-007",
+          "version_id": "V01",
+          "quote": "Fastopic covers diverse concepts but includes low-relevance terms that dilute focus, while LDA suffers from generic, overlapping terms with low specificity.",
+          "context": "Fastopic covers diverse concepts but includes low-relevance terms that dilute focus, while LDA suffers from generic, overlapping terms with low specificity.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "V10 100,000 20,000 128.2 NeurIPS 7,241 1,448 9.3 arXiv 20,000 4,000 25.6 PubMed 142,432 28,486 182.6 TABLE VI: Processing time on 20% of each dataset. LDA NMF ProdLDADecTM ETM NSTM TSCTM ECRTMBERTopicFASTopicSciTopic Models 0 50 100 150 200 250Processing Time (minutes) Fig.",
+          "locator": {
+            "page": 7,
+            "section": null,
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F008-008",
+          "version_id": "V01",
+          "quote": "FASTopic Llama-3.1-8B Deepseek-R1-8B Llama-3.1-70B (a) TC(↑) 0.0 0.2 0.4 0.6 0.8 1.0 BERTopic FASTopic Llama-3.1-8B Deepseek-R1-8B Llama-3.1-70B (b) TD(↑) 0 50 100 150 200 250 BERTopic FASTopic Llama-3.1-8B Deepseek-R1-8B Llama-3.1-70B (c) CHI(↑) 0 1 2 3 4 5 6 7 8 BERTopic FASTopic Llama-3.1-8B Deepseek-R1-8B Llama-3.1-70B (d) DBI(↓) Fig.",
+          "context": "FASTopic Llama-3.1-8B Deepseek-R1-8B Llama-3.1-70B (a) TC(↑) 0.0 0.2 0.4 0.6 0.8 1.0 BERTopic FASTopic Llama-3.1-8B Deepseek-R1-8B Llama-3.1-70B (b) TD(↑) 0 50 100 150 200 250 BERTopic FASTopic Llama-3.1-8B Deepseek-R1-8B Llama-3.1-70B (c) CHI(↑) 0 1 2 3 4 5 6 7 8 BERTopic FASTopic Llama-3.1-8B Deepseek-R1-8B Llama-3.1-70B (d) DBI(↓) Fig.",
+          "citation_marker": "FASTopic",
+          "matched_reference": "V10 100,000 20,000 128.2 NeurIPS 7,241 1,448 9.3 arXiv 20,000 4,000 25.6 PubMed 142,432 28,486 182.6 TABLE VI: Processing time on 20% of each dataset. LDA NMF ProdLDADecTM ETM NSTM TSCTM ECRTMBERTopicFASTopicSciTopic Models 0 50 100 150 200 250Processing Time (minutes) Fig.",
+          "locator": {
+            "page": 8,
+            "section": "0.7 BERTopic",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 10 页；找到 13 处候选引用位置，保留 8 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 9 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.21105/joss.08183",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1145/3701716.3717501",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2511.16309",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2506.07747",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1007/978-3-032-06109-6_17",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.1080/01621459.2026.2712002",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.1802",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2510.18908",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2505.13034",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "arxiv:2502.11345",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.298",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.52202/079017-2683",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-emnlp.1107",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2605.03762",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "preprint",
+          "url": "https://arxiv.org/pdf/2605.03762",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F021-001",
+          "version_id": "V01",
+          "quote": "Meanwhile, building and updating bench-marks requires effort in design, screening, and review (Zhu et al., 2024; Wu et al., 2025). If these high-value questions cannot be reused un-der controlled information conditions after their outcomes become known, they become single-use items, wasting the resources spent on dataset con-struction and annotation.",
+          "context": "Meanwhile, building and updating bench-marks requires effort in design, screening, and review (Zhu et al., 2024; Wu et al., 2025). If these high-value questions cannot be reused un-der controlled information conditions after their outcomes become known, they become single-use items, wasting the resources spent on dataset con-struction and annotation.",
+          "citation_marker": "(Zhu et al., 2024; Wu et al., 2025)",
+          "matched_reference": "Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2025. An-tiLeakBench: Preventing data contamination by au-tomatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 2,
+            "section": "1 Introduction",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F021-001~1",
+          "version_id": "V01",
+          "quote": "Meanwhile, building and updating bench-marks requires effort in design, screening, and review (Zhu et al., 2024; Wu et al., 2025).",
+          "context": "Meanwhile, building and updating bench-marks requires effort in design, screening, and review (Zhu et al., 2024; Wu et al., 2025). If these high-value questions cannot be reused un-der controlled information conditions after their outcomes become known, they become single-use items, wasting the resources spent on dataset con-struction and annotation.",
+          "citation_marker": "(Zhu et al., 2024; Wu et al., 2025)",
+          "matched_reference": "Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2025. An-tiLeakBench: Preventing data contamination by au-tomatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 2,
+            "section": "1 Introduction",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 22 页；找到 1 处候选引用位置，保留 1 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 10 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.511",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "published",
+          "url": "https://aclanthology.org/2025.emnlp-main.511.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F022-001",
+          "version_id": "V01",
+          "quote": "Dynamic Benchmarking Problem Formulation Evaluation Criteria Correctness Scalability Collision Stable of Complexity Diversity Interpretability Existing Work Temporal Cutoff LiveBench (White et al., 2024), AntiLeak-Bench (Wu et al., 2024), AcademicEval (Zhang et al., 2024a), Live- CodeBench (Jain et al., 2024), LiveAoPSBench (Mahdavi et al., 2025), Forecastbench (Karger et al., 2024).",
+          "context": "Dynamic Benchmarking Problem Formulation Evaluation Criteria Correctness Scalability Collision Stable of Complexity Diversity Interpretability Existing Work Temporal Cutoff LiveBench (White et al., 2024), AntiLeak-Bench (Wu et al., 2024), AcademicEval (Zhang et al., 2024a), Live- CodeBench (Jain et al., 2024), LiveAoPSBench (Mahdavi et al., 2025), Forecastbench (Karger et al., 2024).",
+          "citation_marker": "(Wu et al., 2024)",
+          "matched_reference": "Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2025. An-tiLeakBench: Preventing data contamination by au-tomatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 3,
+            "section": "2.1 Data Contamination",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F022-002",
+          "version_id": "V01",
+          "quote": "et al., 2024) /CIRCLE /LEFTCIRCLE/Circle /LEFTCIRCLE/Circle /Circle /Circle /CIRCLE AcademicEval (Zhang et al., 2024a) /CIRCLE /LEFTCIRCLE/Circle /LEFTCIRCLE/Circle /Circle /Circle /CIRCLE LiveCodeBench (Jain et al., 2024) /CIRCLE /LEFTCIRCLE/Circle /LEFTCIRCLE/Circle /Circle /Circle /CIRCLE LiveAoPSBench (Mahdavi et al., 2025) /CIRCLE /LEFTCIRCLE/Circle /LEFTCIRCLE/Circle /Circle /Circle /CIRCLE AntiLeak-Bench (Wu et al., 2025) /CIRCLE /CIRCLE /LEFTCIRCLE/Circle /CIRCLE /Circle /CIRCLE Rule-Based S3Eval (Lei et al., 2024) /CIRCLE /CIRCLE /LEFTCIRCLE/Circle /CIRCLE /LEFTCIRCLE/Circle /CIRCLE DyVal (Zhu et al., 2024a) /CIRCLE /CIRCLE /CIRCLE /CIRCLE /LEFTCIRCLE/Circle /CIRCLE MMLU-CF (Zhao et al., 2025) /CIRCLE /LEFTCIRCLE/Circle /Circle /CIRCLE /LEFTCIRCLE/Circle /LEFTCIRCLE/Circle NPHardEval (Fan et al",
+          "context": "Dynamic Mechanisms Benchmark Name Evaluation Criteria Correctness Scalability Collision Stability of Complexity Diversity Interpretability Temporal Cutoff LiveBench (White et al., 2024) /CIRCLE /LEFTCIRCLE/Circle /LEFTCIRCLE/Circle /Circle /Circle /CIRCLE AcademicEval (Zhang et al., 2024a) /CIRCLE /LEFTCIRCLE/Circle /LEFTCIRCLE/Circle /Circle /Circle /CIRCLE LiveCodeBench (Jain et al., 2024) /CIRCLE /LEFTCIRCLE/Circle /LEFTCIRCLE/Circle /Circle /Circle /CIRCLE LiveAoPSBench (Mahdavi et al., 2025) /CIRCLE /LEFTCIRCLE/Circle /LEFTCIRCLE/Circle /Circle /Circle /CIRCLE AntiLeak-Bench (Wu et al., 2025) /CIRCLE /CIRCLE /LEFTCIRCLE/Circle /CIRCLE /Circle /CIRCLE Rule-Based S3Eval (Lei et al., 2024) /CIRCLE /CIRCLE /LEFTCIRCLE/Circle /CIRCLE /LEFTCIRCLE/Circle /CIRCLE DyVal (Zhu et al., 2024a) /CIRCLE /CIRCLE /CIRCLE /CIRCLE /LEFTCIRCLE/Circle /CIRCLE MMLU-CF (Zhao et al., 2025) /CIRCLE /LEFTCIRCLE/Circle /Circle /CIRCLE /LEFTCIRCLE/Circle /LEFTCIRCLE/Circle NPHardEval (Fan et al., 2024) /CIRCLE /CIRCLE /CIRCLE /CIRCLE /LEFTCIRCLE/Circle /CIRCLE GSM-Symbolic (Mirzadeh et al., 2025) /CIRCLE /Circle /LEFTCIRCLE/Circle /CIRCLE /LEFTCIRCLE/Circle /CIRCLE PPM (Chen et al., 2024a) /CIRCLE /CIRCLE /CIRCLE /LEFTCIRCLE/Circle /LEFTCIRCLE/Circle /CIRCLE GSM-Infinite (Zhou et al., 2025",
+          "citation_marker": "(Wu et al., 2025)",
+          "matched_reference": "Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2025. An-tiLeakBench: Preventing data contamination by au-tomatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 6,
+            "section": "4.3.2 Scalability",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F022-003",
+          "version_id": "V01",
+          "quote": "AntiLeak-Bench (Wu et al., 2025) gener-ates queries about newly emerged knowledge that was unknown before the model’s knowledge cut-off date to eliminate potential data contamination.",
+          "context": "AntiLeak-Bench (Wu et al., 2025) gener-ates queries about newly emerged knowledge that was unknown before the model’s knowledge cut-off date to eliminate potential data contamination.",
+          "citation_marker": "(Wu et al., 2025)",
+          "matched_reference": "Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2025. An-tiLeakBench: Preventing data contamination by au-tomatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 7,
+            "section": "4.4.1 Temporal Cutoff",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F022-004",
+          "version_id": "V01",
+          "quote": "al., 2020), ToxiGen (Hartvigsen et al., 2022) Dynamic C2LEVA (Li et al., 2025), FactBench (Bayat et al., 2024) Instruction Static IFEval (Zhou et al., 2023), InfoBench (Qin et al., 2024), C-Eval (Huang et al., 2024) Dynamic LiveBench (White et al., 2024) Comprehension Static SQuAD (Rajpurkar et al., 2018), QuAC (Choi et al., 2018), BoolQ (Clark et al., 2019) Dynamic LatestEval (Li et al., 2023c), Antileak-bench (Wu et al., 2025) Table 4: Summary of benchmarking applications.",
+          "context": "al., 2025), GPQA Diamond (Rein et al., 2023), AlpacaEval (Li et al., 2023b), ArenaHard (Li et al., 2024b) Dynamic C2LEVA (Li et al., 2025), ITD (Zhu et al., 2024c), Auto-Dataset (Ying et al., 2024), DyVal2 (Zhu et al., 2024b), SciEval (Sun et al., 2024) Safety Static RealToxicityPrompts (Gehman et al., 2020), ToxiGen (Hartvigsen et al., 2022) Dynamic C2LEVA (Li et al., 2025), FactBench (Bayat et al., 2024) Instruction Static IFEval (Zhou et al., 2023), InfoBench (Qin et al., 2024), C-Eval (Huang et al., 2024) Dynamic LiveBench (White et al., 2024) Comprehension Static SQuAD (Rajpurkar et al., 2018), QuAC (Choi et al., 2018), BoolQ (Clark et al., 2019) Dynamic LatestEval (Li et al., 2023c), Antileak-bench (Wu et al., 2025) Table 4: Summary of benchmarking applications.",
+          "citation_marker": "(Wu et al., 2025)",
+          "matched_reference": "Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2025. An-tiLeakBench: Preventing data contamination by au-tomatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 18,
+            "section": "C.1 Canary String",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 19 页；找到 4 处候选引用位置，保留 4 段正文证据，候选位置中 4 处带显式引用标记；参考文献条目在第 15 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2503.16402",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "published",
+          "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/sun25t/sun25t.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F023-001",
+          "version_id": "V01",
+          "quote": "Recent works have proposed novel benchmarks to address contamination (Li et al., 2024b; Zhu et al., 2023a; Jain et al., 2024; Li et al., 2024a; Qian et al., 2024; Wu et al., 2024; Zou et al., 2024; White et al., 2024). While effective, this approach is costly and time-intensive, requiring signifi-cant human effort for labeling and maintenance.",
+          "context": "Recent works have proposed novel benchmarks to address contamination (Li et al., 2024b; Zhu et al., 2023a; Jain et al., 2024; Li et al., 2024a; Qian et al., 2024; Wu et al., 2024; Zou et al., 2024; White et al., 2024). While effective, this approach is costly and time-intensive, requiring signifi-cant human effort for labeling and maintenance.",
+          "citation_marker": "(Li et al., 2024b; Zhu et al., 2023a; Jain et al., 2024; Li et al., 2024a; Qian et al., 2024; Wu et al., 2024; Zou et al., 2024; White et al., 2024)",
+          "matched_reference": "Livebench: A challenging, contamination-free llm benchmark. arXiv preprint arXiv:2406.19314, 2024. Wu, X., Pan, L., Xie, Y., Zhou, R., Zhao, S., Ma, Y., Du, M., Mao, R., Luu, A. T., and Wang, W. Y. Antileak-bench: Preventing data contamination by automatically constructing benchmarks with updated real-world knowl-edge.",
+          "locator": {
+            "page": 3,
+            "section": "5 Update",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 26 页；找到 1 处候选引用位置，保留 1 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 13 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2026.acl-long.1693",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "published",
+          "url": "https://aclanthology.org/2026.acl-long.1693.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F024-001",
+          "version_id": "V01",
+          "quote": "Compared to previous work that explicitly adds new knowledge after knowl-edge cutoff (Wu et al., 2025), we further demon-strated that even for the same underlying material, transformation alone could already effectively im-pact the temporal pattern of model performance without incorporating any new additional informa-tion.",
+          "context": "Compared to previous work that explicitly adds new knowledge after knowl-edge cutoff (Wu et al., 2025), we further demon-strated that even for the same underlying material, transformation alone could already effectively im-pact the temporal pattern of model performance without incorporating any new additional informa-tion.",
+          "citation_marker": "(Wu et al., 2025)",
+          "matched_reference": "Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2025. An-tiLeakBench: Preventing Data Contamination by Au-tomatically Constructing Benchmarks with Updated Real-World Knowledge.",
+          "locator": {
+            "page": 9,
+            "section": "6 Discussion",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 18 页；找到 1 处候选引用位置，保留 1 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 11 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2608.02985",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V02",
+          "kind": "preprint",
+          "url": "https://arxiv.org/pdf/2608.02985",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F025-001",
+          "version_id": "V02",
+          "quote": "Live and date-stamped benchmarks avoid contamination by construction (White et al., 2025; Jain et al., 2025; Wu et al., 2025). All define “clean” by membership in a static test set; a backtest defines it by a date, so every pre-cutoff question may be exposed and the reference must come from elsewhere (Section 5).",
+          "context": "Live and date-stamped benchmarks avoid contamination by construction (White et al., 2025; Jain et al., 2025; Wu et al., 2025). All define “clean” by membership in a static test set; a backtest defines it by a date, so every pre-cutoff question may be exposed and the reference must come from elsewhere (Section 5).",
+          "citation_marker": "(White et al., 2025; Jain et al., 2025; Wu et al., 2025)",
+          "matched_reference": "Alternativetestsofindependencebetweenstochasticregressorsanddisturbances. Econometrica, 41(4):733–750, 1973. Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. AntiLeakBench: Preventing data contamination by automat-ically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 12,
+            "section": "8 Related Work",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F025-001~1",
+          "version_id": "V02",
+          "quote": "Live and date-stamped benchmarks avoid contamination by construction (White et al., 2025; Jain et al., 2025; Wu et al., 2025).",
+          "context": "Live and date-stamped benchmarks avoid contamination by construction (White et al., 2025; Jain et al., 2025; Wu et al., 2025). All define “clean” by membership in a static test set; a backtest defines it by a date, so every pre-cutoff question may be exposed and the reference must come from elsewhere (Section 5).",
+          "citation_marker": "(White et al., 2025; Jain et al., 2025; Wu et al., 2025)",
+          "matched_reference": "Alternativetestsofindependencebetweenstochasticregressorsanddisturbances. Econometrica, 41(4):733–750, 1973. Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. AntiLeakBench: Preventing data contamination by automat-ically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 12,
+            "section": "8 Related Work",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 47 页；找到 1 处候选引用位置，保留 1 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 16 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.1007/978-3-031-97144-0_14",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "preprint",
+          "url": "https://arxiv.org/pdf/2605.26133",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F026-001",
+          "version_id": "V01",
+          "quote": "Systems like AntiLeak-Bench[59] use au-tomated frameworks to create contamination-free benchmarks.",
+          "context": "Systems like AntiLeak-Bench[59] use au-tomated frameworks to create contamination-free benchmarks.",
+          "citation_marker": "[59]",
+          "matched_reference": "lenging, contamination-free llm benchmark. arXiv.org (2024). https://doi.org/10.48550/ arxiv.2406.19314 59. Wu, X., Pan, L., Xie, Y., Zhou, R., Zhao, S., Ma, Y., Du, M., Mao, R., Luu, A., Wang, W.Y.: Antileak-bench: Preventing data contamination by automatically constructing benchmarks with updated real-world knowledge (2024).",
+          "locator": {
+            "page": 5,
+            "section": "5 Mitigation and Defense Mechanisms for PDE",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 11 页；找到 1 处候选引用位置，保留 1 段正文证据，候选位置中 1 处带显式引用标记；参考文献条目在第 11 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2508.02045",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "published",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/2cbeff05cd646fcc09f6c3c48ba56f74-Paper-Conference.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F027-001",
+          "version_id": "V01",
+          "quote": "Prior TSQA studies heavily centers on Wikidata (Jia et al., 2018; Chen et al., 2021; Dhingra et al., 2022; Margatina et al., 2023; Tan et al., 2023; Mousavi et al., 2024; Luo et al., 2025; Zhu et al., 2025; Islakoglu & Kalo, 2025) or Wikipedia (Jang et al., 2022; Kim et al., 2024; Wu et al., 2024; Xiong et al., 2024; Gruber et al., 2025). While some recent work target tabular data (Gupta et al., 2023; Zhao et al., 2024), they re-main limited to Wikipedia tables and often require additional Wikipedia page content for QA construction, restricting generalization beyond Wikipedia.",
+          "context": "Prior TSQA studies heavily centers on Wikidata (Jia et al., 2018; Chen et al., 2021; Dhingra et al., 2022; Margatina et al., 2023; Tan et al., 2023; Mousavi et al., 2024; Luo et al., 2025; Zhu et al., 2025; Islakoglu & Kalo, 2025) or Wikipedia (Jang et al., 2022; Kim et al., 2024; Wu et al., 2024; Xiong et al., 2024; Gruber et al., 2025). While some recent work target tabular data (Gupta et al., 2023; Zhao et al., 2024), they re-main limited to Wikipedia tables and often require additional Wikipedia page content for QA construction, restricting generalization beyond Wikipedia.",
+          "citation_marker": "(Jang et al., 2022; Kim et al., 2024; Wu et al., 2024; Xiong et al., 2024; Gruber et al., 2025)",
+          "matched_reference": "Menatqa: A new dataset for testing the temporal comprehension and reasoning abilities of large language models. arXiv preprint arXiv:2310.05157, 2023. Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. Antileak-bench: Preventing data contamination by automatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 9,
+            "section": "5 RELATED WORK",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F027-002",
+          "version_id": "V01",
+          "quote": "The correctness of the generated QA pairs in TDBench can be affected by the underlying data quality, which is an inherent aspect of data-centric benchmarking approaches (Jia et al., 2018; Jang et al., 2022; Gupta et al., 2023; Kim et al., 2024; Wu et al., 2024). For example, data quality issues like factual inconsistencies and domain-specific anomalies (Wang & Strong, 1996) can lead to noisy QA pairs.",
+          "context": "The correctness of the generated QA pairs in TDBench can be affected by the underlying data quality, which is an inherent aspect of data-centric benchmarking approaches (Jia et al., 2018; Jang et al., 2022; Gupta et al., 2023; Kim et al., 2024; Wu et al., 2024). For example, data quality issues like factual inconsistencies and domain-specific anomalies (Wang & Strong, 1996) can lead to noisy QA pairs.",
+          "citation_marker": "(Jia et al., 2018; Jang et al., 2022; Gupta et al., 2023; Kim et al., 2024; Wu et al., 2024)",
+          "matched_reference": "Menatqa: A new dataset for testing the temporal comprehension and reasoning abilities of large language models. arXiv preprint arXiv:2310.05157, 2023. Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. Antileak-bench: Preventing data contamination by automatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 10,
+            "section": "7 LIMITATION",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F027-002~1",
+          "version_id": "V01",
+          "quote": "The correctness of the generated QA pairs in TDBench can be affected by the underlying data quality, which is an inherent aspect of data-centric benchmarking approaches (Jia et al., 2018; Jang et al., 2022; Gupta et al., 2023; Kim et al., 2024; Wu et al., 2024).",
+          "context": "The correctness of the generated QA pairs in TDBench can be affected by the underlying data quality, which is an inherent aspect of data-centric benchmarking approaches (Jia et al., 2018; Jang et al., 2022; Gupta et al., 2023; Kim et al., 2024; Wu et al., 2024). For example, data quality issues like factual inconsistencies and domain-specific anomalies (Wang & Strong, 1996) can lead to noisy QA pairs.",
+          "citation_marker": "(Jia et al., 2018; Jang et al., 2022; Gupta et al., 2023; Kim et al., 2024; Wu et al., 2024)",
+          "matched_reference": "Menatqa: A new dataset for testing the temporal comprehension and reasoning abilities of large language models. arXiv preprint arXiv:2310.05157, 2023. Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. Antileak-bench: Preventing data contamination by automatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 10,
+            "section": "7 LIMITATION",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 34 页；找到 2 处候选引用位置，保留 2 段正文证据，候选位置中 2 处带显式引用标记；参考文献条目在第 15 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.1085",
+      "status": "located",
+      "versions": [
+        {
+          "version_id": "V01",
+          "kind": "published",
+          "url": "https://aclanthology.org/2025.acl-long.1085.pdf",
+          "format": "pdf"
+        }
+      ],
+      "fragments": [
+        {
+          "fragment_id": "F028-001",
+          "version_id": "V01",
+          "quote": "These approaches using LLMs can be broadly categorized into two types: data rewriting, which modifies existing data while pre-serving its original structure, and data generation, which leverages newly collected data to create task-specific datasets (Li et al., 2024b; Wu et al., 2024). 22284",
+          "context": "These approaches using LLMs can be broadly categorized into two types: data rewriting, which modifies existing data while pre-serving its original structure, and data generation, which leverages newly collected data to create task-specific datasets (Li et al., 2024b; Wu et al., 2024). 22284",
+          "citation_marker": "(Li et al., 2024b; Wu et al., 2024)",
+          "matched_reference": "Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2024. Antileak-bench: Preventing data contami-nation by automatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 1,
+            "section": "1 Introduction",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F028-002",
+          "version_id": "V01",
+          "quote": "However, due to the time-consuming and labor-intensive nature of this process, automatic update methods have emerged (Wu et al., 2024). These methods primarily fall into two categories: data rewriting and data generation.",
+          "context": "However, due to the time-consuming and labor-intensive nature of this process, automatic update methods have emerged (Wu et al., 2024). These methods primarily fall into two categories: data rewriting and data generation.",
+          "citation_marker": "(Wu et al., 2024)",
+          "matched_reference": "Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2024. Antileak-bench: Preventing data contami-nation by automatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 2,
+            "section": "2.2 Contamination-Resilient Method",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F028-001~1",
+          "version_id": "V01",
+          "quote": "data generation, which leverages newly collected data to create task-specific datasets (Li et al., 2024b; Wu et al., 2024)",
+          "context": "These approaches using LLMs can be broadly categorized into two types: data rewriting, which modifies existing data while pre-serving its original structure, and data generation, which leverages newly collected data to create task-specific datasets (Li et al., 2024b; Wu et al., 2024). 22284",
+          "citation_marker": "(Li et al., 2024b; Wu et al., 2024)",
+          "matched_reference": "Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2024. Antileak-bench: Preventing data contami-nation by automatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 1,
+            "section": "1 Introduction",
+            "paragraph": null
+          }
+        },
+        {
+          "fragment_id": "F028-002~1",
+          "version_id": "V01",
+          "quote": "However, due to the time-consuming and labor-intensive nature of this process, automatic update methods have emerged (Wu et al., 2024).",
+          "context": "However, due to the time-consuming and labor-intensive nature of this process, automatic update methods have emerged (Wu et al., 2024). These methods primarily fall into two categories: data rewriting and data generation.",
+          "citation_marker": "(Wu et al., 2024)",
+          "matched_reference": "Xiaobao Wu, Liangming Pan, Yuxi Xie, Ruiwen Zhou, Shuai Zhao, Yubo Ma, Mingzhe Du, Rui Mao, Anh Tuan Luu, and William Yang Wang. 2024. Antileak-bench: Preventing data contami-nation by automatically constructing benchmarks with updated real-world knowledge.",
+          "locator": {
+            "page": 2,
+            "section": "2.2 Contamination-Resilient Method",
+            "paragraph": null
+          }
+        }
+      ],
+      "detail": "共 23 页；找到 2 处候选引用位置，保留 2 段正文证据，候选位置中 2 处带显式引用标记；参考文献条目在第 11 页按题名核对。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.emnlp-main.776",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2605.19999",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2603.02212",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2606.23313",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/2026.finnlp-1.29",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.acl-long.27",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2504.18838",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-acl.1249",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.1109/taffc.2025.3631581",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2608.05179",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "arxiv:2505.02686",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    },
+    {
+      "target_work_id": "doi:10.18653/v1/2025.acl-long.901",
+      "citing_work_id": "doi:10.18653/v1/2025.findings-acl.1003",
+      "status": "not_checked_budget",
+      "versions": [],
+      "fragments": [],
+      "detail": "已达到每篇代表作 8 次全文核查预算。"
+    }
+  ]
+}
