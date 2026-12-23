@@ -11,8 +11,8 @@ from tests.test_assessment_audit import fragment, proposal, record, wire
 
 
 class RecallTests(unittest.TestCase):
-    def assess(self, text, marker="MethodX"):
-        f = dict(fragment("F", text), citation_marker=marker, matched_reference="MethodX (2024).")
+    def assess(self, text, marker="MethodX", reference="MethodX (2024)."):
+        f = dict(fragment("F", text), citation_marker=marker, matched_reference=reference)
         source = JsonContexts(envelope("recall", [record("citing", f)]))
         result = assess_run(source, OfflineModel(), Budget(0, 1))
         item, = result.evidence["items"]
@@ -21,8 +21,8 @@ class RecallTests(unittest.TestCase):
             self.assertGreaterEqual(len(item["fragment_ids"]), 1)
         return f, item
 
-    def both_paths(self, text, label, quote=None):
-        f, offline = self.assess(text)
+    def both_paths(self, text, label, quote=None, *, reference="MethodX (2024)."):
+        f, offline = self.assess(text, reference=reference)
         model = OpenAICompatibleModel("https://example.invalid", "fixture", "fictional")
         source = JsonContexts(envelope("recall", [record("citing", f)]))
         response = wire(proposal([claim(f, label, quote)]))
@@ -83,6 +83,24 @@ class RecallTests(unittest.TestCase):
                 _, item = self.assess(text, marker)
                 self.assertEqual((item["decision"], item["labels"]), ("filtered", ["background_mention"]))
                 self.assertIn(text.rstrip("."), item["assessment"])
+
+    def test_joined_numeric_citation_requires_matching_bibliography_entry(self):
+        reference = "33. Lee, A. MethodY: Other topics. 34. Wu, X. MethodX: Adaptive topic modeling."
+        text = "MethodX34, similar to MethodY, utilizes document embeddings; however, it employs transport plans."
+        for item in self.both_paths(text, "background_mention", reference=reference):
+            self.assertEqual((item["decision"], item["labels"]), ("filtered", ["background_mention"]))
+            self.assertIn(text.rstrip("."), item["assessment"])
+        for text in (text.replace("MethodX34", "MethodX33"), text.replace("MethodX34", "MethodX340")):
+            for item in self.both_paths(text, "background_mention", reference=reference):
+                self.assertEqual((item["decision"], item["labels"]), ("unknown", []))
+
+    def test_background_models_predicate_requires_a_named_subject(self):
+        text = "MethodX also models topic-word distributions via transport plans."
+        for item in self.both_paths(text, "background_mention"):
+            self.assertEqual((item["decision"], item["labels"]), ("filtered", ["background_mention"]))
+        for text in ("Models of MethodX and MethodY.", "MethodX models in computer science."):
+            for item in self.both_paths(text, "background_mention"):
+                self.assertEqual((item["decision"], item["labels"]), ("unknown", []))
 
     def test_named_ratings(self):
         for text in ("MethodX (Lee, 2024), a state-of-the-art model for retrieval.",
